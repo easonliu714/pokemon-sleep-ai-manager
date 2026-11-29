@@ -2,7 +2,6 @@ import {rows,run,persist,snapshot,begin,commit} from './database.js';
 import {withPrimarySqliteMutationLock} from './storage.js';
 import {beginSqliteExclusiveWriteWindow,withSqliteCoordinatedMutation} from './sqlite-direct-write-window-guard.js';
 import {localIso} from './time-utils.js';
-import {resolveExactRevisionContext} from './revision-bound-target-context-v042734.js';
 
 export const ANALYSIS_TARGET_IDENTITY_VERSION='analysis-target-identity-2026-08-19-c-existing-baseline';
 export const ANALYSIS_TARGET_CONTEXT_SCHEMA='pokemon-sleep-analysis-target-context/1.1';
@@ -233,9 +232,12 @@ export function resolveRevisionAnalysisTarget(revision){
 // Missing exact context retains the raw revision explicitly unbound; never
 // inherit a different active item. Single-target legacy behavior is retained.
 export function captureRevisionTargetContext(imageSha256){
-  const resolved=resolveExactRevisionContext(globalThis,{image_sha256:imageSha256});
-  if(resolved.batch_active&&!resolved.context)return {status:'UNBOUND_NO_EXACT_CONTEXT',context:null};
-  const context=clone(resolved.context||activeContext);
+  // Use the already-installed exact resolver. Do not eagerly import its
+  // side-effectful capture listener ahead of the historical startup order.
+  const resolved=globalThis.PokemonSleepRevisionBoundTargetContextV042734?.resolveExactRevisionContext?.({image_sha256:imageSha256});
+  const batchActive=Boolean(resolved?.batch_active||Number(globalThis.PokemonSleepPerImageRuntimeContextV042733?.getState?.()?.selected_count||0)>0);
+  if(batchActive&&!resolved?.context)return {status:'UNBOUND_NO_EXACT_CONTEXT',context:null};
+  const context=clone(resolved?.context||activeContext);
   if(!context)return {status:'UNBOUND_NO_CONTEXT',context:null};
   if(!analysisTargetIdentityKey(context)||(context.mode==='existing'&&!text(context.target_pokemon_id)))
     throw Error('ANALYSIS_REVISION_TARGET_IDENTITY_INVALID');

@@ -35,6 +35,7 @@ try {
   globalThis.dispatchEvent=event=>{for(const fn of listeners.get(event.type)||[]){try{fn(event)}catch(e){errors.push(e.code||e.message)}}return true};
   const load=name=>import(pathToFileURL(join(dir,name+'.js')).href);
   const identity=await load('analysis-target-identity');
+  await load('revision-bound-target-context-v042734');
   const revision=await load('analysis-revision-store');
   const {state}=await load('database');
   const guard=await load('sqlite-direct-write-window-guard');
