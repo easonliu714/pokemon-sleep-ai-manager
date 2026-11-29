@@ -2,6 +2,7 @@ import {rows,run,persist,snapshot,begin,commit} from './database.js';
 import {withPrimarySqliteMutationLock} from './storage.js';
 import {beginSqliteExclusiveWriteWindow,withSqliteCoordinatedMutation} from './sqlite-direct-write-window-guard.js';
 import {localIso} from './time-utils.js';
+import {resolveExactRevisionContext} from './revision-bound-target-context-v042734.js';
 
 export const ANALYSIS_TARGET_IDENTITY_VERSION='analysis-target-identity-2026-08-19-c-existing-baseline';
 export const ANALYSIS_TARGET_CONTEXT_SCHEMA='pokemon-sleep-analysis-target-context/1.1';
@@ -17,7 +18,6 @@ const TABLE_SQL=`CREATE TABLE IF NOT EXISTS image_analysis_target_binding(
   target_label_snapshot TEXT,
   created_at TEXT NOT NULL
 )`;
-let bindingReady=false;
 let activeContext=null;
 let confirmationObserver=null;
 
@@ -38,11 +38,9 @@ const trace=(event,detail={})=>{
 };
 
 function ensureBindingTable(){
-  if(bindingReady)return;
   run(TABLE_SQL);
   run('CREATE INDEX IF NOT EXISTS idx_image_analysis_target_binding_instance ON image_analysis_target_binding(target_pokemon_instance_id,target_mode)');
   run('CREATE INDEX IF NOT EXISTS idx_image_analysis_target_binding_capture ON image_analysis_target_binding(capture_group_id,target_mode)');
-  bindingReady=true;
 }
 
 export function listActivePokemonAnalysisTargets(){
@@ -211,7 +209,8 @@ export function analysisTargetIdentityKey(context){
 export function resolveRevisionAnalysisTarget(revision){
   if(revision?.identity_context)return clone(revision.identity_context);
   if(!revision?.analysis_id)return null;
-  ensureBindingTable();
+  // Read-only lookup: historical unbound revisions must not trigger schema writes.
+  if(!rows("SELECT name FROM sqlite_master WHERE type='table' AND name='image_analysis_target_binding'").length)return null;
   const row=rows('SELECT * FROM image_analysis_target_binding WHERE analysis_id=?',[revision.analysis_id])[0]||null;
   if(!row)return null;
   return {
@@ -230,21 +229,34 @@ export function resolveRevisionAnalysisTarget(revision){
   };
 }
 
-function bindRevisionToActiveContext(revision){
-  if(!revision||!activeContext)return;
+// Resolve the established exact per-image authority before awaiting admission.
+// Missing exact context retains the raw revision explicitly unbound; never
+// inherit a different active item. Single-target legacy behavior is retained.
+export function captureRevisionTargetContext(imageSha256){
+  const resolved=resolveExactRevisionContext(globalThis,{image_sha256:imageSha256});
+  if(resolved.batch_active&&!resolved.context)return {status:'UNBOUND_NO_EXACT_CONTEXT',context:null};
+  const context=clone(resolved.context||activeContext);
+  if(!context)return {status:'UNBOUND_NO_CONTEXT',context:null};
+  if(!analysisTargetIdentityKey(context)||(context.mode==='existing'&&!text(context.target_pokemon_id)))
+    throw Error('ANALYSIS_REVISION_TARGET_IDENTITY_INVALID');
+  return {status:'BOUND_ATOMIC',context};
+}
+// Only called inside saveAnalysisRevision's admitted transaction. A duplicate
+// analysis ID fails closed instead of replacing a previously bound target.
+export function insertRevisionTargetBinding(analysisId,context){
+  if(context.mode==='existing'){
+    const target=rows("SELECT pokemon_instance_id FROM pokemon WHERE pokemon_id=? AND status='active'",[context.target_pokemon_id])[0];
+    if(!target||target.pokemon_instance_id!==context.target_pokemon_instance_id)
+      throw Error('ANALYSIS_REVISION_TARGET_INSTANCE_MISMATCH');
+  }
   ensureBindingTable();
-  const context=clone(activeContext);
-  revision.identity_context=context;
-  run(`INSERT OR REPLACE INTO image_analysis_target_binding(
+  run(`INSERT INTO image_analysis_target_binding(
     analysis_id,target_mode,target_pokemon_id,target_pokemon_instance_id,capture_group_id,target_species_snapshot,target_label_snapshot,created_at
   ) VALUES(?,?,?,?,?,?,?,?)`,[
-    revision.analysis_id,context.mode,context.target_pokemon_id,context.target_pokemon_instance_id,context.capture_group_id,
-    context.target_species_snapshot,context.target_label_snapshot,context.created_at||now(),
+    analysisId,context.mode,context.target_pokemon_id??null,context.target_pokemon_instance_id??null,context.capture_group_id??null,
+    context.target_species_snapshot??null,context.target_label_snapshot??null,context.created_at||now(),
   ]);
-  persist().catch(()=>{});
-  trace('analysis_revision_platform_identity_bound',{mode:context.mode,analysis_type:revision.analysis_type||null,has_target_instance_id:Boolean(context.target_pokemon_instance_id),has_capture_group:Boolean(context.capture_group_id),baseline_reference_bound:Boolean(context.baseline_reference)});
 }
-
 function currentConfirmationContext(){
   const state=globalThis.PokemonSleepMultiCaptureConsistency?.getState?.();
   const active=state?.groups?.find(row=>row.id===state.active_group_id)||null;
@@ -307,7 +319,13 @@ function bindConfirmationEnforcement(){
   globalThis.addEventListener?.('pokemon-sleep:analysis-confirmation-merged',schedule);
 }
 
-globalThis.addEventListener?.('pokemon-sleep:analysis-revision-saved',event=>bindRevisionToActiveContext(event.detail?.revision||event.detail||null));
+// The event is telemetry only; binding was already committed in the revision ACK.
+globalThis.addEventListener?.('pokemon-sleep:analysis-revision-saved',event=>{
+  const revision=event.detail?.revision||event.detail;
+  if(revision?.identity_binding_status!=='BOUND_ATOMIC')return;
+  const context=revision.identity_context;
+  trace('analysis_revision_platform_identity_bound',{mode:context?.mode,analysis_type:revision.analysis_type||null,has_target_instance_id:Boolean(context?.target_pokemon_instance_id),has_capture_group:Boolean(context?.capture_group_id),baseline_reference_bound:Boolean(context?.baseline_reference)});
+});
 globalThis.PokemonSleepAnalysisTargetIdentity={
   version:ANALYSIS_TARGET_IDENTITY_VERSION,
   listActivePokemonAnalysisTargets,
