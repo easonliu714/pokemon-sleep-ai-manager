@@ -8,7 +8,7 @@ import {fileURLToPath,pathToFileURL} from 'node:url';
 const dir=await mkdtemp(join(tmpdir(),'g265-binding-'));
 try {
   await writeFile(join(dir,'package.json'),'{"type":"module"}');
-  for(const name of ['analysis-revision-store','analysis-target-identity','sqlite-direct-write-window-guard'])
+  for(const name of ['analysis-revision-store','analysis-target-identity','sqlite-direct-write-window-guard','revision-bound-target-context-v042734'])
     await copyFile(fileURLToPath(new URL('../assets/js/'+name+'.js',import.meta.url)),join(dir,name+'.js'));
   await writeFile(join(dir,'time-utils.js'),'export const localIso=()=>new Date().toISOString();');
   await writeFile(join(dir,'storage.js'),`
@@ -40,8 +40,13 @@ try {
   const guard=await load('sqlite-direct-write-window-guard');
   const original=identity.createNewPokemonAnalysisContext();
   identity.setActiveAnalysisTargetContext(original);
+  globalThis.PokemonSleepPerImageRuntimeContextV042733={getState:()=>({selected_count:2}),contextForItem:id=>id==='a'.repeat(64)?structuredClone(original):null};
+  // The mutable target is already different even before save; exact image wins.
+  identity.setActiveAnalysisTargetContext(identity.createNewPokemonAnalysisContext());
   const pending=revision.saveAnalysisRevision({imageSha256:'a'.repeat(64),analysisType:'test',result:{synthetic:true}});
   identity.setActiveAnalysisTargetContext(identity.createNewPokemonAnalysisContext());
+  // Change batch authority while admission is pending; event cannot rebind.
+  globalThis.PokemonSleepPerImageRuntimeContextV042733.contextForItem=()=>identity.createNewPokemonAnalysisContext();
   const saved=await pending;
   const beforeReplay=state.writes.length;
   globalThis.dispatchEvent(new CustomEvent('pokemon-sleep:analysis-revision-saved',{detail:saved}));

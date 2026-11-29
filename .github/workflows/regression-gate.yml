@@ -596,6 +596,9 @@ jobs:
       - name: G265 named production analysis revision pre-SQL admission
         run: node scripts/g265-analysis-revision-production-pretransaction-source.mjs
 
+      - name: Verify G265 atomic revision and frozen target binding
+        run: node scripts/g265-analysis-revision-binding-atomic-contract.mjs
+
       - name: G265 Fifth Legacy Analysis Revision Isolated Durable CAS Gate
         run: node scripts/g265-analysis-revision-fifth-legacy-writer-optin.mjs
 
