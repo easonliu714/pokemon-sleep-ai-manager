@@ -31,7 +31,7 @@ try{
     const page=await context.newPage();pages.push(page);
     page.on('dialog',dialog=>dialog.dismiss());
     // Forward browser-side IDB phases so a cancelled CI identifies the first unresolved await.
-    page.on('console',message=>{if(/^G265_WEEKLY_(?:IDB_PHASE_|SEED_REFRESH_|LOADED_PHASE_)/.test(message.text()))console.log(message.text());});
+    page.on('console',message=>{if(/^(?:G265_WEEKLY_(?:IDB_PHASE_|SEED_REFRESH_|LOADED_PHASE_)|G265_BONUS_ACK_LOSS_)/.test(message.text()))console.log(message.text());});
     console.log('G265_WEEKLY_PHASE_TAB_GOTO_BEGIN');
     await page.goto(new URL('g265-weekly-context-production-disposable',base).href);
     console.log('G265_WEEKLY_PHASE_TAB_GOTO_ACK');
@@ -368,8 +368,14 @@ try{
   assert.equal(bonusBeforeLostAck.hash,bonusDurable.hash,'G265_BONUS_ACK_DROP_SEED_SHA');
   assert.deepEqual(bonusBeforeLostAck.revision,bonusDurable.revision,
     'G265_BONUS_ACK_DROP_SEED_REVISION');
+  // The independent durable oracle may be foreground after inspect(). Return
+  // to the actual writer and install the fault + submit in one renderer call.
+  // Preserve the actual native COMMIT and original failure assertions.
+  await bonusAckLostPage.bringToFront();
   console.log('G265_BONUS_PHASE_BEFORE_ACK_LOSS_INSTRUMENTATION');
-  await bonusAckLostPage.evaluate(()=>{
+  console.log('G265_BONUS_PHASE_BEFORE_POSTCOMMIT_APPLICATION_ACK_LOSS');
+  const unknownAck=await observePendingOperation(()=>bonusAckLostPage.evaluate(async week=>{
+    console.log('G265_BONUS_ACK_LOSS_RENDERER_ENTER');
     window.__g265BonusLostAckObserved=false;
     window.__g265BonusAckLossNativeCompleteCount=0;
     const nativeTransaction=IDBDatabase.prototype.transaction;
@@ -384,6 +390,7 @@ try{
           set(callback){
             if(typeof callback!=='function')throw Error('G265_BONUS_ACK_DROP_CALLBACK_MISSING');
             tx.addEventListener('complete',()=>{
+              console.log('G265_BONUS_ACK_LOSS_NATIVE_COMPLETE');
               window.__g265BonusLostAckObserved=true;
               window.__g265BonusAckLossNativeCompleteCount++;
               // A completed native transaction has no failure state. Its
@@ -401,7 +408,9 @@ try{
               // event dispatch semantics and can leave the awaiting session
               // unresolved when the completed transaction is being dispatched.
               queueMicrotask(()=>{
+                console.log('G265_BONUS_ACK_LOSS_ERROR_DISPATCH_BEGIN');
                 const delivered=tx.dispatchEvent(new Event('error'));
+                console.log('G265_BONUS_ACK_LOSS_ERROR_DISPATCH_ACK');
                 if(!delivered)throw Error('G265_BONUS_ACK_DROP_ERROR_EVENT_CANCELLED');
               });
             },{once:true});
@@ -410,20 +419,30 @@ try{
       }
       return tx;
     };
-  });
-  console.log('G265_BONUS_PHASE_BEFORE_POSTCOMMIT_APPLICATION_ACK_LOSS');
-  const unknownAck=await bonusAckLostPage.evaluate(async week=>{
+    console.log('G265_BONUS_ACK_LOSS_INSTRUMENTED');
     const api=await import('/assets/js/weekly-manual-activity-bonuses.js');
+    console.log('G265_BONUS_ACK_LOSS_WRITER_BEGIN');
     try{
       await api.saveWeeklyManualActivityBonus({weekStart:week,values:{pot_multiplier:5}});
       return {ok:true,observed:window.__g265BonusLostAckObserved,
         nativeCompleteCount:window.__g265BonusAckLossNativeCompleteCount};
     }catch(error){
+      console.log('G265_BONUS_ACK_LOSS_WRITER_REJECTED',error?.code||error?.message);
       return {ok:false,code:error?.code||error?.message||String(error),
         observed:window.__g265BonusLostAckObserved,
         nativeCompleteCount:window.__g265BonusAckLossNativeCompleteCount};
+    }finally{IDBDatabase.prototype.transaction=nativeTransaction;}
+  },bonusWeek),{
+    emit:(event,detail)=>console.log('G265_BONUS_ACK_LOSS_DIAGNOSTIC_'+event,JSON.stringify(detail)),
+    probe:async()=>{
+      const session=await context.newCDPSession(bonusAckLostPage);
+      try{
+        const result=await session.send('Runtime.evaluate',{expression:'1+1',returnByValue:true,silent:true});
+        if(result.exceptionDetails||result.result?.value!==2)throw Error('G265_BONUS_ACK_LOSS_CDP_CONTROL_INVALID');
+        return 2;
+      }finally{await session.detach();}
     }
-  },bonusWeek);
+  });
   console.log('G265_BONUS_PHASE_AFTER_POSTCOMMIT_APPLICATION_ACK_LOSS');
   assert.equal(unknownAck.nativeCompleteCount,1,'G265_BONUS_ACK_DROP_EXACTLY_ONE_NATIVE_COMPLETE');
   assert.equal(unknownAck.observed,true,'G265_BONUS_ACK_DROP_REAL_IDB_COMMIT_NOT_REACHED');
