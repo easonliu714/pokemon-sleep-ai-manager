@@ -18,6 +18,7 @@ try {
     const page=await context.newPage();
     // Fail on real Chromium page exceptions instead of silently waiting for a later ACK.
     page.on('pageerror',error=>console.error('G265_WARROOM_BROWSER_PAGEERROR',error?.stack||String(error)));
+    page.on('console',message=>{if(/^G265_WARROOM_INSPECT_/.test(message.text()))console.log(message.text());});
     console.log('G265_WARROOM_PHASE_PAGE_GOTO_BEGIN');
     await page.goto(new URL('g265-warroom-production-disposable',base).href);
     console.log('G265_WARROOM_PHASE_PAGE_GOTO_ACK');
@@ -56,34 +57,61 @@ try {
     return page;
   }
   async function inspect(page){
-    return page.evaluate(async()=>{
+    // Keep the real contender and its loaded SQL image; foreground activation
+    // is test orchestration only. Observe the original operation without retry
+    // or substituting a successful probe for the native IDB/SQL result.
+    console.log('G265_WARROOM_INSPECT_FOREGROUND_BEGIN');
+    await page.bringToFront();
+    console.log('G265_WARROOM_INSPECT_FOREGROUND_ACK');
+    const result=await observePendingOperation(()=>page.evaluate(async()=>{
+      console.log('G265_WARROOM_INSPECT_RENDERER_ENTER');
       const idb=await new Promise((resolve,reject)=>{
         const r=indexedDB.open('pokemon_sleep_ai_manager');
-        r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error);
+        r.onsuccess=()=>{console.log('G265_WARROOM_INSPECT_IDB_OPEN_ACK');resolve(r.result);};
+        r.onblocked=()=>console.log('G265_WARROOM_INSPECT_IDB_OPEN_BLOCKED');
+        r.onerror=()=>reject(r.error);
       });
       try {
+        console.log('G265_WARROOM_INSPECT_TX_BEGIN');
         const data=await new Promise((resolve,reject)=>{
           const tx=idb.transaction(['database','metadata','snapshots'],'readonly');
           const b=tx.objectStore('database').get('primary');
           const v=tx.objectStore('metadata').get('revision:primary');
           const n=tx.objectStore('snapshots').count();
-          tx.oncomplete=()=>resolve({bytes:b.result,revision:v.result,snapshots:n.result});
+          tx.oncomplete=()=>{console.log('G265_WARROOM_INSPECT_TX_ACK');resolve({bytes:b.result,revision:v.result,snapshots:n.result});};
           tx.onerror=()=>reject(tx.error);tx.onabort=()=>reject(tx.error);
         });
         const bytes=new Uint8Array(data.bytes);
+        console.log('G265_WARROOM_INSPECT_DIGEST_BEGIN');
         const digest=await crypto.subtle.digest('SHA-256',bytes);
+        console.log('G265_WARROOM_INSPECT_DIGEST_ACK');
         const hash=Array.from(new Uint8Array(digest),v=>v.toString(16).padStart(2,'0')).join('');
         // Encode the exact native IDB bytes in bounded chunks instead of serializing
         // one JavaScript number per byte through Playwright's page.evaluate bridge.
         // Node independently reopens the decoded SQLite bytes below.
+        console.log('G265_WARROOM_INSPECT_SERIALIZE_BEGIN',bytes.length);
         const chunks=[];
         for(let offset=0;offset<bytes.length;offset+=32768){
           chunks.push(btoa(String.fromCharCode(...bytes.subarray(offset,offset+32768))));
         }
-        return {hash,revision:data.revision,snapshots:data.snapshots,rawChunks:chunks,
-          rows:window.__db.rows('SELECT strategy_id,team_summary FROM weekly_strategy ORDER BY strategy_id')};
+        console.log('G265_WARROOM_INSPECT_LOADED_SQL_BEGIN');
+        const rows=window.__db.rows('SELECT strategy_id,team_summary FROM weekly_strategy ORDER BY strategy_id');
+        console.log('G265_WARROOM_INSPECT_LOADED_SQL_ACK');
+        return {hash,revision:data.revision,snapshots:data.snapshots,rawChunks:chunks,rows};
       } finally {idb.close();}
+    }),{
+      emit:(event,detail)=>console.log('G265_WARROOM_INSPECT_DIAGNOSTIC_'+event,JSON.stringify(detail)),
+      probe:async()=>{
+        const session=await context.newCDPSession(page);
+        try{
+          const response=await session.send('Runtime.evaluate',{expression:'1+1',returnByValue:true,silent:true});
+          if(response.exceptionDetails||response.result?.value!==2)throw Error('G265_WARROOM_INSPECT_CDP_CONTROL_INVALID');
+          return 2;
+        }finally{await session.detach();}
+      }
     });
+    console.log('G265_WARROOM_INSPECT_NODE_ACK');
+    return result;
   }
   async function submit(page,summary){
     return page.evaluate(async summary=>{
