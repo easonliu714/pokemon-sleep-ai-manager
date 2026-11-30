@@ -8,7 +8,7 @@ import {fileURLToPath,pathToFileURL} from 'node:url';
 const dir=await mkdtemp(join(tmpdir(),'g265-binding-'));
 try {
   await writeFile(join(dir,'package.json'),'{"type":"module"}');
-  for(const name of ['analysis-revision-store','analysis-target-identity','sqlite-direct-write-window-guard','revision-bound-target-context-v042734'])
+  for(const name of ['analysis-revision-store','analysis-target-identity','sqlite-direct-write-window-guard','revision-bound-target-context-v042734','data-consistency-multicapture'])
     await copyFile(fileURLToPath(new URL('../assets/js/'+name+'.js',import.meta.url)),join(dir,name+'.js'));
   await writeFile(join(dir,'time-utils.js'),'export const localIso=()=>new Date().toISOString();');
   await writeFile(join(dir,'storage.js'),`
@@ -29,6 +29,7 @@ try {
     export async function persist(options){guard();assertLease(options);state.acks.push(structuredClone(state.writes))}
     function assertLease(options){if(!globalThis.lease||options?.primaryMutationLease!==globalThis.lease)throw Error('unleased persist')}
   `);
+  await writeFile(join(dir,'analysis-confirmation-evolution-authority.js'),`export const resolveEvolutionAuthority=()=>null;export const hydrateEvolutionDraft=draft=>draft;export const evolutionAuthorityLabel=()=>'';`);
   const listeners=new Map(),errors=[];
   globalThis.addEventListener=(name,fn)=>{const a=listeners.get(name)||[];a.push(fn);listeners.set(name,a)};
   globalThis.CustomEvent=class{constructor(type,{detail}){this.type=type;this.detail=detail}};
@@ -68,4 +69,43 @@ try {
   assert.equal(state.snapshots,1);
   assert.equal(guard.getSqliteDirectWriteGuardStatus().status,'READY');
   console.log('PASS_G265_ATOMIC_REVISION_BINDING_CONTRACT');
+  // Actual revision event and production group module, synthetic SQL/DOM dependencies.
+  globalThis.document={querySelector:()=>null};
+  const multi=await load('data-consistency-multicapture');
+  const api=globalThis.PokemonSleepMultiCaptureConsistency;
+  globalThis.PokemonSleepPerImageRuntimeContextV042733.contextForItem=()=>null;
+  const rawA={pokemon_name:'Pikachu',level:10},rawB={pokemon_name:'Pikachu',level:20};
+  const a=await revision.saveAnalysisRevision({imageSha256:'b'.repeat(64),sourceImageRef:'synthetic-A',analysisType:'ai',result:rawA});
+  const b=await revision.saveAnalysisRevision({imageSha256:'c'.repeat(64),sourceImageRef:'synthetic-B',analysisType:'ai',result:rawB});
+  assert.equal(a.identity_binding_status,'UNBOUND_NO_EXACT_CONTEXT');
+  assert.equal(b.identity_binding_status,'UNBOUND_NO_EXACT_CONTEXT');
+  const groupFor=id=>api.getState().groups.find(g=>g.draft.analysis_ids.includes(id));
+  const ga=groupFor(a.analysis_id),gb=groupFor(b.analysis_id);
+  assert.ok(ga&&gb);
+  assert.notEqual(ga.id,gb.id,'missing exact distinct sources must not group by species');
+  assert.equal(ga.identity_key,null);assert.equal(gb.identity_key,null);
+  assert.equal(ga.identity_context,null);assert.equal(gb.identity_context,null);
+  assert.equal(ga.draft.level,10);assert.equal(gb.draft.level,20);
+  assert.deepEqual(ga.draft.source_refs,['synthetic-A']);assert.deepEqual(gb.draft.source_refs,['synthetic-B']);
+  assert.equal(api.getState().active_group_id,ga.id);
+  assert.equal(multi.normalizeRevision({...a,identity_context:original}).analysis_target_context,null);
+  const emit=receipt=>globalThis.dispatchEvent(new CustomEvent('pokemon-sleep:analysis-revision-saved',{detail:receipt}));
+  const beforeReplayGroups=api.getState().groups.length;
+  emit(a);
+  assert.equal(api.getState().groups.length,beforeReplayGroups);
+  assert.equal(groupFor(a.analysis_id).revisions.length,1);
+  const make=(id,context=null)=>({analysis_id:id,source_image_ref:id,analysis_type:'ai',result:{pokemon_name:'Pikachu',level:10},identity_context:context});
+  emit(make('legacy-A'));emit(make('legacy-B'));
+  assert.equal(groupFor('legacy-A').id,groupFor('legacy-B').id);
+  assert.notEqual(groupFor('legacy-A').id,ga.id);assert.notEqual(groupFor('legacy-A').id,gb.id);
+  const existing={mode:'existing',target_pokemon_id:'synthetic-existing',target_pokemon_instance_id:'synthetic-instance',target_species_snapshot:'Pikachu'};
+  emit(make('existing-A',existing));emit(make('existing-B',existing));
+  assert.equal(groupFor('existing-A').id,groupFor('existing-B').id);
+  assert.equal(groupFor('existing-A').identity_key,'existing:synthetic-instance');
+  emit(make('new-A',original));emit(make('new-B',original));
+  assert.equal(groupFor('new-A').id,groupFor('new-B').id);
+  assert.equal(groupFor('new-A').identity_key,'new:'+original.capture_group_id);
+  assert.deepEqual(a.result,rawA);assert.deepEqual(b.result,rawB);
+  assert.deepEqual(errors,[]);
+  console.log('PASS_G265_MULTICAPTURE_MISSING_EXACT_ISOLATION_EVENT_REPLAY_LEGACY_EXISTING');
 } finally {await rm(dir,{recursive:true,force:true});}
