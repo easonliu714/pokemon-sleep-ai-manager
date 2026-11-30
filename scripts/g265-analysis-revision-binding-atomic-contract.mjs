@@ -8,7 +8,7 @@ import {fileURLToPath,pathToFileURL} from 'node:url';
 const dir=await mkdtemp(join(tmpdir(),'g265-binding-'));
 try {
   await writeFile(join(dir,'package.json'),'{"type":"module"}');
-  for(const name of ['analysis-revision-store','analysis-target-identity','sqlite-direct-write-window-guard','revision-bound-target-context-v042734','data-consistency-multicapture','group-bound-review-session-cache-v042743'])
+  for(const name of ['analysis-revision-store','analysis-target-identity','sqlite-direct-write-window-guard','revision-bound-target-context-v042734','data-consistency-multicapture','group-bound-review-session-cache-v042743','group-bound-review-session-event-guard-v042743'])
     await copyFile(fileURLToPath(new URL('../assets/js/'+name+'.js',import.meta.url)),join(dir,name+'.js'));
   await writeFile(join(dir,'time-utils.js'),'export const localIso=()=>new Date().toISOString();');
   await writeFile(join(dir,'storage.js'),`
@@ -164,4 +164,48 @@ try {
   assert.equal(writes.length,0,'background consumer must never write active draft');
   assert.deepEqual(errors,[]);
   console.log('PASS_G265_CACHE_MISSING_EXACT_NO_FALLBACK_UNIQUE_ISOLATED_REPLAY_COMPATIBILITY');
+  // Negative-first: actual capture and bubble consumers must not bypass
+  // the isolated receipt contract. Synthetic event dispatch, no native E2E.
+  delete globalThis.document;
+  const eventGuard=await load('group-bound-review-session-event-guard-v042743');
+  globalThis.document=savedDocument;
+  for(const eventName of ['pokemon-sleep:analysis-confirmation-group-selected','pokemon-sleep:analysis-confirmation-merged']){
+    const eventListeners=new Map();
+    const receipt={...missing,analysis_id:'event-probe-missing',source_image_ref:'event-probe',result:{pokemon_name:'Pikachu',level:99}};
+    const expectedGroup={id:'event-isolated',status:'pending',unbound_exact:true,identity_key:null,identity_context:null,revisions:[receipt]};
+    const wrongGroup={...boundGroup,id:'event-bound',revisions:[]};
+    const eventScope={
+      PokemonSleepMultiCaptureConsistency:{
+        getState:()=>({active_group_id:null,groups:[wrongGroup,expectedGroup]}),
+        normalizeRevision:multi.normalizeRevision,
+      },
+      addEventListener:(name,fn,capture=false)=>{
+        const entries=eventListeners.get(name)||[];
+        entries.push({fn,capture:Boolean(capture)});
+        eventListeners.set(name,entries);
+      },
+    };
+    assert.equal(eventGuard.installGroupBoundReviewEventGuard(eventScope),true);
+    const eventSession=eventScope.PokemonSleepGroupBoundReviewSessionV042743;
+    const send=detail=>{
+      let stopped=false;
+      const event={detail,stopImmediatePropagation:()=>{stopped=true}};
+      for(const h of [...(eventListeners.get(eventName)||[])].sort((a,b)=>Number(b.capture)-Number(a.capture))){
+        if(stopped)break;
+        h.fn(event);
+      }
+    };
+    send({group_id:wrongGroup.id,reason:'negative_probe',revision:receipt,draft:{analysis_ids:[],source_refs:[],analysis_target_context:existing},identity_context:existing});
+    const bad=eventSession.getSession(wrongGroup.id);
+    assert.equal(Boolean(bad?.seen_analysis_ids?.includes(receipt.analysis_id)),false,eventName+' must not ingest missing exact into a bound group');
+    assert.notEqual(bad?.draft?.level,99,eventName+' must not project foreign level');
+    const isolatedReceipt={...receipt,identity_context:null};
+    const positive=()=>({group_id:expectedGroup.id,reason:'positive_probe',revision:isolatedReceipt,draft:{analysis_ids:[],source_refs:[],analysis_target_context:null},identity_context:null});
+    send(positive());send(positive());
+    const good=eventSession.getSession(expectedGroup.id);
+    assert.deepEqual(good?.seen_analysis_ids,[receipt.analysis_id],eventName+' positive and replay');
+    assert.equal(good?.draft?.level,99);
+    assert.equal(good?.draft?.analysis_target_context,null);
+  }
+  console.log('PASS_G265_EVENT_GUARD_MISSING_EXACT_SELECTED_MERGED_ISOLATION');
 } finally {await rm(dir,{recursive:true,force:true});}
