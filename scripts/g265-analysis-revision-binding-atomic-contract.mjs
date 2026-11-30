@@ -8,7 +8,7 @@ import {fileURLToPath,pathToFileURL} from 'node:url';
 const dir=await mkdtemp(join(tmpdir(),'g265-binding-'));
 try {
   await writeFile(join(dir,'package.json'),'{"type":"module"}');
-  for(const name of ['analysis-revision-store','analysis-target-identity','sqlite-direct-write-window-guard','revision-bound-target-context-v042734','data-consistency-multicapture'])
+  for(const name of ['analysis-revision-store','analysis-target-identity','sqlite-direct-write-window-guard','revision-bound-target-context-v042734','data-consistency-multicapture','group-bound-review-session-cache-v042743'])
     await copyFile(fileURLToPath(new URL('../assets/js/'+name+'.js',import.meta.url)),join(dir,name+'.js'));
   await writeFile(join(dir,'time-utils.js'),'export const localIso=()=>new Date().toISOString();');
   await writeFile(join(dir,'storage.js'),`
@@ -118,4 +118,50 @@ try {
   assert.deepEqual(a.result,rawA);assert.deepEqual(b.result,rawB);
   assert.deepEqual(errors,[]);
   console.log('PASS_G265_MULTICAPTURE_MISSING_EXACT_ISOLATION_EVENT_REPLAY_LEGACY_EXISTING');
+  // Execute the real Cache consumer with isolated event delivery; the core
+  // snapshot below is controlled to exercise missing, contradictory and exact
+  // membership. No real player data, DOM or SQLite writes are involved.
+  const savedDocument=globalThis.document;
+  delete globalThis.document;
+  const cache=await load('group-bound-review-session-cache-v042743');
+  globalThis.document=savedDocument;
+  const callbacks=new Map(),writes=[];
+  let coreState={active_group_id:null,groups:[]};
+  const scope={
+    PokemonSleepMultiCaptureConsistency:{getState:()=>structuredClone(coreState),normalizeRevision:multi.normalizeRevision},
+    addEventListener:(name,fn)=>callbacks.set(name,fn),
+  };
+  assert.equal(cache.installGroupBoundReviewSessionCache(scope,{coreWriter:draft=>writes.push(draft)}),true);
+  const session=scope.PokemonSleepGroupBoundReviewSessionV042743;
+  const deliver=receipt=>callbacks.get('pokemon-sleep:analysis-revision-saved')({detail:receipt});
+  const missing={...make('cache-missing',existing),identity_binding_status:'UNBOUND_NO_EXACT_CONTEXT',result:{pokemon_name:'Pikachu',level:99}};
+  const boundGroup={id:'cache-bound',status:'pending',identity_key:'existing:synthetic-instance',identity_context:existing,revisions:[]};
+  coreState.groups=[boundGroup];
+  deliver(missing);
+  assert.equal(session.getSession('cache-bound'),null,'missing exact must never use residual identity fallback');
+  coreState.groups=[{...boundGroup,revisions:[missing]}];
+  deliver(missing);
+  assert.equal(session.getSession('cache-bound'),null,'exact id in a bound group is not isolated authority');
+  const isolated={id:'cache-isolated',status:'pending',unbound_exact:true,identity_key:null,identity_context:null,revisions:[missing]};
+  coreState.groups=[boundGroup,{...isolated,status:'closed'}];
+  deliver(missing);
+  assert.equal(session.getSession(isolated.id),null,'closed isolated group must not reopen');
+  coreState.groups=[boundGroup,isolated,{...isolated,id:'cache-ambiguous'}];
+  deliver(missing);
+  assert.equal(session.getSession(isolated.id),null,'ambiguous exact membership must fail closed');
+  coreState.groups=[boundGroup,isolated];
+  deliver(missing);deliver(missing);
+  assert.deepEqual(session.getSession(isolated.id).seen_analysis_ids,['cache-missing']);
+  assert.equal(session.getSession(isolated.id).draft.level,99);
+  assert.equal(session.getSession(isolated.id).draft.analysis_target_context,null);
+  assert.equal(session.getSession('cache-bound'),null);
+  const legacyReceipt=make('cache-legacy'),existingReceipt=bound('cache-existing',existing),newReceipt=bound('cache-new',original);
+  coreState.groups=[boundGroup,isolated,{id:'cache-legacy-group',revisions:[legacyReceipt]},{id:'cache-new-group',identity_key:'new:'+original.capture_group_id}];
+  deliver(legacyReceipt);deliver(existingReceipt);deliver(newReceipt);
+  assert.deepEqual(session.getSession('cache-legacy-group').seen_analysis_ids,['cache-legacy']);
+  assert.deepEqual(session.getSession('cache-bound').seen_analysis_ids,['cache-existing']);
+  assert.deepEqual(session.getSession('cache-new-group').seen_analysis_ids,['cache-new']);
+  assert.equal(writes.length,0,'background consumer must never write active draft');
+  assert.deepEqual(errors,[]);
+  console.log('PASS_G265_CACHE_MISSING_EXACT_NO_FALLBACK_UNIQUE_ISOLATED_REPLAY_COMPATIBILITY');
 } finally {await rm(dir,{recursive:true,force:true});}

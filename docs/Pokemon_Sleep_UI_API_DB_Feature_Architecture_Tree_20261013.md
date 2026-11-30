@@ -1,3 +1,9 @@
+## 2026-11-30 G265 #914 — Cache Consumer isolation candidate after exact native CI
+
+- Prior exact HEAD `62ca7106e649a6d28ea389db22791989d7f428fd` 7/7 PR SUCCESS; Frontend 46370033993 required job 141684758364 steps 156/161/236 and actual PASS_G265_MULTICAPTURE_MISSING_EXACT_ISOLATION_EVENT_REPLAY_LEGACY_EXISTING, native exact/rollback/unbound/ACK loss and War Room markers read. 14:56 test commit distinguishes unstamped batch vs atomic receipts. Global #861 remains OPEN.
+- 18:55 hourly result reproduced residual identity fallback in actual Cache consumer with synthetic state/event (Blob ad31867dfaaf5f751294df6a560eae71247c496a); 19:55 run completed without source commit. New candidate findGroupForRevision requires unique exact analysis membership in open explicitly isolated null-identity group for UNBOUND_NO_EXACT_CONTEXT, rejects residual fallback, contradictory bound/closed/ambiguous membership, prevents unstamped receipts from matching isolated group. No DB/schema/Raw/Player/Public writes.
+- Existing required atomic contract extends real Cache consumer with synthetic exact/absent/contradictory/closed/ambiguous membership, replay, legacy/existing/new and background no-draft-write. New exact CI pending, no native E2E or Android PASS claimed. Actual selected/merged event guard, explicit save/apply and persistent reload callers remain to verify, not automatic closure. #907 OWNER_PASS frozen; #482 old manifest HOLD; #796 RATE4 OFF/#880 SAFE_PARK/#19 source HOLD. Sole Draft, STOP=RUN.
+
 ## 2026-11-30 G265 #914 — native CI verified; missing-exact review isolation candidate
 
 - Prior exact HEAD `dfa1604b86b8ec5aaf1f5d845339aca45f68d43f` 7/7 PR SUCCESS; Frontend 46271411693 required job 141373147732 steps 156/161/236 SUCCESS with actual native revision binding stale/rollback/raw-unbound/ACK-loss and War Room native durable CAS/fresh reload PASS markers. Not global #861 closure.
