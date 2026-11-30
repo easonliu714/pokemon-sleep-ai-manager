@@ -94,15 +94,25 @@ try {
   emit(a);
   assert.equal(api.getState().groups.length,beforeReplayGroups);
   assert.equal(groupFor(a.analysis_id).revisions.length,1);
+  // Historical receipts are only valid outside an active per-image batch.
+  // The real capture listener intentionally clears unstamped receipts during a batch.
+  globalThis.PokemonSleepPerImageRuntimeContextV042733.getState=()=>({selected_count:0});
   const make=(id,context=null)=>({analysis_id:id,source_image_ref:id,analysis_type:'ai',result:{pokemon_name:'Pikachu',level:10},identity_context:context});
   emit(make('legacy-A'));emit(make('legacy-B'));
   assert.equal(groupFor('legacy-A').id,groupFor('legacy-B').id);
   assert.notEqual(groupFor('legacy-A').id,ga.id);assert.notEqual(groupFor('legacy-A').id,gb.id);
   const existing={mode:'existing',target_pokemon_id:'synthetic-existing',target_pokemon_instance_id:'synthetic-instance',target_species_snapshot:'Pikachu'};
-  emit(make('existing-A',existing));emit(make('existing-B',existing));
+  const blocked=make('unstamped-existing-in-batch',existing);
+  globalThis.PokemonSleepPerImageRuntimeContextV042733.getState=()=>({selected_count:2});
+  emit(blocked);
+  assert.equal(blocked.identity_context,null,'unstamped batch receipt must fail closed');
+  assert.equal(groupFor(blocked.analysis_id).identity_key,null);
+  const bound=(id,context)=>({...make(id,context),identity_binding_status:'BOUND_ATOMIC'});
+  emit(bound('existing-A',existing));emit(bound('existing-B',existing));
   assert.equal(groupFor('existing-A').id,groupFor('existing-B').id);
   assert.equal(groupFor('existing-A').identity_key,'existing:synthetic-instance');
-  emit(make('new-A',original));emit(make('new-B',original));
+  assert.notEqual(groupFor('existing-A').id,groupFor(blocked.analysis_id).id);
+  emit(bound('new-A',original));emit(bound('new-B',original));
   assert.equal(groupFor('new-A').id,groupFor('new-B').id);
   assert.equal(groupFor('new-A').identity_key,'new:'+original.capture_group_id);
   assert.deepEqual(a.result,rawA);assert.deepEqual(b.result,rawB);
