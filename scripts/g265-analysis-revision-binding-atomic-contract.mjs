@@ -174,9 +174,10 @@ try {
     const receipt={...missing,analysis_id:'event-probe-missing',source_image_ref:'event-probe',result:{pokemon_name:'Pikachu',level:99}};
     const expectedGroup={id:'event-isolated',status:'pending',unbound_exact:true,identity_key:null,identity_context:null,revisions:[receipt]};
     const wrongGroup={...boundGroup,id:'event-bound',revisions:[]};
+    let eventGroups=[wrongGroup,expectedGroup];
     const eventScope={
       PokemonSleepMultiCaptureConsistency:{
-        getState:()=>({active_group_id:null,groups:[wrongGroup,expectedGroup]}),
+        getState:()=>({active_group_id:null,groups:eventGroups}),
         normalizeRevision:multi.normalizeRevision,
       },
       addEventListener:(name,fn,capture=false)=>{
@@ -187,25 +188,50 @@ try {
     };
     assert.equal(eventGuard.installGroupBoundReviewEventGuard(eventScope),true);
     const eventSession=eventScope.PokemonSleepGroupBoundReviewSessionV042743;
-    const send=detail=>{
+    const send=(detail,{bubbleOnly=false}={})=>{
       let stopped=false;
       const event={detail,stopImmediatePropagation:()=>{stopped=true}};
-      for(const h of [...(eventListeners.get(eventName)||[])].sort((a,b)=>Number(b.capture)-Number(a.capture))){
+      for(const h of [...(eventListeners.get(eventName)||[])].filter(h=>!bubbleOnly||!h.capture).sort((a,b)=>Number(b.capture)-Number(a.capture))){
         if(stopped)break;
         h.fn(event);
       }
+      return stopped;
     };
-    send({group_id:wrongGroup.id,reason:'negative_probe',revision:receipt,draft:{analysis_ids:[],source_refs:[],analysis_target_context:existing},identity_context:existing});
+    const wrongEvent=(reason='negative_probe')=>({group_id:wrongGroup.id,reason,revision:receipt,draft:{analysis_ids:[],source_refs:[],analysis_target_context:existing},identity_context:existing});
+    const blocked=send(wrongEvent());
     const bad=eventSession.getSession(wrongGroup.id);
     assert.equal(Boolean(bad?.seen_analysis_ids?.includes(receipt.analysis_id)),false,eventName+' must not ingest missing exact into a bound group');
     assert.notEqual(bad?.draft?.level,99,eventName+' must not project foreign level');
+    assert.equal(blocked,true,eventName+' invalid receipt must not reach later renderers');
+    for(const reason of ['explicit_manual_save_v042738','explicit_manual_save_authority_promotion_v042742']){
+      assert.equal(send(wrongEvent(reason)),true,eventName+' malformed manual promotion must fail closed');
+      assert.equal(send(wrongEvent(reason),{bubbleOnly:true}),true,eventName+' cache-only manual promotion must fail closed');
+    }
+    assert.equal(send(wrongEvent(),{bubbleOnly:true}),true,eventName+' cache-only receipt must fail closed');
+    assert.equal(eventSession.getSession(wrongGroup.id),null);
     const isolatedReceipt={...receipt,identity_context:null};
     const positive=()=>({group_id:expectedGroup.id,reason:'positive_probe',revision:isolatedReceipt,draft:{analysis_ids:[],source_refs:[],analysis_target_context:null},identity_context:null});
-    send(positive());send(positive());
+    assert.equal(send({...positive(),identity_context:existing}),true,eventName+' residual event context must not be projected');
+    assert.equal(send({...positive(),draft:{analysis_target_context:existing}}),true,eventName+' residual draft target must not be projected');
+    eventGroups=[wrongGroup,{...expectedGroup,status:'closed'}];
+    assert.equal(send(positive()),true,eventName+' closed isolated group must not reopen');
+    eventGroups=[wrongGroup,expectedGroup,{...expectedGroup,id:'event-ambiguous'}];
+    assert.equal(send(positive()),true,eventName+' ambiguous membership must fail closed');
+    assert.equal(eventSession.getSession(expectedGroup.id),null);
+    eventGroups=[wrongGroup,expectedGroup];
+    assert.equal(send(positive()),false);assert.equal(send(positive()),false);
     const good=eventSession.getSession(expectedGroup.id);
     assert.deepEqual(good?.seen_analysis_ids,[receipt.analysis_id],eventName+' positive and replay');
     assert.equal(good?.draft?.level,99);
     assert.equal(good?.draft?.analysis_target_context,null);
+    // Existing bound and legacy receipts remain compatible; no global event ban.
+    const normal=bound('event-normal-bound',existing);
+    const legacy=make('event-normal-legacy');
+    eventGroups=[...eventGroups,{...wrongGroup,revisions:[normal]},{id:'event-legacy',status:'pending',identity_context:null,identity_key:null,revisions:[legacy]}].filter((row,i,arr)=>arr.findLastIndex(other=>other.id===row.id)===i);
+    assert.equal(send({group_id:wrongGroup.id,reason:'normal_bound',revision:normal,draft:{},identity_context:existing}),false);
+    assert.equal(send({group_id:'event-legacy',reason:'normal_legacy',revision:legacy,draft:{},identity_context:null}),false);
+    assert.deepEqual(eventSession.getSession(wrongGroup.id)?.seen_analysis_ids,[normal.analysis_id]);
+    assert.deepEqual(eventSession.getSession('event-legacy')?.seen_analysis_ids,[legacy.analysis_id]);
   }
   console.log('PASS_G265_EVENT_GUARD_MISSING_EXACT_SELECTED_MERGED_ISOLATION');
 } finally {await rm(dir,{recursive:true,force:true});}
