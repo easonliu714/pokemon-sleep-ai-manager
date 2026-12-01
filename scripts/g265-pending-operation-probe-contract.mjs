@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import {observePendingOperation} from './lib/g265-pending-operation-probe.mjs';
+import {observePendingOperation,requireOperationDeadline} from './lib/g265-pending-operation-probe.mjs';
 function clock(){
   let id=0;const timers=new Map(),events=[];
   return {events,timers,setTimer:fn=>{timers.set(++id,fn);return id;},clearTimer:key=>timers.delete(key),
@@ -37,3 +37,23 @@ const flush=async()=>{for(let i=0;i<8;i++)await Promise.resolve();};
   finish('primary');assert.equal(await p,'primary');
 }
 console.log('PASS G265_PENDING_PROBE_NO_RETRY_NO_SUBSTITUTION_OR_TIMEOUT_OVERRIDE');
+
+// The independent observer still never settles its primary. The fixture's
+// separate required deadline rejects a permanently pending operation once.
+{
+  const c=clock();let calls=0,expired=0,finish;
+  const p=requireOperationDeadline(()=>{calls++;return new Promise(r=>finish=r);},{...c,phase:'4:loaded',limitMs:45000,onDeadline:()=>expired++});
+  const rejected=assert.rejects(p,e=>e.code==='G265_REQUIRED_OPERATION_DEADLINE'&&e.phase==='4:loaded');
+  await flush();c.tick();await rejected;
+  assert.equal(calls,1);assert.equal(expired,1);assert.equal(c.timers.size,0);
+  finish('late primary result');await flush();assert.equal(expired,1);
+}
+{
+  const c=clock();let expired=0;
+  assert.equal(await requireOperationDeadline(async()=>42,{...c,phase:'loaded',limitMs:45000,onDeadline:()=>expired++}),42);
+  assert.equal(expired,0);assert.equal(c.timers.size,0);
+  const original=Error('SQL failure');
+  await assert.rejects(requireOperationDeadline(async()=>{throw original;},{...c,phase:'durable',limitMs:45000}),e=>e===original);
+  assert.equal(c.timers.size,0);
+}
+console.log('PASS G265_REQUIRED_OPERATION_DEADLINE_FAIL_CLOSED_NO_RETRY');

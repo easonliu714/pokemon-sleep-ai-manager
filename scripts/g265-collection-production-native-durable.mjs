@@ -5,7 +5,7 @@
 import assert from 'node:assert/strict';
 import {chromium} from 'playwright';
 import initSqlJs from 'sql.js';
-import {observePendingOperation} from './lib/g265-pending-operation-probe.mjs';
+import {observePendingOperation,requireOperationDeadline} from './lib/g265-pending-operation-probe.mjs';
 
 const base=new URL(process.env.BASE_URL||'http://127.0.0.1:4173/');
 assert.equal(base.hostname,'127.0.0.1');
@@ -23,6 +23,7 @@ const tabs=[];
 const bootReceipts=new WeakMap();
 // Shared across try/finally: timeout cleanup must see the actual bootstrap outcome.
 let collectionBootstrapTimedOut=false;
+let collectionInspectionTimedOut=false;
 try{
   await context.route('**/g265-collection-production-disposable',route=>route.fulfill({
     status:200,contentType:'text/html',body:'<!doctype html><html><head><title>G265 disposable collection</title></head><body><nav><button data-view="guide">Guide</button></nav><main></main></body></html>'
@@ -82,7 +83,10 @@ try{
   let durableProbe=null;
   let inspectOrdinal=0;
   async function observeInspection(page,phase,action){
-    return observePendingOperation(action,{
+    // The observer deliberately does not settle the primary. Bound the
+    // required caller separately using the existing bootstrap phase limit;
+    // a stalled renderer must reject the fixture before the outer 120s kill.
+    return requireOperationDeadline(()=>observePendingOperation(action,{
       emit:(event,detail)=>console.log('G265_COLLECTION_INSPECT_DIAGNOSTIC',phase,event,JSON.stringify(detail)),
       probe:async()=>{
         const session=await context.newCDPSession(page);
@@ -92,7 +96,10 @@ try{
           return 2;
         }finally{await session.detach();}
       }
-    });
+    }),{phase:'collection-inspect:'+phase,limitMs:BOOTSTRAP_PHASE_LIMIT_MS,onDeadline:error=>{
+      collectionInspectionTimedOut=true;
+      console.log('G265_COLLECTION_INSPECT_REQUIRED_DEADLINE',phase,error.code);
+    }});
   }
   async function getDurableProbe(){
     if(durableProbe)return durableProbe;
@@ -292,6 +299,6 @@ try{
   // A timed-out Playwright command must not keep the job alive during cleanup.
   // Closing the owning Browser terminates all disposable tabs; on the normal
   // path retain the original per-tab cleanup for independent positive tests.
-  if(!collectionBootstrapTimedOut)await Promise.all(tabs.map(p=>p.close().catch(()=>{})));
+  if(!collectionBootstrapTimedOut&&!collectionInspectionTimedOut)await Promise.all(tabs.map(p=>p.close().catch(()=>{})));
   await browser.close();
 }
