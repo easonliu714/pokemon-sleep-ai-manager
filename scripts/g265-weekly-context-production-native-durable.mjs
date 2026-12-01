@@ -4,7 +4,7 @@
 import assert from 'node:assert/strict';
 import {chromium} from 'playwright';
 import initSqlJs from 'sql.js';
-import {observePendingOperation} from './lib/g265-pending-operation-probe.mjs';
+import {observePendingOperation,requireOperationDeadline} from './lib/g265-pending-operation-probe.mjs';
 
 const base=new URL(process.env.BASE_URL||'http://127.0.0.1:4173/');
 assert.equal(base.hostname,'127.0.0.1');
@@ -20,6 +20,22 @@ const pages=[];
 // a second evaluate on two live renderers is not needed for this boot fact.
 const bootReceipts=new WeakMap();
 const seedRefreshReceipts=new WeakMap();
+// Reuse Collection's existing phase budget. A deadline is a failure boundary,
+// not a successful receipt, renderer retry or SQL replay.
+const WEEKLY_REQUIRED_PHASE_LIMIT_MS=45000;
+let weeklyRequiredPhaseTimedOut=false;
+async function requiredWeeklyPhase(phase,action){
+  console.log('G265_WEEKLY_REQUIRED_'+phase+'_BEGIN');
+  const result=await requireOperationDeadline(action,{
+    phase:'weekly:'+phase,limitMs:WEEKLY_REQUIRED_PHASE_LIMIT_MS,
+    onDeadline:error=>{
+      weeklyRequiredPhaseTimedOut=true;
+      console.log('G265_WEEKLY_REQUIRED_PHASE_DEADLINE',phase,error.code);
+    }
+  });
+  console.log('G265_WEEKLY_REQUIRED_'+phase+'_ACK');
+  return result;
+}
 try{
   await context.route('**/g265-weekly-context-production-disposable',route=>route.fulfill({
     status:200,contentType:'text/html',
@@ -37,7 +53,7 @@ try{
     console.log('G265_WEEKLY_PHASE_TAB_GOTO_ACK');
     await page.addScriptTag({url:new URL('node_modules/sql.js/dist/sql-wasm.js',base).href});
     console.log('G265_WEEKLY_PHASE_TAB_PRODUCTION_BOOT_BEGIN');
-    const receipt=await page.evaluate(async({seedRefresh})=>{
+    const receipt=await requiredWeeklyPhase(seedRefresh?'SEED_BOOT_REFRESH':'CONTENDER_BOOT',()=>page.evaluate(async({seedRefresh})=>{
       const boot=window.initSqlJs;
       if(typeof boot!=='function')throw Error('G265_WEEKLY_SQLJS_MISSING');
       window.initSqlJs=()=>boot({locateFile:f=>'/node_modules/sql.js/dist/'+f});
@@ -67,7 +83,7 @@ try{
         console.log('G265_WEEKLY_SEED_REFRESH_CALL_ACK',refreshed.status);
       }
       return {boot:window.__boot,refreshed};
-    },{seedRefresh});
+    },{seedRefresh}));
     assert.equal(typeof receipt?.boot?.boot_persist_skipped,'boolean','G265_WEEKLY_BOOT_RECEIPT_MISSING');
     bootReceipts.set(page,Object.freeze(receipt.boot));
     if(seedRefresh){
@@ -104,7 +120,7 @@ try{
     // Keep the original loaded SQL read and all assertions. Renderer entry,
     // each SQL call and serialization are distinct evidence; only on a
     // pending operation probe the same target through independent CDP.
-    const loaded=await observePendingOperation(()=>page.evaluate(()=>{
+    const loaded=await requiredWeeklyPhase('LOADED_INSPECT',()=>observePendingOperation(()=>page.evaluate(()=>{
       console.log('G265_WEEKLY_LOADED_PHASE_ENTER');
       const loaded=window.__db.rows('SELECT context_id,week_start,base_notes FROM weekly_context ORDER BY context_id');
       console.log('G265_WEEKLY_LOADED_PHASE_ROWS_ACK');
@@ -122,11 +138,11 @@ try{
           return 2;
         }finally{await session.detach();}
       }
-    });
+    }));
     console.log('G265_WEEKLY_LOADED_PHASE_NODE_ACK');
     const probe=await getDurableProbe();
     console.log('G265_WEEKLY_PHASE_STORAGE_ORACLE_BEGIN');
-    const durable=await probe.evaluate(async()=>{
+    const durable=await requiredWeeklyPhase('DURABLE_INSPECT',()=>probe.evaluate(async()=>{
       console.log('G265_WEEKLY_IDB_PHASE_OPEN_BEGIN');
       const idb=await new Promise((resolve,reject)=>{
         const request=indexedDB.open('pokemon_sleep_ai_manager');
@@ -159,7 +175,7 @@ try{
             return btoa(binary);
           })};
       }finally{idb.close();}
-    });
+    }));
     // Preserve the same observation contract. Every byte, revision and count
     // comes from one native readonly IDB transaction; loaded SQL comes only
     // from the original live contender/freshly booted page.
@@ -169,7 +185,7 @@ try{
     return {...durable,...loaded};
   }
   async function submit(page,week,notes){
-    return page.evaluate(async({week,notes})=>{
+    return requiredWeeklyPhase('WEEKLY_SUBMIT',()=>page.evaluate(async({week,notes})=>{
       const form=document.getElementById('weeklyContextForm');
       // The real weekly-context authority intentionally disables week_start.
       // A disabled control is absent from FormData; never re-enable it or
@@ -193,7 +209,7 @@ try{
         return {ok:false,code:error?.code||error?.message||String(error),
           rows:window.__db.rows('SELECT context_id,week_start,base_notes FROM weekly_context ORDER BY context_id')};
       }
-    },{week,notes});
+    },{week,notes}));
   }
   // First-install migrations and async public-master refresh may create
   // legitimate early generations. Settle ONLY in an isolated seed tab.
@@ -292,9 +308,12 @@ try{
     'G265_BONUS_TWO_TABS_MUST_BIND_SAME_DURABLE_REVISION');
   const bonusWeek='2026-11-09';
   async function savedBonus(page){
-    return page.evaluate(week=>window.__db.rows(
+    // The independent IDB oracle may be foreground after inspect(). Read the
+    // original live loaded page; never reload, substitute or retry the read.
+    await requiredWeeklyPhase('BONUS_READ_FOREGROUND',()=>page.bringToFront());
+    return requiredWeeklyPhase('BONUS_LOADED_READ',()=>page.evaluate(week=>window.__db.rows(
       'SELECT value_json FROM settings WHERE key=?',['weekly_activity_bonus:'+week])[0]?.value_json??null,
-      bonusWeek);
+      bonusWeek));
   }
   assert.equal(await savedBonus(bonusWriter),null,'G265_BONUS_BEFORE_WRITE_MUST_BE_ABSENT');
   assert.equal(await savedBonus(bonusStale),null,'G265_BONUS_STALE_BEFORE_WRITE_MUST_BE_ABSENT');
@@ -374,7 +393,7 @@ try{
   await bonusAckLostPage.bringToFront();
   console.log('G265_BONUS_PHASE_BEFORE_ACK_LOSS_INSTRUMENTATION');
   console.log('G265_BONUS_PHASE_BEFORE_POSTCOMMIT_APPLICATION_ACK_LOSS');
-  const unknownAck=await observePendingOperation(()=>bonusAckLostPage.evaluate(async week=>{
+  const unknownAck=await requiredWeeklyPhase('BONUS_ACK_LOSS',()=>observePendingOperation(()=>bonusAckLostPage.evaluate(async week=>{
     console.log('G265_BONUS_ACK_LOSS_RENDERER_ENTER');
     window.__g265BonusLostAckObserved=false;
     window.__g265BonusAckLossNativeCompleteCount=0;
@@ -442,7 +461,7 @@ try{
         return 2;
       }finally{await session.detach();}
     }
-  });
+  }));
   console.log('G265_BONUS_PHASE_AFTER_POSTCOMMIT_APPLICATION_ACK_LOSS');
   assert.equal(unknownAck.nativeCompleteCount,1,'G265_BONUS_ACK_DROP_EXACTLY_ONE_NATIVE_COMPLETE');
   assert.equal(unknownAck.observed,true,'G265_BONUS_ACK_DROP_REAL_IDB_COMMIT_NOT_REACHED');
@@ -477,13 +496,13 @@ try{
   const loadedAfterUnknownAck=JSON.parse(await savedBonus(bonusAckLostPage));
   assert.equal(loadedAfterUnknownAck.values.pot_multiplier,5,
     'G265_BONUS_ACK_DROP_COMMITTED_IN_MEMORY_VALUE');
-  const deniedAckRetry=await bonusAckLostPage.evaluate(async week=>{
+  const deniedAckRetry=await requiredWeeklyPhase('BONUS_STICKY_DENIAL',()=>bonusAckLostPage.evaluate(async week=>{
     const api=await import('/assets/js/weekly-manual-activity-bonuses.js');
     try{
       await api.saveWeeklyManualActivityBonus({weekStart:week,values:{pot_multiplier:6}});
       return {ok:true};
     }catch(error){return {ok:false,code:error?.code||error?.message||String(error)};}
-  },bonusWeek);
+  },bonusWeek));
   assert.equal(deniedAckRetry.ok,false,'G265_BONUS_ACK_DROP_MUST_DENY_SAME_PAGE_RETRY');
   assert.deepEqual(JSON.parse(await savedBonus(bonusAckLostPage)),loadedAfterUnknownAck,
     'G265_BONUS_ACK_DROP_RETRY_MUST_NOT_MUTATE_LOADED_SQL_IMAGE');
@@ -510,6 +529,7 @@ try{
 
   console.log('PASS G265_PRODUCTION_WEEKLY_ACTIVITY_BONUS_NATIVE_TWO_TAB_STALE_ZERO_SQL_SHA_REVISION_ACK_STICKY_FRESH_RELOAD');
 }finally{
-  await Promise.all(pages.map(p=>p.close().catch(()=>{})));
+  // Do not await each unresponsive disposable renderer after a required timeout.
+  if(!weeklyRequiredPhaseTimedOut)await Promise.all(pages.map(p=>p.close().catch(()=>{})));
   await browser.close();
 }

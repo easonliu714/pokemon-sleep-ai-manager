@@ -221,6 +221,12 @@ assert.match(weeklySeedFixture,/const loaded=window\.__db\.rows\('SELECT context
 assert.match(weeklySeedFixture,/const publicEvents=window\.__db\.rows\('SELECT COUNT\(\*\) AS n FROM public_event_master'\)/);
 assert.match(nativeJob,/timeout --signal=TERM --kill-after=10s 120s node/);
 replayTopologyContract('scripts/g265-pending-operation-probe-contract.mjs');
+// Required Weekly phases must reject a hang, never turn it into a pass.
+assert.match(weeklySeedFixture,/const WEEKLY_REQUIRED_PHASE_LIMIT_MS=45000/);
+assert.match(weeklySeedFixture,/phase:'weekly:'\+phase,limitMs:WEEKLY_REQUIRED_PHASE_LIMIT_MS/);
+for(const phase of ['SEED_BOOT_REFRESH','LOADED_INSPECT','DURABLE_INSPECT','WEEKLY_SUBMIT','BONUS_READ_FOREGROUND','BONUS_LOADED_READ','BONUS_ACK_LOSS','BONUS_STICKY_DENIAL'])assert.ok(weeklySeedFixture.includes("'"+phase+"'"));
+assert.match(weeklySeedFixture,/if\(!weeklyRequiredPhaseTimedOut\)await Promise\.all\(pages\.map/);
+
 
 // Collection observations must keep live loaded rows separate from a native
 // readonly durable oracle; neither can substitute for the other.
