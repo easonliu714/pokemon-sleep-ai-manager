@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import {observePendingOperation,requireOperationDeadline} from './lib/g265-pending-operation-probe.mjs';
+import {observePendingOperation,requireOperationDeadline,observeLoadedBeforeDurable} from './lib/g265-pending-operation-probe.mjs';
 function clock(){
   let id=0;const timers=new Map(),events=[];
   return {events,timers,setTimer:fn=>{timers.set(++id,fn);return id;},clearTimer:key=>timers.delete(key),
@@ -57,3 +57,32 @@ console.log('PASS G265_PENDING_PROBE_NO_RETRY_NO_SUBSTITUTION_OR_TIMEOUT_OVERRID
   assert.equal(c.timers.size,0);
 }
 console.log('PASS G265_REQUIRED_OPERATION_DEADLINE_FAIL_CLOSED_NO_RETRY');
+
+// Read-only initial orchestration: exact receipt association, order and
+// first-failure rejection. Synthetic callbacks, not a native browser pass.
+{
+  const calls=[],pages=['writer','stale','native'];
+  const actual=await observeLoadedBeforeDurable(pages,{
+    readLoaded:async page=>{calls.push('loaded:'+page);return {page,rows:[page]};},
+    readDurable:async receipt=>{calls.push('durable:'+receipt.page);return {...receipt,hash:'hash:'+receipt.page};}
+  });
+  assert.deepEqual(calls,['loaded:writer','loaded:stale','loaded:native','durable:writer','durable:stale','durable:native']);
+  assert.deepEqual(actual.map(x=>[x.page,x.rows[0],x.hash]),pages.map(p=>[p,p,'hash:'+p]));
+}
+{
+  const calls=[],original=Error('stale renderer stalled');
+  await assert.rejects(observeLoadedBeforeDurable(['writer','stale','native'],{
+    readLoaded:async page=>{calls.push('loaded:'+page);if(page==='stale')throw original;return page;},
+    readDurable:async receipt=>{calls.push('durable:'+receipt);return receipt;}
+  }),e=>e===original);
+  assert.deepEqual(calls,['loaded:writer','loaded:stale']);
+}
+{
+  const calls=[],original=Error('durable oracle failed');
+  await assert.rejects(observeLoadedBeforeDurable(['writer','stale','native'],{
+    readLoaded:async page=>{calls.push('loaded:'+page);return page;},
+    readDurable:async receipt=>{calls.push('durable:'+receipt);if(receipt==='stale')throw original;return receipt;}
+  }),e=>e===original);
+  assert.deepEqual(calls,['loaded:writer','loaded:stale','loaded:native','durable:writer','durable:stale']);
+}
+console.log('PASS G265_COLLECTION_INITIAL_LIVE_READS_BEFORE_DURABLE_NO_RETRY');

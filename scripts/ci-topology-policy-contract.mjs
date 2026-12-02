@@ -245,6 +245,12 @@ assert.match(collectionFixture,/G265_STALE_MUST_NOT_OVERWRITE_IDB_PRIMARY/);
 assert.match(collectionFixture,/G265_REAL_STORAGE_NATIVE_STALE_REVISION_MUST_REFUSE_LEASE/);
 for(const phase of ['LOADED_ENTER','LOADED_RETURN','LOADED_NODE_ACK','IDB_ENTER','IDB_OPEN_ACK','IDB_TX_ACK','DIGEST_ACK','IDB_RETURN','DURABLE_NODE_ACK'])
   assert.ok(collectionFixture.includes('G265_COLLECTION_INSPECT_'+phase));
+
+assert.match(collectionFixture,/async function inspectLoaded\(page\)/);
+assert.match(collectionFixture,/async function inspectDurable\(\{id,loadedRows\}\)/);
+assert.match(collectionFixture,/return inspectDurable\(await inspectLoaded\(page\)\)/);
+assert.match(collectionFixture,/const \[before,staleBefore,nativeBefore\]=await observeLoadedBeforeDurable\(\s*\[writer,stale,nativeProbe\],\{readLoaded:inspectLoaded,readDurable:inspectDurable\}\)/);
+
 console.log('PASS G265_COLLECTION_INDEPENDENT_DURABLE_ORACLE_NO_SUBSTITUTION');
 
 

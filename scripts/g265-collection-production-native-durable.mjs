@@ -5,7 +5,7 @@
 import assert from 'node:assert/strict';
 import {chromium} from 'playwright';
 import initSqlJs from 'sql.js';
-import {observePendingOperation,requireOperationDeadline} from './lib/g265-pending-operation-probe.mjs';
+import {observePendingOperation,requireOperationDeadline,observeLoadedBeforeDurable} from './lib/g265-pending-operation-probe.mjs';
 
 const base=new URL(process.env.BASE_URL||'http://127.0.0.1:4173/');
 assert.equal(base.hostname,'127.0.0.1');
@@ -113,7 +113,7 @@ try{
     durableProbe=probe;
     return probe;
   }
-  async function inspect(page){
+  async function inspectLoaded(page){
     const id=++inspectOrdinal;
     console.log('G265_COLLECTION_INSPECT_BEGIN',id);
     await page.bringToFront();
@@ -125,6 +125,9 @@ try{
       return loadedRows;
     }));
     console.log('G265_COLLECTION_INSPECT_LOADED_NODE_ACK',id);
+    return {id,loadedRows};
+  }
+  async function inspectDurable({id,loadedRows}){
     const probe=await getDurableProbe();
     const durable=await observeInspection(probe,id+':durable',()=>probe.evaluate(async()=>{
       console.log('G265_COLLECTION_INSPECT_IDB_ENTER');
@@ -159,6 +162,9 @@ try{
     console.log('G265_COLLECTION_INSPECT_DURABLE_NODE_ACK',id);
     assert.equal(durable.hash,durable.revision?.sha256,'G265_COLLECTION_ORACLE_ATOMIC_SHA');
     return {...durable,loadedRows};
+  }
+  async function inspect(page){
+    return inspectDurable(await inspectLoaded(page));
   }
   async function submit(page,species){
     return page.evaluate(async value=>{
@@ -228,9 +234,14 @@ try{
   // Diagnose the exact durable revision after each tab's boot, without assuming
   // that separate asynchronous initialization paths share one generation.
   // This is an observation-only probe: no synthetic write or retry is allowed.
-  const before=await inspect(writer);
-  const staleBefore=await inspect(stale);
-  const nativeBefore=await inspect(nativeProbe);
+  // Initial contenders are all booted and no fixture mutation has begun.
+  // The failure log repeatedly stopped on the second loaded read immediately
+  // after a durable oracle dispatch. Complete the original live loaded reads
+  // first, then one independent atomic IDB observation per receipt. No boot
+  // receipt, cached data, reload or retry may replace these live reads.
+  const [before,staleBefore,nativeBefore]=await observeLoadedBeforeDurable(
+    [writer,stale,nativeProbe],{readLoaded:inspectLoaded,readDurable:inspectDurable});
+
   const revisionEvidence={
     writer:{generation:before.revision?.generation,revisionSha:before.revision?.sha256,bytesSha:before.hash,loadedRows:before.loadedRows.length},
     stale:{generation:staleBefore.revision?.generation,revisionSha:staleBefore.revision?.sha256,bytesSha:staleBefore.hash,loadedRows:staleBefore.loadedRows.length},

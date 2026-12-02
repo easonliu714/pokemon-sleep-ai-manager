@@ -40,3 +40,14 @@ export async function requireOperationDeadline(operation,{phase,limitMs,onDeadli
     ]);
   }finally{clearTimer(timer);}
 }
+
+// Initial read-only fixture observations: complete each original contender
+// loaded read before dispatching to the separate durable oracle. Each read
+// happens once; failure aborts the batch and no receipt is substituted.
+export async function observeLoadedBeforeDurable(pages,{readLoaded,readDurable}){
+  const loaded=[];
+  for(const page of pages)loaded.push(await readLoaded(page));
+  const result=[];
+  for(const receipt of loaded)result.push(await readDurable(receipt));
+  return result;
+}
