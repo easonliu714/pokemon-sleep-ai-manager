@@ -352,7 +352,18 @@ function renderGroupNotice(){
 }
 
 globalThis.addEventListener('pokemon-sleep:analysis-revision-saved',event=>upsertRevision(event.detail?.revision||event.detail||{}));
-globalThis.addEventListener('pokemon-sleep:analysis-confirmation-terminal',event=>closeActiveGroup(event?.detail?.reason||'confirmation_terminal'));
+// A durable ACK can arrive after the user has navigated. Close only the submitted group.
+function closeTerminalGroup(detail={}){
+  const id=detail.group_id,reason=detail.reason||'confirmation_terminal';
+  if(!id||id===activeGroupId)return closeActiveGroup(reason);
+  const submitted=groups.get(id);
+  if(!submitted||submitted.status==='closed')return null;
+  submitted.status='closed';submitted.closed_at=nowIso();submitted.close_reason=reason;
+  trace('confirmation_background_group_closed',{group_id:id,reason});
+  publishNavigation('background_terminal');
+  return submitted;
+}
+globalThis.addEventListener('pokemon-sleep:analysis-confirmation-terminal',event=>closeTerminalGroup(event?.detail||{}));
 
 globalThis.PokemonSleepMultiCaptureConsistency={
   normalizeRevision,mergeDraft,overlayExistingBaseline,shouldStartNewGroupForRevision,upsertRevision,selectGroup,replaceActiveDraft,navigateReviewGroup,advanceReviewGroup,closeActiveGroup,getNavigationState,publishNavigation,

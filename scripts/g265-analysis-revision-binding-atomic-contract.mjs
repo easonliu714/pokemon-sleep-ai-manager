@@ -234,4 +234,44 @@ try {
     assert.deepEqual(eventSession.getSession('event-legacy')?.seen_analysis_ids,[legacy.analysis_id]);
   }
   console.log('PASS_G265_EVENT_GUARD_MISSING_EXACT_SELECTED_MERGED_ISOLATION');
+
+  // Execute the actual Apply function body with a controlled snapshot/ACK.
+  // Synthetic dependencies only: verifies receipt routing, not native durability.
+  const {readFile}=await import('node:fs/promises');
+  const applySource=await readFile(new URL('../assets/js/analysis-confirmation-workbench.js',import.meta.url),'utf8');
+  const coreSource=await readFile(new URL('../assets/js/data-consistency-multicapture.js',import.meta.url),'utf8');
+  const applyBody=applySource.slice(applySource.indexOf('let applyInFlight=false;'),applySource.indexOf('\nfunction activateGroup('));
+  const probeApply=new Function('phase','mode',[
+    "let currentRevision={analysis_id:'A',source_image_ref:'image-A',revision_no:1},currentGroupId='group-A';",
+    "const calls=[],status={},rows=()=>[],root={querySelector:s=>s==='#analysisConfirmationStatus'?status:s.includes('checked')?{value:mode}:{value:''}};",
+    "const ensureRoot=()=>root,readDraft=()=>({species:'Pikachu',ingredients:[],subskills:[]}),makeId=()=> 'new-id',patchValue=(v,b)=>v??b??null;",
+    "const run=(sql,args)=>calls.push({sql,args}),switchGroup=()=>{currentRevision={analysis_id:'B',source_image_ref:'image-B',revision_no:2};currentGroupId='group-B'};",
+    "const snapshot=async()=>{if(phase==='snapshot')switchGroup();if(phase==='mutate')currentRevision.analysis_id='B'},begin=()=>calls.push('BEGIN'),commit=()=>calls.push('COMMIT'),persist=async()=>{calls.push('ACK');if(phase==='ack')switchGroup()},rollback=()=>calls.push('ROLLBACK');",
+    "const sealConfirmation=()=>calls.push('SEAL'),dispatchConfirmationTerminal=(reason,detail)=>calls.push({reason,detail}),canonical=()=>null,meaningful=v=>v!=null&&v!=='',trace=()=>{};",
+    "const globalThis={dispatchEvent:e=>calls.push(e.detail)},CustomEvent=class{constructor(type,{detail}){this.detail=detail}};",
+    applyBody,
+    "return applyConfirmed().then(()=>({calls,status}));"
+  ].join('\n'));
+  for(const mode of ['hold','new']){
+    for(const phase of ['snapshot','mutate']){const stale=await probeApply(phase,mode);assert.deepEqual(stale.calls,[],'changed group/receipt before SQL must never write or terminate');}
+    const normal=await probeApply('none',mode);
+    const late=await probeApply('ack',mode);
+    for(const result of [normal,late]){
+      const observation=result.calls.find(x=>x?.sql?.includes('pokemon_analysis_observation'));
+      assert.equal(observation?.args[0],'obs:A:1');assert.equal(observation?.args[3],'image-A');assert.equal(observation?.args[4],'A');
+      assert.equal(result.calls.find(x=>x?.reason)?.detail.group_id,'group-A');
+      assert.equal(result.calls.find(x=>x?.reason)?.detail.analysis_id,'A');
+      assert.equal(result.calls.filter(x=>x==='ACK').length,1);
+    }
+    assert.ok(normal.calls.includes('SEAL'));assert.ok(!late.calls.includes('SEAL'),'late ACK must not seal another review');
+  }
+  const terminalBody=coreSource.slice(coreSource.indexOf('function closeTerminalGroup('),coreSource.indexOf("\nglobalThis.addEventListener('pokemon-sleep:analysis-confirmation-terminal'"));
+  const probeTerminal=new Function("id",[
+    "let activeGroupId='B';const groups=new Map([['A',{status:'pending'}],['B',{status:'pending'}]]),nowIso=()=> 'now',trace=()=>{},publishNavigation=()=>{},closeActiveGroup=()=>{groups.get(activeGroupId).status='closed'};",
+    terminalBody,
+    "closeTerminalGroup({group_id:id,reason:'applied'});return [...groups.values()].map(x=>x.status)"
+  ].join('\n'));
+  assert.deepEqual(probeTerminal('A'),['closed','pending']);assert.deepEqual(probeTerminal('missing'),['pending','pending']);assert.deepEqual(probeTerminal('B'),['pending','closed']);
+  console.log('PASS_G265_CONFIRMATION_APPLY_FROZEN_RECEIPT_AND_TERMINAL_ROUTING');
+
 } finally {await rm(dir,{recursive:true,force:true});}
