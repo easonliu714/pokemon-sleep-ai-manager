@@ -904,7 +904,7 @@ jobs:
       - name: G265 War Room Production Native Chromium Two-Tab Durable CAS Gate
         env:
           BASE_URL: http://127.0.0.1:4173/
-        run: node scripts/g265-warroom-production-native-durable.mjs
+        run: timeout --signal=TERM --kill-after=10s 120s node scripts/g265-warroom-production-native-durable.mjs
 
       # G9R: candidate-only November recipes; never activate unverified formulas.
       - name: Verify G9R November recipe non-ACTIVE evidence HOLD

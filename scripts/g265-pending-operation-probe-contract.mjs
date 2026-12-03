@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
 import {observePendingOperation,requireOperationDeadline,observeLoadedBeforeDurable} from './lib/g265-pending-operation-probe.mjs';
 function clock(){
   let id=0;const timers=new Map(),events=[];
@@ -86,3 +87,28 @@ console.log('PASS G265_REQUIRED_OPERATION_DEADLINE_FAIL_CLOSED_NO_RETRY');
   assert.deepEqual(calls,['loaded:writer','loaded:stale','loaded:native','durable:writer','durable:stale']);
 }
 console.log('PASS G265_COLLECTION_INITIAL_LIVE_READS_BEFORE_DURABLE_NO_RETRY');
+
+ // Execute the actual fixture deadline wrapper with controlled time; no native claim.
+ const warroomSource=readFileSync(new URL('./g265-warroom-production-native-durable.mjs',import.meta.url),'utf8');
+ const wrapperSource=warroomSource.slice(warroomSource.indexOf('const WARROOM_REQUIRED_PHASE_LIMIT_MS='),warroomSource.indexOf('\ntry {'));
+ const buildWarroom=new Function('requireOperationDeadline','console',wrapperSource+'\nreturn {run:requiredWarroomPhase,timedOut:()=>warroomRequiredPhaseTimedOut};');
+ {
+   const c=clock(),events=[];let calls=0,late;
+   const wrapper=buildWarroom((action,options)=>requireOperationDeadline(action,{...options,setTimer:c.setTimer,clearTimer:c.clearTimer}),{log:(...args)=>events.push(args)});
+   const pending=wrapper.run('INSPECT_3',()=>{calls++;return new Promise(resolve=>late=resolve);});
+   const rejected=assert.rejects(pending,e=>e.code==='G265_REQUIRED_OPERATION_DEADLINE'&&e.phase==='warroom:INSPECT_3');
+   await flush();c.tick();await rejected;
+   assert.equal(calls,1);assert.equal(wrapper.timedOut(),true);assert.equal(c.timers.size,0);
+   late('late receipt');await flush();
+   assert.deepEqual(events.map(e=>e[0]),['G265_WARROOM_REQUIRED_PHASE_BEGIN','G265_WARROOM_REQUIRED_PHASE_DEADLINE']);
+ }
+ {
+   const c=clock(),events=[];
+   const wrapper=buildWarroom((action,options)=>requireOperationDeadline(action,{...options,setTimer:c.setTimer,clearTimer:c.clearTimer}),{log:(...args)=>events.push(args)});
+   assert.equal(await wrapper.run('INSPECT_1',async()=>42),42);assert.equal(wrapper.timedOut(),false);
+   const original=Error('native failure');
+   await assert.rejects(wrapper.run('SUBMIT',async()=>{throw original;}),e=>e===original);
+   assert.deepEqual(events.map(e=>e[0]),['G265_WARROOM_REQUIRED_PHASE_BEGIN','G265_WARROOM_REQUIRED_PHASE_ACK','G265_WARROOM_REQUIRED_PHASE_BEGIN']);
+   assert.equal(c.timers.size,0);
+ }
+ console.log('PASS G265_WARROOM_REQUIRED_DEADLINE_ACTUAL_WRAPPER');
