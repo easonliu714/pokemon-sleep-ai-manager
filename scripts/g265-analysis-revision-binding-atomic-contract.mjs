@@ -246,14 +246,14 @@ try {
     "const calls=[],status={},rows=()=>[],root={querySelector:s=>s==='#analysisConfirmationStatus'?status:s.includes('checked')?{value:mode}:{value:''}};",
     "const ensureRoot=()=>root,readDraft=()=>({species:'Pikachu',ingredients:[],subskills:[]}),makeId=()=> 'new-id',patchValue=(v,b)=>v??b??null;",
     "const run=(sql,args)=>calls.push({sql,args}),switchGroup=()=>{currentRevision={analysis_id:'B',source_image_ref:'image-B',revision_no:2};currentGroupId='group-B'};",
-    "const snapshot=async()=>{if(phase==='snapshot')switchGroup();if(phase==='mutate')currentRevision.analysis_id='B'},begin=()=>calls.push('BEGIN'),commit=()=>calls.push('COMMIT'),persist=async()=>{calls.push('ACK');if(phase==='ack')switchGroup()},rollback=()=>calls.push('ROLLBACK');",
+    "let hold=phase==='reconciliation';const snapshot=async()=>{if(phase==='snapshot')switchGroup();if(phase==='mutate')currentRevision.analysis_id='B';if(phase==='reconciliation_after_snapshot')hold=true},begin=()=>calls.push('BEGIN'),commit=()=>calls.push('COMMIT'),persist=async()=>{calls.push('ACK');if(phase==='ack')switchGroup()},rollback=()=>calls.push('ROLLBACK');",
     "const sealConfirmation=()=>calls.push('SEAL'),dispatchConfirmationTerminal=(reason,detail)=>calls.push({reason,detail}),canonical=()=>null,meaningful=v=>v!=null&&v!=='',trace=()=>{};",
-    "const globalThis={dispatchEvent:e=>calls.push(e.detail)},CustomEvent=class{constructor(type,{detail}){this.detail=detail}};",
+    "const globalThis={PokemonSleepManualSaveAuthorityPromotionV042742:{getReconciliationHold:()=>hold?{status:'MANUAL_SAVE_RECONCILIATION_REQUIRED'}:null},dispatchEvent:e=>calls.push(e.detail)},CustomEvent=class{constructor(type,{detail}){this.detail=detail}};",
     applyBody,
     "return applyConfirmed().then(()=>({calls,status}));"
   ].join('\n'));
   for(const mode of ['hold','new']){
-    for(const phase of ['snapshot','mutate']){const stale=await probeApply(phase,mode);assert.deepEqual(stale.calls,[],'changed group/receipt before SQL must never write or terminate');}
+    for(const phase of ['snapshot','mutate','reconciliation','reconciliation_after_snapshot']){const stale=await probeApply(phase,mode);assert.deepEqual(stale.calls,[],'changed or unresolved group/receipt before SQL must never write or terminate');}
     const normal=await probeApply('none',mode);
     const late=await probeApply('ack',mode);
     for(const result of [normal,late]){
@@ -308,5 +308,45 @@ try {
   assert.deepEqual(probeCoreReceipt(true),{receiptLevel:11,liveLevel:99});
   assert.deepEqual(probeCoreReceipt(false),{receiptLevel:99,liveLevel:99});
   console.log('PASS_G265_MANUAL_SAVE_COMPENSATION_AUTHORITY_ISOLATION');
+
+  // Resume the negative-first consumer specimen from Issue #861 checkpoint
+  // 7379617161; run actual UI functions with synthetic DOM/authority inputs.
+  {
+    const s=manualSource;
+const l=s.split('\n');
+const a=l.findIndex(x=>x.startsWith('  const acceptDetail='));
+const b=l.findIndex(x=>x.startsWith('  function saveManual()'));
+const c=l.findIndex(x=>x.startsWith('  const guardAction='));
+assert.ok(a>=0&&b>a&&c>b,'actual consumer boundaries');
+const policy=s.slice(s.indexOf('export function confirmationActionPolicy'),s.indexOf('\nfunction nodeValue')).replace('export function','function');
+const helper=s.slice(s.indexOf('export function createManualSaveReconciliationGuard'),s.indexOf('\nexport function installExplicitManualDraftSave')).replace('export function','function');
+const build=new Function([
+  policy,
+  "const scope={},clone=v=>JSON.parse(JSON.stringify(v)),text=v=>String(v??'').trim(),touched=new Set(['field:level']);let authority={group_id:'A',analysis_id:'a',revision_no:1},authoritativeDraft={level:10},lastStatus=null,lastDriftSignature='';",
+  "const root=()=>({}),trace=()=>{},mount=()=>{},traceSystemDrift=()=>{},setStatus=(message,kind)=>{lastStatus={message,kind}},isLegacyCorrectedConfirmationEvent=()=>false,revisionAuthorityFromDetail=d=>({group_id:d.group_id,analysis_id:d.revision.analysis_id,revision_no:d.revision.revision_no}),repairDraft=d=>clone(d.draft),currentClassification=()=>({manual_dirty:touched.size>0,unauthorized_drift:false,manual_keys:[...touched],unauthorized_keys:[]}),revisionAuthorityMatches=()=>({ok:true,group:{draft:{level:10}}}),consistency={getState:()=>({})},applyManualPatch=()=>({level:11}),rawPromotion=()=>({ok:false,status:'GROUP_MISMATCH',rollback_ok:false,reconciliation_required:true}),persistManualDraft=(draft,expected)=>reconciliation.run(expected,rawPromotion);",
+  helper,
+  "const reconciliation=createManualSaveReconciliationGuard(),refreshDirtyStatus=()=>{};",
+  l[a],l.slice(b,c).join('\n'),l[c],
+  "let saved=saveManual(),firstBlocked=false,secondBlocked=false;",
+  "guardAction({target:{id:'applyConfirmedAnalysis'},preventDefault(){firstBlocked=true}});",
+  "acceptDetail({group_id:'A',revision:{analysis_id:'a',revision_no:1},draft:{level:11}},'group_selected');",
+  "guardAction({target:{id:'applyConfirmedAnalysis'},preventDefault(){secondBlocked=true}});",
+  "const originalHold=reconciliation.getHold('A');acceptDetail({group_id:'B',revision:{analysis_id:'b',revision_no:1},draft:{level:20}},'group_selected');let unrelatedBlocked=false;guardAction({target:{id:'applyConfirmedAnalysis'},preventDefault(){unrelatedBlocked=true}});acceptDetail({group_id:'A',revision:{analysis_id:'a2',revision_no:2},draft:{level:12}},'revision_merged');let newerBlocked=false;guardAction({target:{id:'applyConfirmedAnalysis'},preventDefault(){newerBlocked=true}});return {saved,firstBlocked,secondBlocked,originalHold,unrelatedBlocked,newerBlocked};"
+].join('\n'));
+const actual=build();
+assert.equal(actual.saved.reconciliation_required,true);
+assert.equal(actual.firstBlocked,true);
+assert.equal(actual.secondBlocked,true,'unresolved reconciliation cannot be cleared by same-group selected event');
+assert.equal(actual.unrelatedBlocked,false);assert.equal(actual.newerBlocked,true);assert.equal(actual.originalHold.analysis_id,'a');
+
+    const factory=new Function('text','clone',helper+'\nreturn createManualSaveReconciliationGuard;')(v=>String(v??'').trim(),v=>JSON.parse(JSON.stringify(v)));
+    const g=factory(),expected={group_id:'A',analysis_id:'a',revision_no:1,source_image_ref:'img-a'};
+    let calls=0;const success=g.run(expected,()=>{calls++;assert.equal(g.getHold('A').status,'PROMOTION_IN_FLIGHT');assert.equal(g.run(expected,()=>{calls++;}).ok,false);return {ok:true};});
+    assert.equal(success.ok,true);assert.equal(calls,1);assert.equal(g.getHold('A'),null);
+    assert.equal(g.run(expected,()=>({ok:false,rollback_ok:true,reconciliation_required:false})).ok,false);assert.equal(g.getHold('A'),null);
+    assert.equal(g.run(expected,()=>{throw Error('uncertain')}).reconciliation_required,true);assert.equal(g.getHold('A').source_image_ref,'img-a');assert.equal(g.getHold('B'),null);
+    assert.equal(g.run({...expected,revision_no:2},()=>{throw Error('must not run')}).status,'MANUAL_SAVE_RECONCILIATION_REQUIRED');
+    console.log('PASS_G265_MANUAL_SAVE_RECONCILIATION_GUARD');
+  }
 
 } finally {await rm(dir,{recursive:true,force:true});}
