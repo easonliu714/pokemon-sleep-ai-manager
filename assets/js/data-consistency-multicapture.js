@@ -242,7 +242,7 @@ function selectGroup(groupId,{reason='manual_select'}={}){
   const current=activeGroup();if(current&&current.id!==next.id)current.status='pending';
   next.status='active';next.updated_at=nowIso();activeGroupId=next.id;dispatchSelected(next,reason);publishNavigation(reason);setTimeout(renderGroupNotice,0);return next;
 }
-function replaceActiveDraft(draft,{reason='manual_navigation_snapshot'}={}){
+function replaceActiveDraft(draft,{reason='manual_navigation_snapshot',captureReceipt=false}={}){
   const current=activeGroup();if(!current||!draft)return null;
   const metadata={
     source_refs:[...(current.draft?.source_refs||[])],
@@ -256,8 +256,10 @@ function replaceActiveDraft(draft,{reason='manual_navigation_snapshot'}={}){
   };
   current.draft={...current.draft,...clone(draft),...metadata};
   current.updated_at=nowIso();
+  // Capture the exact written state before synchronous trace callbacks can reenter.
+  const receipt=captureReceipt?clone(current):null;
   trace('confirmation_group_manual_draft_saved',{group_id:current.id,reason,species:current.draft?.species||null,nickname:current.draft?.nickname||null,target_mode:current.identity_context?.mode||'legacy'});
-  return current;
+  return captureReceipt?receipt:current;
 }
 function navigateReviewGroup(offset,{reason=null,createIfEmpty=false}={}){
   const step=Number(offset)<0?-1:1;

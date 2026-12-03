@@ -195,8 +195,10 @@ export function rebindVisibleAuthorityForSave(consistency,expected={}){
 
 export function promoteExplicitManualSaveAuthority({scope=globalThis,consistency=scope?.PokemonSleepMultiCaptureConsistency,expected={},draft={},coreWriter=productionCoreDraftWriter,fallbackWriter=null}={}){
   if(!consistency||typeof consistency.getState!=='function')return {ok:false,status:'CONSISTENCY_NOT_READY'};
+  expected=clone(expected);
   const match=revisionAuthorityMatches(expected,consistency.getState());
   if(!match.ok)return match;
+  if(match.group.status==='closed')return {ok:false,status:'GROUP_CLOSED'};
   const sourceMatch=exactSourceAuthorityMatches(expected,match.group);
   if(!sourceMatch.ok)return sourceMatch;
   const formAuthority=scope?.PokemonSleepReviewGroupAuthorityV042718||null;
@@ -210,32 +212,50 @@ export function promoteExplicitManualSaveAuthority({scope=globalThis,consistency
   if(!formAuthority||typeof formAuthority.close!=='function'||typeof formAuthority.acceptCoreDraft!=='function')return {ok:false,status:'FORM_AUTHORITY_PROMOTION_UNAVAILABLE'};
 
   const groupId=text(expected.group_id),beforeDraft=clone(match.group.draft||{});
+  let writtenDraft=null;
+  // The core writer targets the active group. Never compensate into another
+  // group, newer revision or independently changed draft after reentrant callbacks.
+  const exactCurrent=()=>{
+    const current=revisionAuthorityMatches(expected,consistency.getState());
+    return current.ok&&exactSourceAuthorityMatches(expected,current.group).ok&&current.group.status!=='closed'?current.group:null;
+  };
   const rollback=()=>{
     try{
-      coreWriter(clone(beforeDraft),{reason:'v042742_manual_save_authority_promotion_rollback'});
+      const current=exactCurrent();
+      if(!current||!writtenDraft||!same(current.draft,writtenDraft))return false;
+      const restored=coreWriter(clone(beforeDraft),{reason:'v042742_manual_save_authority_promotion_rollback',captureReceipt:true});
+      const rollbackGroup=exactCurrent();
+      if(text(restored?.id)!==groupId||!rollbackGroup||!same(rollbackGroup.draft,beforeDraft))return false;
       formAuthority.close(groupId);
-      const rollbackGroup=(consistency.getState()?.groups||[]).find(row=>text(row?.id)===groupId);
-      formAuthority.acceptCoreDraft(groupId,clone(rollbackGroup?.draft||beforeDraft),{reason:'v042742_manual_save_authority_promotion_rollback'});
-      return true;
+      const afterClose=exactCurrent();
+      if(!afterClose||!same(afterClose.draft,beforeDraft))return false;
+      const record=formAuthority.acceptCoreDraft(groupId,clone(beforeDraft),{reason:'v042742_manual_save_authority_promotion_rollback'});
+      const finalGroup=exactCurrent();
+      return Boolean(finalGroup&&same(finalGroup.draft,beforeDraft)&&same(record?.draft,beforeDraft));
     }catch{return false;}
   };
 
   try{
-    const saved=coreWriter(clone(draft),{reason:MANUAL_SAVE_AUTHORITY_PROMOTION_REASON});
+    const saved=coreWriter(clone(draft),{reason:MANUAL_SAVE_AUTHORITY_PROMOTION_REASON,captureReceipt:true});
     if(text(saved?.id)!==groupId)throw new Error('CORE_DRAFT_TARGET_MISMATCH');
+    writtenDraft=clone(saved.draft||{});
     const postState=consistency.getState(),postMatch=revisionAuthorityMatches(expected,postState);
     if(!postMatch.ok)throw Object.assign(new Error(postMatch.status),{promotion_status:postMatch.status});
     const postSource=exactSourceAuthorityMatches(expected,postMatch.group);
     if(!postSource.ok)throw Object.assign(new Error(postSource.status),{promotion_status:postSource.status});
     const coreGroup=(postState?.groups||[]).find(row=>text(row?.id)===groupId);
     if(!coreGroup)throw new Error('GROUP_NOT_FOUND_AFTER_CORE_WRITE');
+    if(!same(coreGroup.draft,writtenDraft))throw new Error('CORE_DRAFT_CHANGED_AFTER_WRITE');
     formAuthority.close(groupId);
-    const record=formAuthority.acceptCoreDraft(groupId,clone(coreGroup.draft||{}),{reason:MANUAL_SAVE_AUTHORITY_PROMOTION_REASON});
-    if(!record?.draft||!same(record.draft,coreGroup.draft))throw new Error('IMMUTABLE_AUTHORITY_PROMOTION_MISMATCH');
+    const afterClose=exactCurrent();
+    if(!afterClose||!same(afterClose.draft,writtenDraft))throw new Error('MANUAL_SAVE_AUTHORITY_CHANGED_AFTER_CLOSE');
+    const record=formAuthority.acceptCoreDraft(groupId,clone(writtenDraft),{reason:MANUAL_SAVE_AUTHORITY_PROMOTION_REASON});
+    const finalGroup=exactCurrent();
+    if(!finalGroup||!same(finalGroup.draft,writtenDraft)||!record?.draft||!same(record.draft,writtenDraft))throw new Error('IMMUTABLE_AUTHORITY_PROMOTION_MISMATCH');
     return {ok:true,status:'AUTHORITY_PROMOTED',group_id:groupId,draft:clone(coreGroup.draft),record:clone(record)};
   }catch(error){
     const rollback_ok=rollback();
-    return {ok:false,status:error?.promotion_status||'AUTHORITY_PROMOTION_FAILED',error_code:error?.message||String(error),rollback_ok};
+    return {ok:false,status:error?.promotion_status||'AUTHORITY_PROMOTION_FAILED',error_code:error?.message||String(error),rollback_ok,reconciliation_required:!rollback_ok};
   }
 }
 
@@ -280,7 +300,7 @@ export function installExplicitManualDraftSave(scope=globalThis){
     let match=revisionAuthorityMatches(authority,consistency.getState());if(!match.ok&&match.status==='GROUP_MISMATCH')match=rebindVisibleAuthorityForSave(consistency,authority);
     if(!match.ok){setStatus(`儲存已阻擋：${match.status}。分析 revision 已改變，請重新覆核。`,'error');trace(scope,'v042738_manual_draft_save_blocked',{...match,status:'blocked'});return match;}
     const patched=applyManualPatch(match.group.draft,currentRoot,classification.manual_keys),persisted=persistManualDraft(patched,authority);
-    if(!persisted.ok){setStatus(`儲存已阻擋：${persisted.status}。Authority Promotion 未完成，請重新覆核。`,'error');trace(scope,'v042742_manual_save_authority_promotion_blocked',{...persisted,group_id:authority.group_id,analysis_id:authority.analysis_id,revision_no:authority.revision_no,status:'blocked'});return persisted;}
+    if(!persisted.ok){setStatus(persisted.reconciliation_required?`儲存未完成：${persisted.status}。原群組可能已部分變更，請重新覆核，不要直接重試。`:`儲存已阻擋：${persisted.status}。Authority Promotion 未完成，請重新覆核。`,'error');trace(scope,'v042742_manual_save_authority_promotion_blocked',{...persisted,group_id:authority.group_id,analysis_id:authority.analysis_id,revision_no:authority.revision_no,status:'blocked'});return persisted;}
     authoritativeDraft=clone(persisted.draft||patched);touched.clear();lastDriftSignature='';lastStatus={message:'人工修改已儲存到目前寶可夢草稿。',kind:'success'};consistency.selectGroup?.(authority.group_id,{reason:EXPLICIT_MANUAL_DRAFT_SAVE_REASON});trace(scope,'v042742_manual_save_authority_promoted',{group_id:authority.group_id,analysis_id:authority.analysis_id,revision_no:authority.revision_no,promotion_status:persisted.status,status:'completed'});trace(scope,'v042738_manual_draft_saved',{group_id:authority.group_id,analysis_id:authority.analysis_id,revision_no:authority.revision_no,field_count:classification.manual_keys.length,fields:classification.manual_keys,discarded_system_drift:classification.unauthorized_keys,status:'completed'});return {ok:true,status:'SAVED',promotion_status:persisted.status,manual_keys:classification.manual_keys,discarded_system_drift:classification.unauthorized_keys};
   }
 

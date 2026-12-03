@@ -274,4 +274,39 @@ try {
   assert.deepEqual(probeTerminal('A'),['closed','pending']);assert.deepEqual(probeTerminal('missing'),['pending','pending']);assert.deepEqual(probeTerminal('B'),['pending','closed']);
   console.log('PASS_G265_CONFIRMATION_APPLY_FROZEN_RECEIPT_AND_TERMINAL_ROUTING');
 
+  // Actual Manual Save promotion function, with controlled reentrant callbacks.
+  // No SQLite or real player data. Compensating writes must never follow active-group drift.
+  const manualSource=await readFile(new URL('../assets/js/explicit-manual-draft-save-v042737.js',import.meta.url),'utf8');
+  const manualHelpers=manualSource.slice(manualSource.indexOf('export function revisionAuthorityMatches'),manualSource.indexOf('export function classifyFormSnapshot')).replace('export function','function');
+  const manualBody=manualSource.slice(manualSource.indexOf('export function promoteExplicitManualSaveAuthority('),manualSource.indexOf('\nexport function installExplicitManualDraftSave')).replace('export function','function');
+  const probeManual=new Function('phase',[
+    "const text=v=>String(v??'').trim(),clone=v=>v==null?v:JSON.parse(JSON.stringify(v)),same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);",
+    "const MANUAL_SAVE_AUTHORITY_PROMOTION_REASON='explicit_manual_save_authority_promotion_v042742',EXPLICIT_MANUAL_DRAFT_SAVE_REASON='explicit_manual_save_v042738',productionCoreDraftWriter=null,productionCoreWriterLoadError=null;",
+    manualHelpers,manualBody,
+    "const state={active_group_id:'A',groups:[{id:'A',draft:{level:10},latest_revision:{analysis_id:'a',revision_no:1,source_image_ref:'a'}},{id:'B',draft:{level:20},latest_revision:{analysis_id:'b',revision_no:1,source_image_ref:'b'}}]},writes=[];",
+    "const coreWriter=(draft,{reason})=>{const g=state.groups.find(g=>g.id===state.active_group_id);g.draft=clone(draft);writes.push({id:g.id,level:draft.level,reason});const receipt=clone(g);if(writes.length===1){if(phase==='switch')state.active_group_id='B';if(phase==='revision')g.latest_revision.revision_no=2;if(phase==='draft')g.draft.level=99;}return receipt};",
+    "let closes=0,accepts=0;const form={close(){closes++;if(phase==='closeSwitch'&&closes===1)state.active_group_id='B'},acceptCoreDraft(id,draft){accepts++;if(phase==='acceptSwitch'&&accepts===1)state.active_group_id='B';if(phase==='rollback'&&accepts===1)return {draft:{level:-1}};return {draft}}};",
+    "const result=promoteExplicitManualSaveAuthority({scope:{PokemonSleepReviewGroupAuthorityV042718:form},consistency:{getState:()=>clone(state)},expected:{group_id:'A',analysis_id:'a',revision_no:1,source_image_ref:'a'},draft:{level:11},coreWriter});return {result,state,writes};"
+  ].join('\n'));
+  for(const phase of ['switch','revision','draft','closeSwitch','acceptSwitch']){
+    const result=probeManual(phase);
+    assert.equal(result.result.ok,false,phase);
+    assert.equal(result.result.rollback_ok,false,phase);
+    assert.equal(result.result.reconciliation_required,true,phase);
+    assert.equal(result.state.groups[1].draft.level,20,phase+' must preserve unrelated B');
+    assert.equal(result.writes.length,1,phase+' must not blindly compensate');
+  }
+  const manualNormal=probeManual('normal');assert.equal(manualNormal.result.ok,true);assert.equal(manualNormal.state.groups[0].draft.level,11);assert.equal(manualNormal.writes.length,1);
+  const manualRollback=probeManual('rollback');assert.equal(manualRollback.result.ok,false);assert.equal(manualRollback.result.rollback_ok,true);assert.equal(manualRollback.result.reconciliation_required,false);assert.equal(manualRollback.state.groups[0].draft.level,10);assert.deepEqual(manualRollback.writes.map(w=>w.id),['A','A']);
+
+  const coreReceiptBody=coreSource.slice(coreSource.indexOf('function replaceActiveDraft('),coreSource.indexOf('\nfunction navigateReviewGroup('));
+  const probeCoreReceipt=new Function('captureReceipt',[
+    "const clone=v=>JSON.parse(JSON.stringify(v)),group={id:'A',draft:{level:10},identity_context:null},activeGroup=()=>group,nowIso=()=> 'now',trace=()=>{group.draft.level=99};",
+    coreReceiptBody,
+    "const receipt=replaceActiveDraft({level:11},{captureReceipt});return {receiptLevel:receipt.draft.level,liveLevel:group.draft.level};"
+  ].join('\n'));
+  assert.deepEqual(probeCoreReceipt(true),{receiptLevel:11,liveLevel:99});
+  assert.deepEqual(probeCoreReceipt(false),{receiptLevel:99,liveLevel:99});
+  console.log('PASS_G265_MANUAL_SAVE_COMPENSATION_AUTHORITY_ISOLATION');
+
 } finally {await rm(dir,{recursive:true,force:true});}

@@ -1,3 +1,9 @@
+## 2026-12-03 G265 #914 — Manual Save compensation authority isolation (CANDIDATE)
+
+- Prior exact HEAD `42b29fc6a340de92ab233872342dbabcf4678b94` 8/8 workflows SUCCESS; Frontend 46901238485 required 143531687022 Step124/156/161 and both isolated jobs SUCCESS. New exact CI required.
+- P0 actual source synthetic negative: after reentrant A→B drift, old Manual Save rollback writes A prior draft into B and returns true. Candidate exact active/revision/source/written-draft checks, opt-in pre-trace immutable core receipt, verified compensation and reconciliation-required warning. Seven promotion and two core receipt synthetic cases PASS; Node/native pending. Original group can remain partially modified on drift; no atomicity or player corruption claim. Formal Roadmap and Architecture carry detailed evidence.
+- Owner-direct partial checkpoint [7362905799](https://github.com/easonliu714/pokemon-sleep-ai-manager/issues/861#issuecomment-7362905799). 07:55 schedule got three API responses, zero Source/Test/Commit, V1.1/V1.2 NOT_VERIFIED. #861 OPEN / sole Draft #914 / STOP RUN. Next exact-head CI and Manual Save marker, persisted reload authority isolation, Apply native pre-SQL admission/rollback/ACK-loss; no Ready/Merge before DoD. #907 OWNER_PASS frozen, #482 manifest HOLD, #796 RATE4 OFF/#880 SAFE_PARK/#19 source HOLD.
+
 ## 2026-12-02 G265 #914 — exact-head native green; Apply receipt routing P0 candidate
 
 - Exact prior HEAD `ade4b5c069cce21586f9e70a9155b49432ea728b` 8/8 PR workflows SUCCESS; Frontend 46869037531 required job 143418394426 Step124/156/161 SUCCESS; both isolated jobs 143417993825/143417993996 SUCCESS. Actual required log contains Collection native stale CAS/durable SHA/fresh reload and PASS_G265_EVENT_GUARD_MISSING_EXACT_SELECTED_MERGED_ISOLATION. Prior renderer engine root cause remains UNKNOWN.
