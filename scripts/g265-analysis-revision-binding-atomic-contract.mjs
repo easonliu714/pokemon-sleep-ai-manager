@@ -278,7 +278,7 @@ try {
   // No SQLite or real player data. Compensating writes must never follow active-group drift.
   const manualSource=await readFile(new URL('../assets/js/explicit-manual-draft-save-v042737.js',import.meta.url),'utf8');
   const manualHelpers=manualSource.slice(manualSource.indexOf('export function revisionAuthorityMatches'),manualSource.indexOf('export function classifyFormSnapshot')).replace('export function','function');
-  const manualBody=manualSource.slice(manualSource.indexOf('export function promoteExplicitManualSaveAuthority('),manualSource.indexOf('\nexport function installExplicitManualDraftSave')).replace('export function','function');
+  const manualBody=manualSource.slice(manualSource.indexOf('export function promoteExplicitManualSaveAuthority('),manualSource.indexOf('\nexport function createManualSaveReconciliationGuard')).replace('export function','function');
   const probeManual=new Function('phase',[
     "const text=v=>String(v??'').trim(),clone=v=>v==null?v:JSON.parse(JSON.stringify(v)),same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);",
     "const MANUAL_SAVE_AUTHORITY_PROMOTION_REASON='explicit_manual_save_authority_promotion_v042742',EXPLICIT_MANUAL_DRAFT_SAVE_REASON='explicit_manual_save_v042738',productionCoreDraftWriter=null,productionCoreWriterLoadError=null;",
