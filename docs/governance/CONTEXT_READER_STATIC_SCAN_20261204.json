@@ -1,0 +1,1695 @@
+{
+  "schema": "pokemon-sleep-gov02-reader-static-scan/v1",
+  "status": "PARTIAL",
+  "main": "ecc8236c2e9eb09a2283c4650749b287c35cd946",
+  "product": "f7d2951662da3af44c243c19ae167cf8ff876880",
+  "search_scope": "default branch filename search returned these three documents for each canonical filename",
+  "readers": [
+    {
+      "path": "README.md",
+      "ref": "ecc8236c2e9eb09a2283c4650749b287c35cd946",
+      "blob": "070d1bbe5387952e37d374f9c24fc41e3d4e6c6b",
+      "unchanged_on_product": true,
+      "mentions": [
+        {
+          "line": 24,
+          "text": "- [Roadmap／PR／Issue 結案與進度稽核](docs/Pokemon_Sleep_Roadmap_PR_Issue_Closure_Audit_20261013.md)"
+        },
+        {
+          "line": 25,
+          "text": "- [UI／功能 API／SQLite／Public Master 功能架構樹](docs/Pokemon_Sleep_UI_API_DB_Feature_Architecture_Tree_20261013.md)"
+        },
+        {
+          "line": 26,
+          "text": "- [Canonical Gate Roadmap](docs/PROJECT_GATE_ROADMAP.md)"
+        }
+      ]
+    },
+    {
+      "path": "docs/GOVERNANCE_BRANCH_PR_ISSUE_INVENTORY_20261023.md",
+      "ref": "ecc8236c2e9eb09a2283c4650749b287c35cd946",
+      "blob": "ec83d6dca67aa5d2d6378a7b445de5f1bb71bd1a",
+      "unchanged_on_product": true,
+      "mentions": [
+        {
+          "line": 831,
+          "text": "- [PROJECT_GATE_ROADMAP](./PROJECT_GATE_ROADMAP.md)"
+        },
+        {
+          "line": 832,
+          "text": "- [Roadmap / PR / Issue Closure Audit](./Pokemon_Sleep_Roadmap_PR_Issue_Closure_Audit_20261013.md)"
+        },
+        {
+          "line": 833,
+          "text": "- [UI/API/DB Feature Architecture Tree](./Pokemon_Sleep_UI_API_DB_Feature_Architecture_Tree_20261013.md)"
+        }
+      ]
+    },
+    {
+      "path": "docs/handoffs/Pokemon_Sleep_Rating_Product_Phases_Snapshot_20261106.md",
+      "ref": "ecc8236c2e9eb09a2283c4650749b287c35cd946",
+      "blob": "6dfb7f1a1747dd8d5025f7d71e5d9550a26a08d2",
+      "unchanged_on_product": true,
+      "mentions": [
+        {
+          "line": 3,
+          "text": "> **文件性質：交接輔助（NON-AUTHORITATIVE）**。此檔不得成為第三套正式 Roadmap。每次施工須重新讀取 GitHub `main`、兩份正式治理文件與 `docs/PROJECT_GATE_ROADMAP.md`，並以 Commit、PR、Exact-head CI、Pages、Owner 證據更新狀態。以下 SHA 是 2026-11-06 20:30（Asia/Taipei）歷史查核快照，不能取代新一輪 readback。"
+        },
+        {
+          "line": 5,
+          "text": "> 正式治理：[Roadmap/Closure Audit](../Pokemon_Sleep_Roadmap_PR_Issue_Closure_Audit_20261013.md) ｜ [UI/API/DB Architecture Tree](../Pokemon_Sleep_UI_API_DB_Feature_Architecture_Tree_20261013.md) ｜ [Gate index](../PROJECT_GATE_ROADMAP.md)。"
+        }
+      ]
+    }
+  ],
+  "workflow_inventory": [
+    {
+      "path": ".github/workflows/data-boundary-regression.yml",
+      "sha": "7d889ef9e4ebc82d60d0d9e7e0781758936f6041",
+      "size": 8919,
+      "same_main": true
+    },
+    {
+      "path": ".github/workflows/deploy-pages.yml",
+      "sha": "0b08414bdfac14392d2bcbb2854b096b7800a0c4",
+      "size": 1296,
+      "same_main": true
+    },
+    {
+      "path": ".github/workflows/g121e-evolution-ui-regression.yml",
+      "sha": "fa36d6ec3091cce1d9ff937d7ce434b594d2435f",
+      "size": 3208,
+      "same_main": true
+    },
+    {
+      "path": ".github/workflows/g14-safety-regression.yml",
+      "sha": "0975c53d7bfafadf2fef80fc67bd1da162e6d3a7",
+      "size": 8571,
+      "same_main": true
+    },
+    {
+      "path": ".github/workflows/historical-release-regression.yml",
+      "sha": "f2ddab8ef73490af0533597ff6197fcb5526e738",
+      "size": 4154,
+      "same_main": true
+    },
+    {
+      "path": ".github/workflows/js-syntax-check.yml",
+      "sha": "3f38a6bf928d81e40f17a1c5298aab93356433b1",
+      "size": 2967,
+      "same_main": true
+    },
+    {
+      "path": ".github/workflows/legacy-runtime-regression.yml",
+      "sha": "7f3bf8f1a545414242e0c445a9967a869f4c0098",
+      "size": 3592,
+      "same_main": true
+    },
+    {
+      "path": ".github/workflows/production-evidence-regression.yml",
+      "sha": "1d7c844daf6caaeb65289c03d093c376de785938",
+      "size": 2752,
+      "same_main": true
+    },
+    {
+      "path": ".github/workflows/recipe-regression.yml",
+      "sha": "c677d7fb3655bf267cf64a83b11c5081ea95730a",
+      "size": 14486,
+      "same_main": true
+    },
+    {
+      "path": ".github/workflows/regression-gate.yml",
+      "sha": "bb344ede6d106a45008a7776baab6780460607d7",
+      "size": 47809,
+      "same_main": false
+    },
+    {
+      "path": ".github/workflows/screenshot-pipeline-regression.yml",
+      "sha": "4ced7b78e98483c9098557992084af937cfec752",
+      "size": 9984,
+      "same_main": true
+    },
+    {
+      "path": ".github/workflows/tech2d-android-import-regression.yml",
+      "sha": "f024665e8f5544b8a992ffbb533d070ac1a476fb",
+      "size": 1584,
+      "same_main": true
+    },
+    {
+      "path": ".github/workflows/war-room-regression.yml",
+      "sha": "3fc3e5cdbbb211ef02bf58f0082c7e9e4a53e084",
+      "size": 3062,
+      "same_main": true
+    }
+  ],
+  "limitations": [
+    "Exact references in three matching docs verified; GitHub search is not exhaustive.",
+    "Workflow scan only direct literal names and script invocation locators, not transitive reader compatibility.",
+    "No canonical rewrite, no compatibility claim."
+  ],
+  "workflow_scan": [
+    {
+      "path": ".github/workflows/data-boundary-regression.yml",
+      "sha": "7d889ef9e4ebc82d60d0d9e7e0781758936f6041",
+      "bytes": 8919,
+      "verified": true,
+      "mentions": [],
+      "workflow_script_invocations": [
+        {
+          "line": 118,
+          "text": "run: node scripts/ci-p8-safety-boundary-parity-contract.mjs"
+        },
+        {
+          "line": 120,
+          "text": "run: node scripts/g9r-official-event-feed-contract.mjs"
+        },
+        {
+          "line": 122,
+          "text": "run: node scripts/g9r-november-official-notice-strict-contract.mjs"
+        },
+        {
+          "line": 124,
+          "text": "run: node scripts/g9r-official-live-source-provenance.mjs"
+        },
+        {
+          "line": 126,
+          "text": "run: node scripts/g9r-banquet-preview-source-contract.mjs"
+        },
+        {
+          "line": 128,
+          "text": "run: node scripts/g9r-banquet-detailed-source-contract.mjs"
+        },
+        {
+          "line": 130,
+          "text": "run: node scripts/g9r-november-live-source-replay-contract.mjs"
+        },
+        {
+          "line": 132,
+          "text": "run: node scripts/g9r-november-data-only-admission-contract.mjs"
+        },
+        {
+          "line": 134,
+          "text": "run: node scripts/g9r-november-published-data-only-contract.mjs"
+        },
+        {
+          "line": 137,
+          "text": "run: node scripts/g9r-banquet-live-official-master-contract.mjs"
+        },
+        {
+          "line": 150,
+          "text": "run: node scripts/g9r-official-event-source-refresh.mjs"
+        },
+        {
+          "line": 153,
+          "text": "run: node scripts/g9r-november-live-source-replay-contract.mjs --live"
+        },
+        {
+          "line": 156,
+          "text": "run: node scripts/g9r-banquet-preview-source-contract.mjs --live"
+        },
+        {
+          "line": 159,
+          "text": "run: node scripts/g9r-banquet-detailed-source-contract.mjs --live"
+        }
+      ]
+    },
+    {
+      "path": ".github/workflows/deploy-pages.yml",
+      "sha": "0b08414bdfac14392d2bcbb2854b096b7800a0c4",
+      "bytes": 1296,
+      "verified": true,
+      "mentions": [],
+      "workflow_script_invocations": []
+    },
+    {
+      "path": ".github/workflows/g121e-evolution-ui-regression.yml",
+      "sha": "fa36d6ec3091cce1d9ff937d7ce434b594d2435f",
+      "bytes": 3208,
+      "verified": true,
+      "mentions": [],
+      "workflow_script_invocations": [
+        {
+          "line": 35,
+          "text": "run: node scripts/g121d-evolution-recommendation-ui-contract.mjs"
+        },
+        {
+          "line": 37,
+          "text": "run: node scripts/g121d-warroom-recommendation-slot-contract.mjs"
+        },
+        {
+          "line": 39,
+          "text": "run: node scripts/g121d-variant-route-authority-contract.mjs"
+        },
+        {
+          "line": 41,
+          "text": "run: node scripts/g121d-candy-read-authority-contract.mjs"
+        },
+        {
+          "line": 43,
+          "text": "run: node scripts/g121d-warroom-recommendation-provider-contract.mjs"
+        },
+        {
+          "line": 45,
+          "text": "run: node scripts/g121e-evolution-ui-mobile-render-smoke.mjs"
+        }
+      ]
+    },
+    {
+      "path": ".github/workflows/g14-safety-regression.yml",
+      "sha": "0975c53d7bfafadf2fef80fc67bd1da162e6d3a7",
+      "bytes": 8571,
+      "verified": true,
+      "mentions": [],
+      "workflow_script_invocations": [
+        {
+          "line": 33,
+          "text": "run: node scripts/g14-training-derived-state-regression.mjs"
+        },
+        {
+          "line": 35,
+          "text": "run: node scripts/pokemon-roster-filter-regression.mjs"
+        },
+        {
+          "line": 48,
+          "text": "run: python tests/test_g14_backup_truth_restore.py"
+        },
+        {
+          "line": 160,
+          "text": "run: python tests/test_g14_public_catalog_renderer_authority.py"
+        },
+        {
+          "line": 170,
+          "text": "run: node scripts/ci-p8-safety-boundary-parity-contract.mjs"
+        }
+      ]
+    },
+    {
+      "path": ".github/workflows/historical-release-regression.yml",
+      "sha": "f2ddab8ef73490af0533597ff6197fcb5526e738",
+      "bytes": 4154,
+      "verified": true,
+      "mentions": [],
+      "workflow_script_invocations": [
+        {
+          "line": 65,
+          "text": "run: node scripts/ci-workflow-consolidation-contract.mjs"
+        },
+        {
+          "line": 69,
+          "text": "run: node scripts/ci-historical-release-regression.mjs"
+        },
+        {
+          "line": 83,
+          "text": "run: node scripts/ci-p8-safety-boundary-parity-contract.mjs"
+        }
+      ]
+    },
+    {
+      "path": ".github/workflows/js-syntax-check.yml",
+      "sha": "3f38a6bf928d81e40f17a1c5298aab93356433b1",
+      "bytes": 2967,
+      "verified": true,
+      "mentions": [],
+      "workflow_script_invocations": []
+    },
+    {
+      "path": ".github/workflows/legacy-runtime-regression.yml",
+      "sha": "7f3bf8f1a545414242e0c445a9967a869f4c0098",
+      "bytes": 3592,
+      "verified": true,
+      "mentions": [],
+      "workflow_script_invocations": [
+        {
+          "line": 75,
+          "text": "run: node scripts/ci-legacy-runtime-regression.mjs"
+        },
+        {
+          "line": 77,
+          "text": "run: node scripts/ci-legacy-runtime-workflow-consolidation-contract.mjs"
+        },
+        {
+          "line": 97,
+          "text": "run: node scripts/v03981-confirmation-dryrun-browser.mjs"
+        }
+      ]
+    },
+    {
+      "path": ".github/workflows/production-evidence-regression.yml",
+      "sha": "1d7c844daf6caaeb65289c03d093c376de785938",
+      "bytes": 2752,
+      "verified": true,
+      "mentions": [],
+      "workflow_script_invocations": [
+        {
+          "line": 63,
+          "text": "run: node scripts/ci-production-evidence-regression.mjs"
+        },
+        {
+          "line": 66,
+          "text": "node scripts/v0428-g75e3c6c-multislot-first-party-observation-contract.mjs"
+        },
+        {
+          "line": 67,
+          "text": "node scripts/v0428-g75e3c6c-legacy-single-slot-compat-contract.mjs"
+        },
+        {
+          "line": 69,
+          "text": "run: node scripts/v0428-g75e3c6d-multislot-first-party-observation-ui-contract.mjs"
+        },
+        {
+          "line": 71,
+          "text": "run: node scripts/ci-production-workflow-consolidation-contract.mjs"
+        }
+      ]
+    },
+    {
+      "path": ".github/workflows/recipe-regression.yml",
+      "sha": "c677d7fb3655bf267cf64a83b11c5081ea95730a",
+      "bytes": 14486,
+      "verified": true,
+      "mentions": [],
+      "workflow_script_invocations": [
+        {
+          "line": 33,
+          "text": "node scripts/v042-release-integration-contract.mjs | tee artifacts/v042-release-integration-contract.json"
+        },
+        {
+          "line": 37,
+          "text": "node scripts/v042-public-recipe-authority-contract.mjs | tee artifacts/v042-public-recipe-authority-contract.json"
+        },
+        {
+          "line": 41,
+          "text": "node scripts/v042-recipe-provenance-audit.mjs | tee artifacts/v042-recipe-provenance-audit.json"
+        },
+        {
+          "line": 45,
+          "text": "node scripts/v042-recipe-strategy-projection-contract.mjs | tee artifacts/v042-recipe-strategy-projection-contract.json"
+        },
+        {
+          "line": 49,
+          "text": "node scripts/v042-war-room-recipe-ui-contract.mjs | tee artifacts/v042-war-room-recipe-ui-contract.json"
+        },
+        {
+          "line": 53,
+          "text": "node scripts/v042-pokemon-candidate-feature-contract.mjs | tee artifacts/v042-pokemon-candidate-feature-contract.json"
+        },
+        {
+          "line": 57,
+          "text": "node scripts/v042-pokemon-scoring-engine-contract.mjs | tee artifacts/v042-pokemon-scoring-engine-contract.json"
+        },
+        {
+          "line": 61,
+          "text": "node scripts/v042-strategy-context-package-contract.mjs | tee artifacts/v042-strategy-context-package-contract.json"
+        },
+        {
+          "line": 67,
+          "text": "node scripts/v042-war-room-goal-evaluation-contract.mjs | tee artifacts/v042-war-room-goal-evaluation-contract.json"
+        },
+        {
+          "line": 71,
+          "text": "node scripts/v042-recipe-sync-preservation-contract.mjs | tee artifacts/v042-recipe-sync-preservation-contract.json"
+        },
+        {
+          "line": 79,
+          "text": "run: node scripts/g51-canonical-recipe-state-authority-contract.mjs"
+        },
+        {
+          "line": 81,
+          "text": "run: node scripts/g52-canonical-recipe-state-import-hardening-contract.mjs"
+        },
+        {
+          "line": 83,
+          "text": "run: node scripts/g62-recipe-attempt-feedback-contract.mjs"
+        },
+        {
+          "line": 85,
+          "text": "run: node scripts/g62-recipe-attempt-feedback-ui-binding-contract.mjs"
+        },
+        {
+          "line": 87,
+          "text": "run: node scripts/g62-unified-workbench-feedback-readside-contract.mjs"
+        },
+        {
+          "line": 89,
+          "text": "run: node scripts/g62-legacy-weekly-badge-feedback-contract.mjs"
+        },
+        {
+          "line": 91,
+          "text": "run: node scripts/g62-concurrent-player-write-overlap-repro.mjs"
+        },
+        {
+          "line": 93,
+          "text": "run: node scripts/g62-postcommit-persistence-ambiguity-repro.mjs"
+        },
+        {
+          "line": 95,
+          "text": "run: node scripts/g63-unlock-preparation-inventory-parity-contract.mjs"
+        },
+        {
+          "line": 97,
+          "text": "run: node scripts/ingredient-recognition-review-sync-regression.mjs"
+        },
+        {
+          "line": 99,
+          "text": "run: node scripts/weekly-manual-activity-bonus-contract.mjs"
+        },
+        {
+          "line": 101,
+          "text": "run: node scripts/g51-personal-recipe-retirement-contract.mjs"
+        },
+        {
+          "line": 124,
+          "text": "run: node scripts/version-authority-audit.mjs"
+        },
+        {
+          "line": 126,
+          "text": "run: node scripts/v04221-recipe-formula-authority-audit.mjs"
+        },
+        {
+          "line": 128,
+          "text": "run: node scripts/v0423-predecessor-contract-runner.mjs scripts/v04221-release-contract.mjs"
+        },
+        {
+          "line": 148,
+          "text": "node scripts/v043-recipe-zh-tw-evidence-audit-contract.mjs | tee /tmp/v043-r21-contract.json"
+        },
+        {
+          "line": 153,
+          "text": "node scripts/v043-recipe-zh-tw-evidence-audit.mjs --private-file=tests/fixtures/v043_recipe_zh_tw_evidence_sanitized_fixture.json --require-count=5 | tee /tmp/v043-r21-audit.json"
+        },
+        {
+          "line": 164,
+          "text": "node scripts/v043-full50-recipe-evidence-contract.mjs | tee /tmp/v043-r21-full50.json"
+        },
+        {
+          "line": 174,
+          "text": "run: node scripts/v043-r22-recipe-canonical-name-contract.mjs | tee /tmp/v043-r22-contract.json"
+        },
+        {
+          "line": 177,
+          "text": "run: node scripts/v042-recipe-provenance-audit.mjs | tee /tmp/v043-r22-provenance.json"
+        },
+        {
+          "line": 180,
+          "text": "run: node scripts/v043-r24-controlled-selector-contract.mjs | tee /tmp/v043-r24-selector.json"
+        },
+        {
+          "line": 183,
+          "text": "run: node scripts/v043-r25-team-optimizer-contract.mjs | tee /tmp/v043-r25-team.json"
+        },
+        {
+          "line": 186,
+          "text": "run: node scripts/v043-r26-team-ux-contract.mjs | tee /tmp/v043-r26-team-ux.json"
+        },
+        {
+          "line": 192,
+          "text": "run: node scripts/v042-recipe-sync-preservation-contract.mjs | tee /tmp/v043-r23-preservation.json"
+        },
+        {
+          "line": 207,
+          "text": "python tests/test_g14_public_catalog_renderer_authority.py"
+        },
+        {
+          "line": 233,
+          "text": "node scripts/v0412-recipe-unified-player-workbench-contract.mjs | tee /tmp/v0412-recipe-workbench.json"
+        },
+        {
+          "line": 235,
+          "text": "if [ \"$CURRENT_VERSION\" = \"v0.4.12\" ]; then node scripts/v0412-release-contract.mjs | tee /tmp/v0412-release.json; fi"
+        },
+        {
+          "line": 236,
+          "text": "node scripts/personal-weekly-recommendation-regression.mjs"
+        },
+        {
+          "line": 244,
+          "text": "run: node scripts/v043-r24-controlled-selector-contract.mjs | tee /tmp/v043-r24.json"
+        },
+        {
+          "line": 247,
+          "text": "run: node scripts/v043-r25-team-optimizer-contract.mjs | tee /tmp/v043-r25.json"
+        },
+        {
+          "line": 250,
+          "text": "run: node scripts/v043-r26-team-ux-contract.mjs | tee /tmp/v043-r26.json"
+        },
+        {
+          "line": 253,
+          "text": "run: node scripts/v042-release-integration-contract.mjs | tee /tmp/v042-historical-release.json"
+        },
+        {
+          "line": 256,
+          "text": "run: node scripts/v043-release-integration-contract.mjs | tee /tmp/v043-release.json"
+        },
+        {
+          "line": 264,
+          "text": "run: node scripts/ci-p7-recipe-regression-parity-contract.mjs"
+        }
+      ]
+    },
+    {
+      "path": ".github/workflows/regression-gate.yml",
+      "sha": "bb344ede6d106a45008a7776baab6780460607d7",
+      "bytes": 47809,
+      "verified": true,
+      "mentions": [],
+      "workflow_script_invocations": [
+        {
+          "line": 45,
+          "text": "run: node scripts/ci-topology-policy-contract.mjs"
+        },
+        {
+          "line": 48,
+          "text": "run: node scripts/ci-g121-sleep-duration-authority-regression.mjs"
+        },
+        {
+          "line": 51,
+          "text": "run: node tests/v0427553310_business_outcome_telemetry_regression_gate.mjs"
+        },
+        {
+          "line": 54,
+          "text": "run: node tests/v0427553310_update_center_mobile_navigation_regression_gate.mjs"
+        },
+        {
+          "line": 58,
+          "text": "node tests/v0427553311_uc_img_weekly_provider_normalization_gate.mjs"
+        },
+        {
+          "line": 59,
+          "text": "node tests/v0427553311_update_center_task_navigation_gate.mjs"
+        },
+        {
+          "line": 60,
+          "text": "node tests/v0427553312_real_device_weekly_review_navigation_gate.mjs"
+        },
+        {
+          "line": 63,
+          "text": "run: node scripts/ci-p5-wrapper-parity-contract.mjs"
+        },
+        {
+          "line": 67,
+          "text": "node scripts/debug-trace-manager-regression.mjs"
+        },
+        {
+          "line": 68,
+          "text": "node scripts/identity-dedup-recipe-guard-regression.mjs"
+        },
+        {
+          "line": 81,
+          "text": "run: node scripts/ci-p5-core-update-review-successor-contract.mjs"
+        },
+        {
+          "line": 85,
+          "text": "node scripts/pinned-evidence-fetch-resilience-contract.mjs"
+        },
+        {
+          "line": 86,
+          "text": "node scripts/species-ingredient-candidate-source-extract-contract.mjs"
+        },
+        {
+          "line": 95,
+          "text": "run: node scripts/species-ingredient-candidate-runtime-parity.mjs"
+        },
+        {
+          "line": 104,
+          "text": "run: node scripts/species-form-zh-tw-identity-runtime-parity.mjs"
+        },
+        {
+          "line": 117,
+          "text": "run: node scripts/pokemon-visual-prompt-policy-contract.mjs"
+        },
+        {
+          "line": 120,
+          "text": "run: node scripts/pokemon-visual-evidence-regression.mjs"
+        },
+        {
+          "line": 123,
+          "text": "run: node scripts/direct-observation-display-vocabulary-regression.mjs"
+        },
+        {
+          "line": 126,
+          "text": "run: node scripts/pokemon-75-visual-reaudit-compiler-regression.mjs"
+        },
+        {
+          "line": 129,
+          "text": "run: node scripts/v0428-g75e3c6e-first-party-observation-pwa-offline-contract.mjs"
+        },
+        {
+          "line": 132,
+          "text": "run: node scripts/g121a-readiness-audit-contract.mjs"
+        },
+        {
+          "line": 142,
+          "text": "run: node scripts/g265-weekly-postcommit-ack-error-contract.mjs"
+        },
+        {
+          "line": 146,
+          "text": "run: node scripts/g265-weekly-account-pot-rollback-provenance-contract.mjs"
+        },
+        {
+          "line": 150,
+          "text": "run: node scripts/g265-identity-dedup-rollback-original-error-contract.mjs"
+        },
+        {
+          "line": 153,
+          "text": "run: node scripts/g265-weekly-dual-ack-ui-disclosure-contract.mjs"
+        },
+        {
+          "line": 156,
+          "text": "run: node scripts/g14-rate-current-future-user-guide-contract.mjs"
+        },
+        {
+          "line": 160,
+          "text": "node scripts/g14-rate5-full-source-refresh-contract.mjs"
+        },
+        {
+          "line": 161,
+          "text": "node scripts/g14-rate-readonly-selection-chromium-ui.mjs"
+        },
+        {
+          "line": 164,
+          "text": "run: node scripts/g14-rate4-isolated-durable-writer-contract.mjs"
+        },
+        {
+          "line": 167,
+          "text": "run: node scripts/g121a-authority-closure-contract.mjs"
+        },
+        {
+          "line": 170,
+          "text": "run: node scripts/v042755334-page-status-visibility-watchdog-contract.mjs"
+        },
+        {
+          "line": 173,
+          "text": "run: node scripts/g295-current-watchdog-lifecycle-vm-contract.mjs"
+        },
+        {
+          "line": 176,
+          "text": "run: node scripts/g295-current-watchdog-chromium-dialog-contract.mjs"
+        },
+        {
+          "line": 179,
+          "text": "run: node scripts/v042755333-candy-master-progressive-render-contract.mjs"
+        },
+        {
+          "line": 182,
+          "text": "run: node scripts/v04275532-release-version-authority-contract.mjs"
+        },
+        {
+          "line": 185,
+          "text": "run: node scripts/v04275532-page-aware-static-shell-contract.mjs"
+        },
+        {
+          "line": 188,
+          "text": "run: node scripts/v04275531-startup-idb-sw-reliability-contract.mjs"
+        },
+        {
+          "line": 191,
+          "text": "run: node scripts/v0427553-mobile-snapshot-candy-ui-performance-contract.mjs"
+        },
+        {
+          "line": 194,
+          "text": "run: node scripts/regression-gate.mjs"
+        },
+        {
+          "line": 197,
+          "text": "run: node scripts/ingredient-inventory-integrity-regression.mjs"
+        },
+        {
+          "line": 200,
+          "text": "run: node scripts/v04275-predecessor-release-contract-runner.mjs"
+        },
+        {
+          "line": 203,
+          "text": "run: node scripts/v04273-weekly-recipe-semantic-intake-contract.mjs"
+        },
+        {
+          "line": 206,
+          "text": "run: node scripts/g9r-november-2026-official-overlap-readonly-contract.mjs"
+        },
+        {
+          "line": 209,
+          "text": "run: node scripts/v04276-public-event-predecessor-contract-runner.mjs"
+        },
+        {
+          "line": 212,
+          "text": "run: node scripts/v04275-pe4-effective-weekly-consumer-banner-contract.mjs"
+        },
+        {
+          "line": 215,
+          "text": "run: node scripts/v04275-pe6-strategy-event-provenance-contract.mjs"
+        },
+        {
+          "line": 218,
+          "text": "run: node scripts/v04275-g72-effective-event-energy-authority-contract.mjs"
+        },
+        {
+          "line": 221,
+          "text": "run: node scripts/g265-concise-warroom-decision-vm-contract.mjs"
+        },
+        {
+          "line": 224,
+          "text": "run: node scripts/g265-named-team-draft-eligibility-vm-contract.mjs"
+        },
+        {
+          "line": 226,
+          "text": "run: node scripts/g265-named-draft-future-apply-review-contract.mjs"
+        },
+        {
+          "line": 229,
+          "text": "run: node scripts/g265-named-team-draft-sqlite-contract.mjs"
+        },
+        {
+          "line": 232,
+          "text": "run: node scripts/g265-cross-module-stale-export-race-repro.mjs"
+        },
+        {
+          "line": 235,
+          "text": "run: node scripts/g265-shared-sqlite-persist-coordinator-contract.mjs"
+        },
+        {
+          "line": 238,
+          "text": "run: node scripts/g265-database-runtime-shared-persist-regression.mjs"
+        },
+        {
+          "line": 242,
+          "text": "run: node scripts/g265-replace-database-native-admission-contract.mjs"
+        },
+        {
+          "line": 245,
+          "text": "run: node scripts/g265-bare-persist-uncertain-direct-write-hold.mjs"
+        },
+        {
+          "line": 248,
+          "text": "run: node scripts/g265-bare-persist-inflight-direct-sql-hold.mjs"
+        },
+        {
+          "line": 251,
+          "text": "run: node scripts/g265-sqlite-mutation-boundary-audit.mjs"
+        },
+        {
+          "line": 254,
+          "text": "run: node scripts/g265-sqlite-write-session-contract.mjs"
+        },
+        {
+          "line": 257,
+          "text": "run: node scripts/g265-two-writer-runtime-session-sqlite.mjs"
+        },
+        {
+          "line": 260,
+          "text": "run: node scripts/g265-remaining-writer-containment-cross-tab-policy.mjs"
+        },
+        {
+          "line": 263,
+          "text": "run: node scripts/g265-importer-production-pretransaction-source.mjs"
+        },
+        {
+          "line": 266,
+          "text": "run: node scripts/g265-importer-fourteenth-legacy-cross-tab-negative.mjs"
+        },
+        {
+          "line": 269,
+          "text": "run: node scripts/g265-recipe-workbench-fifteenth-legacy-cross-tab-negative.mjs"
+        },
+        {
+          "line": 271,
+          "text": "run: node scripts/g265-recipe-workbench-fifteenth-legacy-optin-cas-recovery.mjs"
+        },
+        {
+          "line": 274,
+          "text": "run: node scripts/g265-recipe-workbench-production-pretransaction-source.mjs"
+        },
+        {
+          "line": 277,
+          "text": "run: node scripts/g265-cross-tab-stale-sqlite-overwrite-negative.mjs"
+        },
+        {
+          "line": 280,
+          "text": "run: node scripts/g265-cross-tab-write-admission-contract.mjs"
+        },
+        {
+          "line": 283,
+          "text": "run: node scripts/g265-cross-tab-aba-revision-negative.mjs"
+        },
+        {
+          "line": 287,
+          "text": "run: node scripts/g265-durable-revision-atomic-aba-contract.mjs"
+        },
+        {
+          "line": 290,
+          "text": "run: node scripts/g265-legacy-compatible-atomic-pair-feasibility.mjs"
+        },
+        {
+          "line": 293,
+          "text": "run: node scripts/g265-production-atomic-primary-revision-cas.mjs"
+        },
+        {
+          "line": 296,
+          "text": "run: node scripts/g265-production-idb-compatibility-negative.mjs"
+        },
+        {
+          "line": 299,
+          "text": "run: node scripts/g265-named-draft-sixth-legacy-cross-tab-negative.mjs"
+        },
+        {
+          "line": 302,
+          "text": "run: node scripts/g265-named-draft-sixth-legacy-writer-optin.mjs"
+        },
+        {
+          "line": 305,
+          "text": "run: node scripts/v042712-confirmation-lifecycle-ux-contract.mjs"
+        },
+        {
+          "line": 308,
+          "text": "run: node scripts/v042724-predecessor-v042723-runner.mjs"
+        },
+        {
+          "line": 311,
+          "text": "run: node scripts/v042724-e3c6f-censored-series-observation-contract.mjs"
+        },
+        {
+          "line": 314,
+          "text": "run: node scripts/v042746-p0b1-professor-candy-observed-delta-contract.mjs"
+        },
+        {
+          "line": 317,
+          "text": "run: node scripts/v042747-p0b2-public-pokemon-species-authority-contract.mjs"
+        },
+        {
+          "line": 320,
+          "text": "run: node scripts/v042748-ingredient-inferred-zero-integrity-contract.mjs"
+        },
+        {
+          "line": 323,
+          "text": "run: node scripts/v042749-p0b3-candy-family-authority-contract.mjs"
+        },
+        {
+          "line": 326,
+          "text": "run: node scripts/v042750-p0b4-candy-display-name-authority-contract.mjs"
+        },
+        {
+          "line": 329,
+          "text": "run: node scripts/v042755-p0b6-candy-family-storage-contract.mjs"
+        },
+        {
+          "line": 332,
+          "text": "run: node scripts/v0427551-visible-target-count-confirmation-contract.mjs"
+        },
+        {
+          "line": 335,
+          "text": "run: node scripts/v0427552-local-gap-field-precedence-contract.mjs"
+        },
+        {
+          "line": 338,
+          "text": "run: node scripts/pokemon-roster-filter-regression.mjs"
+        },
+        {
+          "line": 341,
+          "text": "run: node scripts/shared-personal-isolation.mjs"
+        },
+        {
+          "line": 344,
+          "text": "run: node scripts/update-center-regression.mjs"
+        },
+        {
+          "line": 347,
+          "text": "run: node scripts/ingredient-gap-regression.mjs"
+        },
+        {
+          "line": 350,
+          "text": "run: node scripts/weekly-select-regression.mjs"
+        },
+        {
+          "line": 353,
+          "text": "run: node scripts/preview-identity-regression.mjs"
+        },
+        {
+          "line": 356,
+          "text": "run: node scripts/personal-weekly-recommendation-regression.mjs"
+        },
+        {
+          "line": 359,
+          "text": "run: node scripts/identity-dedup-recipe-guard-regression.mjs"
+        },
+        {
+          "line": 378,
+          "text": "run: node scripts/g141-backup-sha-mobile-chromium.mjs"
+        },
+        {
+          "line": 383,
+          "text": "run: node scripts/g51-personal-recipe-retirement-browser-contract.mjs"
+        },
+        {
+          "line": 388,
+          "text": "run: node scripts/v042721-browser-contract.mjs"
+        },
+        {
+          "line": 393,
+          "text": "run: node scripts/v042722-browser-contract.mjs"
+        },
+        {
+          "line": 398,
+          "text": "run: node scripts/v042723-browser-contract.mjs"
+        },
+        {
+          "line": 403,
+          "text": "run: node scripts/v042724-browser-contract.mjs"
+        },
+        {
+          "line": 408,
+          "text": "run: node scripts/e3c6f-update-center-mobile-field-containment-browser.mjs"
+        },
+        {
+          "line": 413,
+          "text": "run: node scripts/v042748-ingredient-zero-browser-contract.mjs"
+        },
+        {
+          "line": 418,
+          "text": "run: node scripts/v042751-p0b5-candy-quantity-browser-contract.mjs"
+        },
+        {
+          "line": 423,
+          "text": "run: node scripts/v042755-p0b6-candy-family-storage-browser-contract.mjs"
+        },
+        {
+          "line": 428,
+          "text": "run: node scripts/browser-runtime-gate.mjs"
+        },
+        {
+          "line": 433,
+          "text": "run: node scripts/g479-chromium-esm-transport-classification.mjs"
+        },
+        {
+          "line": 436,
+          "text": "run: node scripts/g479-chromium-production-sw-esm-replay.mjs"
+        },
+        {
+          "line": 439,
+          "text": "run: node scripts/g479-debug-trace-history-scope-contract.mjs"
+        },
+        {
+          "line": 444,
+          "text": "run: node scripts/v0427553324-mobile-warroom-knowledge-browser-gate.mjs"
+        },
+        {
+          "line": 449,
+          "text": "run: node scripts/v0427553325-weekly-pot-capacity-browser-gate.mjs"
+        },
+        {
+          "line": 454,
+          "text": "run: node scripts/g14-rate4-native-chromium-batch-atomicity.mjs"
+        },
+        {
+          "line": 459,
+          "text": "run: node scripts/g265-native-chromium-two-tab-web-locks.mjs"
+        },
+        {
+          "line": 465,
+          "text": "run: node scripts/g265-collection-production-handler-native-denial.mjs"
+        },
+        {
+          "line": 469,
+          "text": "run: node scripts/g265-candy-admission-pre-sql-contract.mjs"
+        },
+        {
+          "line": 474,
+          "text": "run: timeout --signal=TERM --kill-after=10s 120s node scripts/g265-candy-admission-production-native.mjs"
+        },
+        {
+          "line": 477,
+          "text": "run: node scripts/g265-collection-production-postcommit-sqljs.mjs"
+        },
+        {
+          "line": 484,
+          "text": "run: timeout --signal=TERM --kill-after=10s 120s node scripts/g265-collection-production-native-durable.mjs"
+        },
+        {
+          "line": 489,
+          "text": "run: node scripts/g265-native-chromium-atomic-revision-two-tab.mjs"
+        },
+        {
+          "line": 494,
+          "text": "run: node scripts/g265-native-chromium-version-neutral-pair.mjs"
+        },
+        {
+          "line": 499,
+          "text": "run: node scripts/g265-native-chromium-optin-atomic-pair-source.mjs"
+        },
+        {
+          "line": 504,
+          "text": "run: node scripts/g265-native-chromium-fresh-durable-builder.mjs"
+        },
+        {
+          "line": 509,
+          "text": "run: node scripts/g265-native-chromium-locked-sqljs-transaction.mjs"
+        },
+        {
+          "line": 514,
+          "text": "run: node scripts/g265-native-chromium-lock-held-legacy-bypass-negative.mjs"
+        },
+        {
+          "line": 516,
+          "text": "run: node scripts/g265-weekly-fallback-production-pretransaction-source.mjs"
+        },
+        {
+          "line": 519,
+          "text": "run: node scripts/g265-weekly-clear-production-pretransaction-source.mjs"
+        },
+        {
+          "line": 523,
+          "text": "run: node scripts/g265-native-chromium-weekly-fallback-production-pretransaction.mjs"
+        },
+        {
+          "line": 528,
+          "text": "run: node scripts/g265-native-chromium-weekly-clear-pretransaction.mjs"
+        },
+        {
+          "line": 530,
+          "text": "run: node scripts/g265-weekly-override-production-pretransaction-source.mjs"
+        },
+        {
+          "line": 534,
+          "text": "run: node scripts/g265-native-chromium-weekly-override-pretransaction.mjs"
+        },
+        {
+          "line": 536,
+          "text": "run: node scripts/g265-manual-item-production-pretransaction-source.mjs"
+        },
+        {
+          "line": 540,
+          "text": "run: node scripts/g265-native-chromium-manual-item-pretransaction.mjs"
+        },
+        {
+          "line": 542,
+          "text": "run: node scripts/g265-manual-ingredient-pretransaction-source.mjs"
+        },
+        {
+          "line": 546,
+          "text": "run: node scripts/g265-native-chromium-manual-ingredient-pretransaction.mjs"
+        },
+        {
+          "line": 548,
+          "text": "run: node scripts/g265-manual-pokemon-pretransaction-admission.mjs"
+        },
+        {
+          "line": 550,
+          "text": "run: node scripts/g265-native-chromium-manual-pokemon-pretransaction.mjs"
+        },
+        {
+          "line": 553,
+          "text": "run: node scripts/g265-recipe-attempt-production-pretransaction-source.mjs"
+        },
+        {
+          "line": 556,
+          "text": "run: node scripts/g265-recipe-pause-production-pretransaction-source.mjs"
+        },
+        {
+          "line": 561,
+          "text": "run: node scripts/g265-native-chromium-recipe-attempt-pretransaction.mjs"
+        },
+        {
+          "line": 566,
+          "text": "run: node scripts/g265-native-chromium-recipe-pause-pretransaction.mjs"
+        },
+        {
+          "line": 569,
+          "text": "run: node scripts/g265-recipe-pause-first-legacy-writer-optin.mjs"
+        },
+        {
+          "line": 572,
+          "text": "run: node scripts/g265-weekly-manual-override-second-legacy-writer-optin.mjs"
+        },
+        {
+          "line": 575,
+          "text": "run: node scripts/g265-weekly-manual-override-clear-third-legacy-operation-optin.mjs"
+        },
+        {
+          "line": 578,
+          "text": "run: node scripts/g265-record-attempt-fourth-legacy-cross-tab-negative.mjs"
+        },
+        {
+          "line": 581,
+          "text": "run: node scripts/g265-record-attempt-fourth-legacy-writer-optin.mjs"
+        },
+        {
+          "line": 586,
+          "text": "run: node scripts/g265-native-chromium-weekly-clear-noop-timeout.mjs"
+        },
+        {
+          "line": 591,
+          "text": "run: node scripts/g265-native-chromium-fourth-recipe-attempt-cas.mjs"
+        },
+        {
+          "line": 594,
+          "text": "run: node scripts/g265-analysis-revision-fifth-legacy-cross-tab-negative.mjs"
+        },
+        {
+          "line": 597,
+          "text": "run: node scripts/g265-analysis-revision-production-pretransaction-source.mjs"
+        },
+        {
+          "line": 600,
+          "text": "run: node scripts/g265-analysis-revision-binding-atomic-contract.mjs"
+        },
+        {
+          "line": 603,
+          "text": "run: node scripts/g265-analysis-revision-fifth-legacy-writer-optin.mjs"
+        },
+        {
+          "line": 608,
+          "text": "run: node scripts/g265-native-chromium-importer-production-pretransaction.mjs"
+        },
+        {
+          "line": 613,
+          "text": "run: node scripts/g265-native-chromium-recipe-workbench-production-pretransaction.mjs"
+        },
+        {
+          "line": 618,
+          "text": "run: node scripts/g265-native-chromium-analysis-revision-production-pretransaction.mjs"
+        },
+        {
+          "line": 623,
+          "text": "run: node scripts/g265-analysis-revision-binding-production-native.mjs"
+        },
+        {
+          "line": 628,
+          "text": "run: node scripts/g265-native-chromium-fifth-analysis-revision-cas.mjs"
+        },
+        {
+          "line": 633,
+          "text": "run: node scripts/g265-native-chromium-sixth-named-draft-cas.mjs"
+        },
+        {
+          "line": 638,
+          "text": "run: node scripts/g265-native-chromium-named-draft-source-writer-cas.mjs"
+        },
+        {
+          "line": 641,
+          "text": "run: node scripts/g265-account-pot-seventh-legacy-cross-tab-negative.mjs"
+        },
+        {
+          "line": 644,
+          "text": "run: node scripts/g265-account-pot-seventh-legacy-writer-optin.mjs"
+        },
+        {
+          "line": 649,
+          "text": "run: node scripts/g265-native-chromium-seventh-account-pot-cas.mjs"
+        },
+        {
+          "line": 654,
+          "text": "run: node scripts/g265-account-pot-production-presql-chromium.mjs"
+        },
+        {
+          "line": 657,
+          "text": "run: node scripts/g265-manual-item-eighth-legacy-cross-tab-negative.mjs"
+        },
+        {
+          "line": 660,
+          "text": "run: node scripts/g265-manual-item-eighth-legacy-writer-optin.mjs"
+        },
+        {
+          "line": 665,
+          "text": "run: node scripts/g265-native-chromium-eighth-manual-item-cas.mjs"
+        },
+        {
+          "line": 668,
+          "text": "run: node scripts/g265-manual-ingredient-ninth-legacy-cross-tab-negative.mjs"
+        },
+        {
+          "line": 671,
+          "text": "run: node scripts/g265-manual-ingredient-ninth-legacy-writer-optin.mjs"
+        },
+        {
+          "line": 676,
+          "text": "run: node scripts/g265-native-chromium-ninth-manual-ingredient-cas.mjs"
+        },
+        {
+          "line": 679,
+          "text": "run: node scripts/g265-weekly-strategy-tenth-legacy-cross-tab-negative.mjs"
+        },
+        {
+          "line": 682,
+          "text": "run: node scripts/g265-weekly-strategy-tenth-legacy-writer-optin.mjs"
+        },
+        {
+          "line": 687,
+          "text": "run: node scripts/g265-native-chromium-tenth-weekly-strategy-cas.mjs"
+        },
+        {
+          "line": 692,
+          "text": "run: node scripts/g265-bootstrap-production-presql-contract.mjs"
+        },
+        {
+          "line": 697,
+          "text": "run: node scripts/g265-bootstrap-production-native-durable.mjs"
+        },
+        {
+          "line": 699,
+          "text": "run: node scripts/g265-weekly-context-production-presql-contract.mjs"
+        },
+        {
+          "line": 701,
+          "text": "run: node scripts/g265-account-pot-production-behavior.mjs"
+        },
+        {
+          "line": 704,
+          "text": "run: node scripts/g265-weekly-context-production-postcommit-sqljs.mjs"
+        },
+        {
+          "line": 710,
+          "text": "run: node scripts/g265-weekly-context-eleventh-legacy-cross-tab-negative.mjs"
+        },
+        {
+          "line": 713,
+          "text": "run: node scripts/g265-weekly-context-eleventh-legacy-writer-optin.mjs"
+        },
+        {
+          "line": 718,
+          "text": "run: node scripts/g265-native-chromium-eleventh-weekly-context-cas.mjs"
+        },
+        {
+          "line": 721,
+          "text": "run: node scripts/g265-collection-target-twelfth-legacy-cross-tab-negative.mjs"
+        },
+        {
+          "line": 724,
+          "text": "run: node scripts/g265-collection-target-twelfth-legacy-writer-optin.mjs"
+        },
+        {
+          "line": 729,
+          "text": "run: node scripts/g265-native-chromium-twelfth-collection-target-cas.mjs"
+        },
+        {
+          "line": 732,
+          "text": "run: node scripts/g265-pokemon-evaluation-snapshot-legacy-negative.mjs"
+        },
+        {
+          "line": 735,
+          "text": "run: node scripts/g265-evaluation-snapshot-optin.mjs"
+        },
+        {
+          "line": 740,
+          "text": "run: node scripts/g265-native-chromium-thirteenth-evaluation-snapshot-cas.mjs"
+        },
+        {
+          "line": 743,
+          "text": "run: node scripts/g265-evaluation-pretransaction-escrow-failclosed.mjs"
+        },
+        {
+          "line": 746,
+          "text": "run: node scripts/g265-importer-fourteenth-legacy-optin-cas-recovery.mjs"
+        },
+        {
+          "line": 751,
+          "text": "run: node scripts/g265-native-chromium-fourteenth-importer-cas.mjs"
+        },
+        {
+          "line": 756,
+          "text": "run: node scripts/g265-native-chromium-fifteenth-recipe-cas.mjs"
+        },
+        {
+          "line": 759,
+          "text": "run: node scripts/g265-recipe-display-name-sixteenth-legacy-cross-tab-negative.mjs"
+        },
+        {
+          "line": 762,
+          "text": "run: node scripts/g265-recipe-display-name-sixteenth-legacy-optin-cas-recovery.mjs"
+        },
+        {
+          "line": 767,
+          "text": "run: node scripts/g265-native-chromium-sixteenth-recipe-evidence-cas.mjs"
+        },
+        {
+          "line": 770,
+          "text": "run: node scripts/g265-identity-review-seventeenth-legacy-cross-tab-negative.mjs"
+        },
+        {
+          "line": 773,
+          "text": "run: node scripts/g265-identity-review-seventeenth-legacy-optin-cas-recovery.mjs"
+        },
+        {
+          "line": 778,
+          "text": "run: node scripts/g265-native-chromium-seventeenth-identity-cas.mjs"
+        },
+        {
+          "line": 781,
+          "text": "run: node scripts/g265-professor-transfer-production-pretransaction-source.mjs"
+        },
+        {
+          "line": 784,
+          "text": "run: node scripts/g265-professor-transfer-eighteenth-legacy-cross-tab-negative.mjs"
+        },
+        {
+          "line": 787,
+          "text": "run: node scripts/g265-professor-transfer-eighteenth-legacy-optin-cas-recovery.mjs"
+        },
+        {
+          "line": 792,
+          "text": "run: node scripts/g265-native-chromium-eighteenth-professor-cas.mjs"
+        },
+        {
+          "line": 797,
+          "text": "run: node scripts/g265-native-chromium-professor-production-pretransaction.mjs"
+        },
+        {
+          "line": 800,
+          "text": "run: node scripts/g265-identity-convergence-production-native-admission-contract.mjs"
+        },
+        {
+          "line": 804,
+          "text": "run: node scripts/g265-identity-convergence-production-native-chromium.mjs"
+        },
+        {
+          "line": 807,
+          "text": "run: node scripts/g265-identity-convergence-nineteenth-legacy-cross-tab-negative.mjs"
+        },
+        {
+          "line": 810,
+          "text": "run: node scripts/g265-identity-convergence-nineteenth-legacy-optin-cas-recovery.mjs"
+        },
+        {
+          "line": 813,
+          "text": "run: node scripts/g265-native-chromium-nineteenth-identity-convergence-cas.mjs"
+        },
+        {
+          "line": 816,
+          "text": "run: node scripts/g265-ability-evidence-production-native-admission-contract.mjs"
+        },
+        {
+          "line": 821,
+          "text": "run: node scripts/g265-ability-evidence-production-native-chromium.mjs"
+        },
+        {
+          "line": 824,
+          "text": "run: node scripts/g265-ability-evidence-twentieth-legacy-cross-tab-negative.mjs"
+        },
+        {
+          "line": 827,
+          "text": "run: node scripts/g265-ability-evidence-twentieth-legacy-optin-cas-recovery.mjs"
+        },
+        {
+          "line": 832,
+          "text": "run: node scripts/g265-native-chromium-twentieth-ability-evidence-cas.mjs"
+        },
+        {
+          "line": 835,
+          "text": "run: node scripts/g265-analysis-revision-twenty-first-legacy-cross-tab-negative.mjs"
+        },
+        {
+          "line": 838,
+          "text": "run: node scripts/g265-canonical-legacy-writer-identity-dedup-audit.mjs"
+        },
+        {
+          "line": 842,
+          "text": "run: node scripts/g265-identity-dedup-production-presql-negative.mjs"
+        },
+        {
+          "line": 847,
+          "text": "run: node scripts/g265-identity-dedup-production-native-chromium.mjs"
+        },
+        {
+          "line": 850,
+          "text": "run: node scripts/g265-identity-dedup-canonical-legacy-cross-tab-negative.mjs"
+        },
+        {
+          "line": 853,
+          "text": "run: node scripts/g265-identity-dedup-canonical-legacy-optin-cas-recovery.mjs"
+        },
+        {
+          "line": 858,
+          "text": "run: node scripts/g265-native-chromium-canonical-identity-dedup-cas.mjs"
+        },
+        {
+          "line": 861,
+          "text": "run: node scripts/g265-evolution-override-canonical-legacy-cross-tab-negative.mjs"
+        },
+        {
+          "line": 864,
+          "text": "run: node scripts/g265-evolution-override-canonical-legacy-optin-cas-recovery.mjs"
+        },
+        {
+          "line": 869,
+          "text": "run: node scripts/g265-native-chromium-canonical-evolution-override-cas.mjs"
+        },
+        {
+          "line": 872,
+          "text": "run: node scripts/g265-analysis-target-identity-production-pre-sql-contract.mjs"
+        },
+        {
+          "line": 874,
+          "text": "run: node scripts/g265-analysis-target-identity-canonical-legacy-cross-tab-negative.mjs"
+        },
+        {
+          "line": 877,
+          "text": "run: node scripts/g265-analysis-target-identity-canonical-legacy-optin-cas-recovery.mjs"
+        },
+        {
+          "line": 882,
+          "text": "run: node scripts/g265-native-chromium-canonical-analysis-target-identity-cas.mjs"
+        },
+        {
+          "line": 887,
+          "text": "run: node scripts/g265-analysis-target-identity-production-native.mjs"
+        },
+        {
+          "line": 890,
+          "text": "run: node scripts/g265-analysis-confirmation-canonical-legacy-cross-tab-negative.mjs"
+        },
+        {
+          "line": 893,
+          "text": "run: node scripts/g265-analysis-confirmation-canonical-legacy-optin-cas-recovery.mjs"
+        },
+        {
+          "line": 895,
+          "text": "run: node scripts/g265-native-chromium-canonical-analysis-confirmation-cas.mjs"
+        },
+        {
+          "line": 901,
+          "text": "run: node scripts/g265-replace-database-native-chromium.mjs"
+        },
+        {
+          "line": 907,
+          "text": "run: timeout --signal=TERM --kill-after=10s 120s node scripts/g265-warroom-production-native-durable.mjs"
+        },
+        {
+          "line": 911,
+          "text": "run: node scripts/g9r-november-recipe-evidence-hold-contract.mjs"
+        },
+        {
+          "line": 915,
+          "text": "run: node scripts/g9r-november-recipe-production-ui-hold-contract.mjs"
+        },
+        {
+          "line": 919,
+          "text": "run: node scripts/g9r-november-recipe-hold-source-bound-ui.mjs"
+        },
+        {
+          "line": 923,
+          "text": "run: node scripts/g265-public-event-refresh-production-native-admission.mjs"
+        }
+      ]
+    },
+    {
+      "path": ".github/workflows/screenshot-pipeline-regression.yml",
+      "sha": "4ced7b78e98483c9098557992084af937cfec752",
+      "bytes": 9984,
+      "verified": true,
+      "mentions": [],
+      "workflow_script_invocations": [
+        {
+          "line": 27,
+          "text": "run: node scripts/ci-data1d1-ocr-regression.mjs"
+        },
+        {
+          "line": 29,
+          "text": "run: node scripts/ci-data1d1-workflow-consolidation-contract.mjs"
+        },
+        {
+          "line": 42,
+          "text": "run: node scripts/ci-g13-workflow-consolidation-contract.mjs"
+        },
+        {
+          "line": 45,
+          "text": "run: node scripts/ci-g13-ocr-ai-regression.mjs --core"
+        },
+        {
+          "line": 48,
+          "text": "run: node scripts/ci-g13-ocr-ai-regression.mjs"
+        },
+        {
+          "line": 68,
+          "text": "run: node scripts/uc-img-root-contract.mjs"
+        },
+        {
+          "line": 70,
+          "text": "run: node scripts/v04131-data-preservation-contract.mjs"
+        },
+        {
+          "line": 72,
+          "text": "run: node scripts/v04132-pot-authority-recipe78-contract.mjs"
+        },
+        {
+          "line": 74,
+          "text": "run: node scripts/v04133-shared-gemini-transport-diagnostic-contract.mjs"
+        },
+        {
+          "line": 76,
+          "text": "run: node scripts/v04134-recipe-pot-scenario-contract.mjs"
+        },
+        {
+          "line": 78,
+          "text": "run: node scripts/v04135-account-capacity-apply-not-null-contract.mjs"
+        },
+        {
+          "line": 80,
+          "text": "run: node scripts/v04136-pot-manual-authority-alignment-contract.mjs"
+        },
+        {
+          "line": 82,
+          "text": "run: node scripts/uc-img-a-contract.mjs"
+        },
+        {
+          "line": 84,
+          "text": "run: node scripts/ci-uc-img-a-weekly-berry-visual-authority-regression.mjs"
+        },
+        {
+          "line": 86,
+          "text": "run: node scripts/uc-img-internal-gemini-contract.mjs"
+        },
+        {
+          "line": 88,
+          "text": "run: node scripts/uc-img-ingredient-key-contract.mjs"
+        },
+        {
+          "line": 90,
+          "text": "run: node scripts/public-master-recognition-contract.mjs"
+        },
+        {
+          "line": 92,
+          "text": "run: node scripts/v04111-uc-img-session-timestamp-contract.mjs"
+        },
+        {
+          "line": 94,
+          "text": "run: node scripts/v04112-android-eager-image-bytes-contract.mjs"
+        },
+        {
+          "line": 96,
+          "text": "run: node scripts/v04113-weekly-recipe-semantic-safety-contract.mjs"
+        },
+        {
+          "line": 98,
+          "text": "run: node scripts/v04114-recipe-zh-tw-diagnostic-export-contract.mjs"
+        },
+        {
+          "line": 100,
+          "text": "run: node scripts/v0412-recipe-unified-player-workbench-contract.mjs"
+        },
+        {
+          "line": 102,
+          "text": "run: node scripts/ci-p6a-ucimg-wrapper-parity-contract.mjs"
+        },
+        {
+          "line": 104,
+          "text": "run: node scripts/ci-p6b-screenshot-pipeline-parity-contract.mjs"
+        },
+        {
+          "line": 108,
+          "text": "if [ \"$CURRENT_VERSION\" = \"v0.4.13.2\" ]; then node scripts/v04132-release-contract.mjs; fi"
+        },
+        {
+          "line": 109,
+          "text": "if [ \"$CURRENT_VERSION\" = \"v0.4.13.1\" ]; then node scripts/v04131-release-contract.mjs; fi"
+        },
+        {
+          "line": 110,
+          "text": "if [ \"$CURRENT_VERSION\" = \"v0.4.12\" ]; then node scripts/v0412-release-contract.mjs; fi"
+        },
+        {
+          "line": 111,
+          "text": "if [ \"$CURRENT_VERSION\" = \"v0.4.11.4\" ]; then node scripts/v04114-release-contract.mjs; fi"
+        },
+        {
+          "line": 112,
+          "text": "if [ \"$CURRENT_VERSION\" = \"v0.4.11.3\" ]; then node scripts/v04113-release-contract.mjs; fi"
+        },
+        {
+          "line": 113,
+          "text": "node scripts/v04112-release-contract.mjs"
+        },
+        {
+          "line": 114,
+          "text": "node scripts/v04111-release-contract.mjs"
+        },
+        {
+          "line": 115,
+          "text": "node scripts/v0411-release-contract.mjs"
+        },
+        {
+          "line": 116,
+          "text": "node scripts/v04103-release-contract.mjs"
+        },
+        {
+          "line": 117,
+          "text": "node scripts/v04102-release-contract.mjs"
+        },
+        {
+          "line": 118,
+          "text": "node scripts/v04101-release-contract.mjs"
+        },
+        {
+          "line": 119,
+          "text": "node scripts/v0410-release-contract.mjs"
+        },
+        {
+          "line": 120,
+          "text": "node scripts/v0491-release-contract.mjs"
+        },
+        {
+          "line": 121,
+          "text": "node scripts/war3c-external-strategy-analysis-pack-contract.mjs"
+        },
+        {
+          "line": 122,
+          "text": "node scripts/v0485-release-contract.mjs"
+        }
+      ]
+    },
+    {
+      "path": ".github/workflows/tech2d-android-import-regression.yml",
+      "sha": "f024665e8f5544b8a992ffbb533d070ac1a476fb",
+      "bytes": 1584,
+      "verified": true,
+      "mentions": [],
+      "workflow_script_invocations": [
+        {
+          "line": 30,
+          "text": "run: node scripts/tech2d-android-import-regression.mjs"
+        },
+        {
+          "line": 32,
+          "text": "run: node scripts/v04131-data-preservation-contract.mjs"
+        },
+        {
+          "line": 34,
+          "text": "run: node scripts/identity-dedup-recipe-guard-regression.mjs"
+        }
+      ]
+    },
+    {
+      "path": ".github/workflows/war-room-regression.yml",
+      "sha": "3fc3e5cdbbb211ef02bf58f0082c7e9e4a53e084",
+      "bytes": 3062,
+      "verified": true,
+      "mentions": [],
+      "workflow_script_invocations": [
+        {
+          "line": 83,
+          "text": "run: node scripts/ci-war-room-regression.mjs"
+        },
+        {
+          "line": 85,
+          "text": "run: node scripts/ci-war-room-workflow-consolidation-contract.mjs"
+        }
+      ]
+    }
+  ]
+}

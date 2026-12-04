@@ -1,0 +1,77 @@
+{
+  "schema": "pokemon-sleep-gov02-canonical-delta-locator/v1",
+  "status": "NON_AUTHORITATIVE",
+  "base_locator_blob": "1057d09502028ceacb1c8b4226cabc218c237930",
+  "validation": "Original independently SHA-verified baseline exact suffix comparison; new blob tree pin and UTF-8 length verified. New prefix is candidate history, not closure. Old line locator translates by added_prefix_lines only for this exact current ref.",
+  "documents": [
+    {
+      "path": "docs/Pokemon_Sleep_Roadmap_PR_Issue_Closure_Audit_20261013.md",
+      "old_ref": "60bb786a37ec6216095bba409c5eaa5c0e77173f",
+      "old_blob": "7a4e410ced93e1a30af354d0bad1cae35860e5a1",
+      "old_bytes": 1032891,
+      "old_lines": 3434,
+      "current_ref": "f7d2951662da3af44c243c19ae167cf8ff876880",
+      "current_blob": "8b766c3af3b3ad713d5a406f1aa774f256a8d5ef",
+      "current_bytes": 1036755,
+      "current_lines": 3445,
+      "added_prefix_lines": 11,
+      "old_suffix_exact": true,
+      "added_prefix_headings": [
+        {
+          "line": 1,
+          "heading": "## 2026-12-04 G265 #914 — Required Contract extraction boundary repair (CANDIDATE)"
+        },
+        {
+          "line": 6,
+          "heading": "## 2026-12-03 G265 #914 — Manual Save sticky in-session reconciliation guard (CANDIDATE)"
+        }
+      ]
+    },
+    {
+      "path": "docs/Pokemon_Sleep_UI_API_DB_Feature_Architecture_Tree_20261013.md",
+      "old_ref": "60bb786a37ec6216095bba409c5eaa5c0e77173f",
+      "old_blob": "14e5f5b684f464870cc2cbb93bf2e83588ca946f",
+      "old_bytes": 1011315,
+      "old_lines": 3557,
+      "current_ref": "f7d2951662da3af44c243c19ae167cf8ff876880",
+      "current_blob": "e9907138ff4354eafd4d72e54567e2b563abdaed",
+      "current_bytes": 1015179,
+      "current_lines": 3568,
+      "added_prefix_lines": 11,
+      "old_suffix_exact": true,
+      "added_prefix_headings": [
+        {
+          "line": 1,
+          "heading": "## 2026-12-04 G265 #914 — Required Contract extraction boundary repair (CANDIDATE)"
+        },
+        {
+          "line": 6,
+          "heading": "## 2026-12-03 G265 #914 — Manual Save sticky in-session reconciliation guard (CANDIDATE)"
+        }
+      ]
+    },
+    {
+      "path": "docs/PROJECT_GATE_ROADMAP.md",
+      "old_ref": "60bb786a37ec6216095bba409c5eaa5c0e77173f",
+      "old_blob": "7420e70babd551b8b504acba23a6bb0fa37ca656",
+      "old_bytes": 963796,
+      "old_lines": 3203,
+      "current_ref": "f7d2951662da3af44c243c19ae167cf8ff876880",
+      "current_blob": "838d8df441f8240a35de8523e1f3bc77d960ce61",
+      "current_bytes": 967660,
+      "current_lines": 3214,
+      "added_prefix_lines": 11,
+      "old_suffix_exact": true,
+      "added_prefix_headings": [
+        {
+          "line": 1,
+          "heading": "## 2026-12-04 G265 #914 — Required Contract extraction boundary repair (CANDIDATE)"
+        },
+        {
+          "line": 6,
+          "heading": "## 2026-12-03 G265 #914 — Manual Save sticky in-session reconciliation guard (CANDIDATE)"
+        }
+      ]
+    }
+  ]
+}

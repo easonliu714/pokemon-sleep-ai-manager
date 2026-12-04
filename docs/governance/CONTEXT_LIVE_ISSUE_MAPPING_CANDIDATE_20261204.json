@@ -1,0 +1,748 @@
+{
+  "schema": "pokemon-sleep-gov02-live-issue-mapping-candidate/v1",
+  "status": "NON_AUTHORITATIVE_PARTIAL",
+  "repo": "easonliu714/pokemon-sleep-ai-manager",
+  "captured_at": "2026-12-04T00:15:51.623Z",
+  "main": "ecc8236c2e9eb09a2283c4650749b287c35cd946",
+  "product_head": "f7d2951662da3af44c243c19ae167cf8ff876880",
+  "open_issues": [
+    {
+      "id": "issue:861",
+      "issue": 861,
+      "gate_label": "G265",
+      "scope_note": "OPEN / candidate; global writer DoD HOLD",
+      "title": "G265 P0: weekly imported-authority account pot save lacks native pre-SQL mutation admission",
+      "github_state": "open",
+      "updated_at": "2026-12-04T00:13:42Z",
+      "url": "https://github.com/easonliu714/pokemon-sleep-ai-manager/issues/861",
+      "formal_product_status": "OPEN / candidate; global writer DoD HOLD",
+      "parent": null,
+      "start_dependencies": [],
+      "closure_dependencies": [],
+      "dod_locators": [
+        {
+          "line": 12,
+          "heading": "### Required negative-first Source/Test gate"
+        }
+      ],
+      "archive": {
+        "source": "GOV-02 baseline locator blob 1057d09502028ceacb1c8b4226cabc218c237930",
+        "lookup": "issue #861",
+        "scope": "locators only; not closure proof"
+      }
+    },
+    {
+      "id": "issue:796",
+      "issue": 796,
+      "gate_label": "G14.RATE",
+      "scope_note": "RATE.4 OFF",
+      "title": "G14.RATE P0：寶可夢盒／截圖統一 15 階評等與既有評級安全重評",
+      "github_state": "open",
+      "updated_at": "2026-11-16T07:15:00Z",
+      "url": "https://github.com/easonliu714/pokemon-sleep-ai-manager/issues/796",
+      "formal_product_status": "RATE.4 OFF",
+      "parent": null,
+      "start_dependencies": [],
+      "closure_dependencies": [
+        "RATE.1",
+        "RATE.2",
+        "RATE.3",
+        "RATE.4",
+        "RATE.5",
+        "RATE.6"
+      ],
+      "dod_locators": [
+        {
+          "line": 6,
+          "heading": "## Gate 與 DoD（每項須附 SHA／CI／Owner Evidence）"
+        }
+      ],
+      "archive": {
+        "source": "GOV-02 baseline locator blob 1057d09502028ceacb1c8b4226cabc218c237930",
+        "lookup": "issue #796",
+        "scope": "locators only; not closure proof"
+      }
+    },
+    {
+      "id": "issue:482",
+      "issue": 482,
+      "gate_label": "G14.1 restore parity",
+      "scope_note": "old manifest HOLD",
+      "title": "G14.1 cross-device SQLite restore parity: manifest vs new-phone receipt Gate",
+      "github_state": "open",
+      "updated_at": "2026-11-28T06:38:48Z",
+      "url": "https://github.com/easonliu714/pokemon-sleep-ai-manager/issues/482",
+      "formal_product_status": "old manifest HOLD",
+      "parent": null,
+      "start_dependencies": [],
+      "closure_dependencies": [],
+      "dod_locators": [],
+      "archive": {
+        "source": "GOV-02 baseline locator blob 1057d09502028ceacb1c8b4226cabc218c237930",
+        "lookup": "issue #482",
+        "scope": "locators only; not closure proof"
+      }
+    },
+    {
+      "id": "issue:479",
+      "issue": 479,
+      "gate_label": "Android .22 import / Public Master hydration",
+      "scope_note": "independent device issue",
+      "title": "Android .22 transient ESM import + virgin-install Public Master hydration status triage",
+      "github_state": "open",
+      "updated_at": "2026-11-13T15:47:16Z",
+      "url": "https://github.com/easonliu714/pokemon-sleep-ai-manager/issues/479",
+      "formal_product_status": "UNKNOWN_UNTIL_FORMAL_RECONCILIATION",
+      "parent": null,
+      "start_dependencies": [],
+      "closure_dependencies": [],
+      "dod_locators": [
+        {
+          "line": 10,
+          "heading": "### Acceptance / boundaries"
+        }
+      ],
+      "archive": {
+        "source": "GOV-02 baseline locator blob 1057d09502028ceacb1c8b4226cabc218c237930",
+        "lookup": "issue #479",
+        "scope": "locators only; not closure proof"
+      }
+    },
+    {
+      "id": "issue:457",
+      "issue": 457,
+      "gate_label": "G14.1",
+      "scope_note": "closure evidence recheck",
+      "title": "G14.1 Derived Unlock State Authority：目前能力與未來潛力分離",
+      "github_state": "open",
+      "updated_at": "2026-09-26T08:49:06Z",
+      "url": "https://github.com/easonliu714/pokemon-sleep-ai-manager/issues/457",
+      "formal_product_status": "UNKNOWN_UNTIL_FORMAL_RECONCILIATION",
+      "parent": "issue:43",
+      "start_dependencies": [],
+      "closure_dependencies": [],
+      "dod_locators": [
+        {
+          "line": 35,
+          "heading": "## Acceptance"
+        }
+      ],
+      "archive": {
+        "source": "GOV-02 baseline locator blob 1057d09502028ceacb1c8b4226cabc218c237930",
+        "lookup": "issue #457",
+        "scope": "locators only; not closure proof"
+      }
+    },
+    {
+      "id": "issue:295",
+      "issue": 295,
+      "gate_label": "Startup Watchdog",
+      "scope_note": "current-main lifecycle",
+      "title": "Startup Watchdog Lifecycle False-Positive Hardening on Current Main",
+      "github_state": "open",
+      "updated_at": "2026-11-12T21:08:48Z",
+      "url": "https://github.com/easonliu714/pokemon-sleep-ai-manager/issues/295",
+      "formal_product_status": "UNKNOWN_UNTIL_FORMAL_RECONCILIATION",
+      "parent": null,
+      "start_dependencies": [],
+      "closure_dependencies": [],
+      "dod_locators": [],
+      "archive": {
+        "source": "GOV-02 baseline locator blob 1057d09502028ceacb1c8b4226cabc218c237930",
+        "lookup": "issue #295",
+        "scope": "locators only; not closure proof"
+      }
+    },
+    {
+      "id": "issue:278",
+      "issue": 278,
+      "gate_label": "G7.5E3",
+      "scope_note": "probability authority",
+      "title": "v0.4.26 G7.5E3 Species Base Ingredient Probability Authority",
+      "github_state": "open",
+      "updated_at": "2026-08-21T04:13:51Z",
+      "url": "https://github.com/easonliu714/pokemon-sleep-ai-manager/issues/278",
+      "formal_product_status": "UNKNOWN_UNTIL_FORMAL_RECONCILIATION",
+      "parent": null,
+      "start_dependencies": [],
+      "closure_dependencies": [],
+      "dod_locators": [],
+      "archive": {
+        "source": "GOV-02 baseline locator blob 1057d09502028ceacb1c8b4226cabc218c237930",
+        "lookup": "issue #278",
+        "scope": "locators only; not closure proof"
+      }
+    },
+    {
+      "id": "issue:164",
+      "issue": 164,
+      "gate_label": "DATA.1D",
+      "scope_note": "UNKNOWN backfill",
+      "title": "DATA.1D Evolution Screenshot Evidence Backfill for Remaining UNKNOWN Species",
+      "github_state": "open",
+      "updated_at": "2026-08-09T04:26:00Z",
+      "url": "https://github.com/easonliu714/pokemon-sleep-ai-manager/issues/164",
+      "formal_product_status": "UNKNOWN_UNTIL_FORMAL_RECONCILIATION",
+      "parent": null,
+      "start_dependencies": [],
+      "closure_dependencies": [],
+      "dod_locators": [
+        {
+          "line": 4,
+          "heading": "## Evidence Policy"
+        },
+        {
+          "line": 14,
+          "heading": "## 驗收"
+        }
+      ],
+      "archive": {
+        "source": "GOV-02 baseline locator blob 1057d09502028ceacb1c8b4226cabc218c237930",
+        "lookup": "issue #164",
+        "scope": "locators only; not closure proof"
+      }
+    },
+    {
+      "id": "issue:144",
+      "issue": 144,
+      "gate_label": "DATA.2A",
+      "scope_note": "private Full75",
+      "title": "DATA.2A Full75 Profile Completeness：75 隻個體完整欄位、衍生狀態與分析基線",
+      "github_state": "open",
+      "updated_at": "2026-08-08T04:17:49Z",
+      "url": "https://github.com/easonliu714/pokemon-sleep-ai-manager/issues/144",
+      "formal_product_status": "UNKNOWN_UNTIL_FORMAL_RECONCILIATION",
+      "parent": null,
+      "start_dependencies": [],
+      "closure_dependencies": [],
+      "dod_locators": [
+        {
+          "line": 98,
+          "heading": "## 驗收門檻"
+        }
+      ],
+      "archive": {
+        "source": "GOV-02 baseline locator blob 1057d09502028ceacb1c8b4226cabc218c237930",
+        "lookup": "issue #144",
+        "scope": "locators only; not closure proof"
+      }
+    },
+    {
+      "id": "issue:58",
+      "issue": 58,
+      "gate_label": "DATA.1F",
+      "scope_note": "near-duplicate",
+      "title": "DATA.1F 近似圖片重複偵測（pHash／dHash／OCR 指紋）",
+      "github_state": "open",
+      "updated_at": "2026-08-01T11:57:06Z",
+      "url": "https://github.com/easonliu714/pokemon-sleep-ai-manager/issues/58",
+      "formal_product_status": "UNKNOWN_UNTIL_FORMAL_RECONCILIATION",
+      "parent": null,
+      "start_dependencies": [],
+      "closure_dependencies": [],
+      "dod_locators": [
+        {
+          "line": 11,
+          "heading": "## 驗收條件"
+        }
+      ],
+      "archive": {
+        "source": "GOV-02 baseline locator blob 1057d09502028ceacb1c8b4226cabc218c237930",
+        "lookup": "issue #58",
+        "scope": "locators only; not closure proof"
+      }
+    },
+    {
+      "id": "issue:48",
+      "issue": 48,
+      "gate_label": "DATA.1 / G4",
+      "scope_note": "Public Master coverage",
+      "title": "DATA.1 Versioned Master Database：寶可夢、食材、樹果、食譜、營地與進化關聯",
+      "github_state": "open",
+      "updated_at": "2026-08-08T04:17:28Z",
+      "url": "https://github.com/easonliu714/pokemon-sleep-ai-manager/issues/48",
+      "formal_product_status": "UNKNOWN_UNTIL_FORMAL_RECONCILIATION",
+      "parent": null,
+      "start_dependencies": [],
+      "closure_dependencies": [],
+      "dod_locators": [
+        {
+          "line": 325,
+          "heading": "## 驗收標準"
+        }
+      ],
+      "archive": {
+        "source": "GOV-02 baseline locator blob 1057d09502028ceacb1c8b4226cabc218c237930",
+        "lookup": "issue #48",
+        "scope": "locators only; not closure proof"
+      }
+    },
+    {
+      "id": "issue:47",
+      "issue": 47,
+      "gate_label": "G13.8",
+      "scope_note": "first-use workflow",
+      "title": "G13.8 首次使用導引與營地基礎資料初始化",
+      "github_state": "open",
+      "updated_at": "2026-08-01T01:01:12Z",
+      "url": "https://github.com/easonliu714/pokemon-sleep-ai-manager/issues/47",
+      "formal_product_status": "UNKNOWN_UNTIL_FORMAL_RECONCILIATION",
+      "parent": null,
+      "start_dependencies": [],
+      "closure_dependencies": [],
+      "dod_locators": [
+        {
+          "line": 140,
+          "heading": "## 驗收標準"
+        }
+      ],
+      "archive": {
+        "source": "GOV-02 baseline locator blob 1057d09502028ceacb1c8b4226cabc218c237930",
+        "lookup": "issue #47",
+        "scope": "locators only; not closure proof"
+      }
+    },
+    {
+      "id": "issue:44",
+      "issue": 44,
+      "gate_label": "G15",
+      "scope_note": "sandbox/no-write",
+      "title": "G15 Scenario Simulator：等級、進化、技能與隊伍能量沙盒",
+      "github_state": "open",
+      "updated_at": "2026-07-31T10:53:02Z",
+      "url": "https://github.com/easonliu714/pokemon-sleep-ai-manager/issues/44",
+      "formal_product_status": "UNKNOWN_UNTIL_FORMAL_RECONCILIATION",
+      "parent": null,
+      "start_dependencies": [],
+      "closure_dependencies": [],
+      "dod_locators": [
+        {
+          "line": 142,
+          "heading": "## 驗收標準"
+        }
+      ],
+      "archive": {
+        "source": "GOV-02 baseline locator blob 1057d09502028ceacb1c8b4226cabc218c237930",
+        "lookup": "issue #44",
+        "scope": "locators only; not closure proof"
+      }
+    },
+    {
+      "id": "issue:43",
+      "issue": 43,
+      "gate_label": "G14",
+      "scope_note": "Training Coach",
+      "title": "G14 Training Coach：培養優先度、資源 ROI、共眠排程與每日建議",
+      "github_state": "open",
+      "updated_at": "2026-08-01T00:55:50Z",
+      "url": "https://github.com/easonliu714/pokemon-sleep-ai-manager/issues/43",
+      "formal_product_status": "UNKNOWN_UNTIL_FORMAL_RECONCILIATION",
+      "parent": null,
+      "start_dependencies": [],
+      "closure_dependencies": [],
+      "dod_locators": [
+        {
+          "line": 133,
+          "heading": "## 驗收標準"
+        }
+      ],
+      "archive": {
+        "source": "GOV-02 baseline locator blob 1057d09502028ceacb1c8b4226cabc218c237930",
+        "lookup": "issue #43",
+        "scope": "locators only; not closure proof"
+      }
+    },
+    {
+      "id": "issue:42",
+      "issue": 42,
+      "gate_label": "G13",
+      "scope_note": "AI Center",
+      "title": "G13 AI Assistant Center：OCR、截圖待審、BYOK 多模型與成本治理",
+      "github_state": "open",
+      "updated_at": "2026-08-18T08:03:19Z",
+      "url": "https://github.com/easonliu714/pokemon-sleep-ai-manager/issues/42",
+      "formal_product_status": "UNKNOWN_UNTIL_FORMAL_RECONCILIATION",
+      "parent": null,
+      "start_dependencies": [],
+      "closure_dependencies": [],
+      "dod_locators": [
+        {
+          "line": 144,
+          "heading": "## 驗收標準"
+        }
+      ],
+      "archive": {
+        "source": "GOV-02 baseline locator blob 1057d09502028ceacb1c8b4226cabc218c237930",
+        "lookup": "issue #42",
+        "scope": "locators only; not closure proof"
+      }
+    },
+    {
+      "id": "issue:40",
+      "issue": 40,
+      "gate_label": "WAR.1",
+      "scope_note": "team lifecycle",
+      "title": "WAR.1 戰情室多隊伍編組、AI 組隊建議與本週能量預估",
+      "github_state": "open",
+      "updated_at": "2026-08-09T09:16:16Z",
+      "url": "https://github.com/easonliu714/pokemon-sleep-ai-manager/issues/40",
+      "formal_product_status": "UNKNOWN_UNTIL_FORMAL_RECONCILIATION",
+      "parent": null,
+      "start_dependencies": [],
+      "closure_dependencies": [],
+      "dod_locators": [
+        {
+          "line": 278,
+          "heading": "### WAR.1E 實機與跨模型驗收"
+        },
+        {
+          "line": 287,
+          "heading": "## 驗收標準"
+        }
+      ],
+      "archive": {
+        "source": "GOV-02 baseline locator blob 1057d09502028ceacb1c8b4226cabc218c237930",
+        "lookup": "issue #40",
+        "scope": "locators only; not closure proof"
+      }
+    },
+    {
+      "id": "issue:20",
+      "issue": 20,
+      "gate_label": "G10",
+      "scope_note": "Team Builder",
+      "title": "G10 Auto Team Builder：依島嶼、料理目標與角色需求自動組隊",
+      "github_state": "open",
+      "updated_at": "2026-07-31T01:57:24Z",
+      "url": "https://github.com/easonliu714/pokemon-sleep-ai-manager/issues/20",
+      "formal_product_status": "UNKNOWN_UNTIL_FORMAL_RECONCILIATION",
+      "parent": null,
+      "start_dependencies": [],
+      "closure_dependencies": [],
+      "dod_locators": [
+        {
+          "line": 19,
+          "heading": "## 驗收門檻"
+        }
+      ],
+      "archive": {
+        "source": "GOV-02 baseline locator blob 1057d09502028ceacb1c8b4226cabc218c237930",
+        "lookup": "issue #20",
+        "scope": "locators only; not closure proof"
+      }
+    },
+    {
+      "id": "issue:19",
+      "issue": 19,
+      "gate_label": "G9/G9-R",
+      "scope_note": "source HOLD",
+      "title": "G9 Event Manager：官方活動資料、效果與推薦策略管理",
+      "github_state": "open",
+      "updated_at": "2026-11-18T15:35:13Z",
+      "url": "https://github.com/easonliu714/pokemon-sleep-ai-manager/issues/19",
+      "formal_product_status": "source HOLD",
+      "parent": null,
+      "start_dependencies": [],
+      "closure_dependencies": [],
+      "dod_locators": [
+        {
+          "line": 21,
+          "heading": "## 驗收門檻"
+        }
+      ],
+      "archive": {
+        "source": "GOV-02 baseline locator blob 1057d09502028ceacb1c8b4226cabc218c237930",
+        "lookup": "issue #19",
+        "scope": "locators only; not closure proof"
+      }
+    },
+    {
+      "id": "issue:18",
+      "issue": 18,
+      "gate_label": "G8",
+      "scope_note": "Weekly Planner",
+      "title": "G8 Weekly Planner：整合島嶼、料理、樹果與活動條件的一週規劃",
+      "github_state": "open",
+      "updated_at": "2026-07-31T01:56:48Z",
+      "url": "https://github.com/easonliu714/pokemon-sleep-ai-manager/issues/18",
+      "formal_product_status": "UNKNOWN_UNTIL_FORMAL_RECONCILIATION",
+      "parent": null,
+      "start_dependencies": [],
+      "closure_dependencies": [],
+      "dod_locators": [
+        {
+          "line": 18,
+          "heading": "## 驗收門檻"
+        }
+      ],
+      "archive": {
+        "source": "GOV-02 baseline locator blob 1057d09502028ceacb1c8b4226cabc218c237930",
+        "lookup": "issue #18",
+        "scope": "locators only; not closure proof"
+      }
+    },
+    {
+      "id": "issue:16",
+      "issue": 16,
+      "gate_label": "G6 Epic",
+      "scope_note": "parent closure",
+      "title": "G6 Epic：Ingredient Gap Planner 與 Recipe Attempt Feedback",
+      "github_state": "open",
+      "updated_at": "2026-09-30T13:40:29Z",
+      "url": "https://github.com/easonliu714/pokemon-sleep-ai-manager/issues/16",
+      "formal_product_status": "UNKNOWN_UNTIL_FORMAL_RECONCILIATION",
+      "parent": null,
+      "start_dependencies": [],
+      "closure_dependencies": [
+        "issue:6"
+      ],
+      "dod_locators": [
+        {
+          "line": 14,
+          "heading": "## 驗收"
+        }
+      ],
+      "archive": {
+        "source": "GOV-02 baseline locator blob 1057d09502028ceacb1c8b4226cabc218c237930",
+        "lookup": "issue #16",
+        "scope": "locators only; not closure proof"
+      }
+    },
+    {
+      "id": "issue:9",
+      "issue": 9,
+      "gate_label": "ROADMAP Epic",
+      "scope_note": "historical umbrella",
+      "title": "ROADMAP Epic：Shared Knowledge、Cooking AI、Weekly Planner 與 Team Builder",
+      "github_state": "open",
+      "updated_at": "2026-10-13T09:26:42Z",
+      "url": "https://github.com/easonliu714/pokemon-sleep-ai-manager/issues/9",
+      "formal_product_status": "UNKNOWN_UNTIL_FORMAL_RECONCILIATION",
+      "parent": null,
+      "start_dependencies": [],
+      "closure_dependencies": [],
+      "dod_locators": [],
+      "archive": {
+        "source": "GOV-02 baseline locator blob 1057d09502028ceacb1c8b4226cabc218c237930",
+        "lookup": "issue #9",
+        "scope": "locators only; not closure proof"
+      }
+    },
+    {
+      "id": "issue:7",
+      "issue": 7,
+      "gate_label": "DATA.1",
+      "scope_note": "ZIP coverage",
+      "title": "DATA.1 Complete ZIP Extraction：完成剩餘寶可夢與帳號截圖資料整理",
+      "github_state": "open",
+      "updated_at": "2026-08-07T03:04:11Z",
+      "url": "https://github.com/easonliu714/pokemon-sleep-ai-manager/issues/7",
+      "formal_product_status": "UNKNOWN_UNTIL_FORMAL_RECONCILIATION",
+      "parent": null,
+      "start_dependencies": [],
+      "closure_dependencies": [],
+      "dod_locators": [
+        {
+          "line": 19,
+          "heading": "## 驗收條件"
+        }
+      ],
+      "archive": {
+        "source": "GOV-02 baseline locator blob 1057d09502028ceacb1c8b4226cabc218c237930",
+        "lookup": "issue #7",
+        "scope": "locators only; not closure proof"
+      }
+    },
+    {
+      "id": "issue:6",
+      "issue": 6,
+      "gate_label": "G6.2",
+      "scope_note": "no-waste Owner acceptance",
+      "title": "G6.2 Recipe Attempt Feedback：記錄第三方配方未成功開啟與降低推薦",
+      "github_state": "open",
+      "updated_at": "2026-11-12T18:06:59Z",
+      "url": "https://github.com/easonliu714/pokemon-sleep-ai-manager/issues/6",
+      "formal_product_status": "UNKNOWN_UNTIL_FORMAL_RECONCILIATION",
+      "parent": "issue:16",
+      "start_dependencies": [],
+      "closure_dependencies": [],
+      "dod_locators": [
+        {
+          "line": 16,
+          "heading": "## 驗收條件"
+        }
+      ],
+      "archive": {
+        "source": "GOV-02 baseline locator blob 1057d09502028ceacb1c8b4226cabc218c237930",
+        "lookup": "issue #6",
+        "scope": "locators only; not closure proof"
+      }
+    }
+  ],
+  "rate_subgates": [
+    {
+      "id": "RATE.1",
+      "parent": "issue:796",
+      "issue": 796,
+      "dod": "- [ ] **RATE.1 統一評分語義與版本**：採既有 `pokemon-scoring-rule-registry.js`、Scoring Engine 與 `WAR_ROOM_SCORING_RULES_V1.md` 治理；專長（樹果/食材/技能）不同規則、性格/副技能/食材資料有來源與 breakdown；15 檔閾值、上下限、版本與不可比欄位明訂。產品 heuristic ≠ 官方機率、能量、產率或 `intrinsic_score ACTIVE_VERIFIED`。缺值/來源衝突/錯個體 identity → REVIEW/HOLD，UNKNOWN ≠ 0。實作/測試/CI 必須可核。",
+      "formal_status": "UNKNOWN_UNTIL_FORMAL_RECONCILIATION",
+      "start_dependencies": [],
+      "closure_dependencies": [],
+      "source": {
+        "url": "https://github.com/easonliu714/pokemon-sleep-ai-manager/issues/796",
+        "updated_at": "2026-11-16T07:15:00Z",
+        "line": 7
+      }
+    },
+    {
+      "id": "RATE.2",
+      "parent": "issue:796",
+      "issue": 796,
+      "dod": "- [ ] **RATE.2 Screenshot/OCR/AI 統一初評**：在現有 Observation v2 → Review 流程顯示規則式 provisional grade、上下文/理由/缺項、CURRENT vs FUTURE、來源圖與置信度，AI 只能提出辨識 facts/解釋而不能自行給不可重現的確定級別；不得繞過 Identity Resolver 或自動寫入。",
+      "formal_status": "UNKNOWN_UNTIL_FORMAL_RECONCILIATION",
+      "start_dependencies": [],
+      "closure_dependencies": [],
+      "source": {
+        "url": "https://github.com/easonliu714/pokemon-sleep-ai-manager/issues/796",
+        "updated_at": "2026-11-16T07:15:00Z",
+        "line": 8
+      }
+    },
+    {
+      "id": "RATE.3",
+      "parent": "issue:796",
+      "issue": 796,
+      "dod": "- [ ] **RATE.3 寶可夢盒批次重評預覽**：現有玩家每隻唯一 instance 同源運算；舊等級/新等級/變化/規則版次/缺值/HOLD 並列；可逐隻檢視，未獲充分證據不覆蓋，過去人工評級清楚保留供比對。",
+      "formal_status": "UNKNOWN_UNTIL_FORMAL_RECONCILIATION",
+      "start_dependencies": [],
+      "closure_dependencies": [],
+      "source": {
+        "url": "https://github.com/easonliu714/pokemon-sleep-ai-manager/issues/796",
+        "updated_at": "2026-11-16T07:15:00Z",
+        "line": 9
+      }
+    },
+    {
+      "id": "RATE.4",
+      "parent": "issue:796",
+      "issue": 796,
+      "dod": "- [ ] **RATE.4 正式覆蓋保存**：Owner 允許重新評等，但每次 user-triggered Apply 前必須有明確確認、SQLite snapshot、原評級與資料來源可稽核歷程、最小原子交易、Durable State/多分頁 Writer admission、失敗回滾及重新載入持久化 readback；嚴禁背景靜默覆蓋、跨分頁競爭或在未知 persistence 狀態繼續寫入。未准入 Adapter 不可直接接正式玩家 DB。",
+      "formal_status": "HOLD_OFF",
+      "start_dependencies": [
+        {
+          "id": "issue:861",
+          "scope": "production enablement only"
+        }
+      ],
+      "closure_dependencies": [],
+      "source": {
+        "url": "https://github.com/easonliu714/pokemon-sleep-ai-manager/issues/796",
+        "updated_at": "2026-11-16T07:15:00Z",
+        "line": 10
+      }
+    },
+    {
+      "id": "RATE.5",
+      "parent": "issue:796",
+      "issue": 796,
+      "dod": "- [ ] **RATE.5 重新運算與一致性**：等級/副技能/性格/食材來源變更、重新匯入、資料恢復與規則版本變更須使舊初評 stale，禁止舊建議誤寫；CURRENT 不使用未解鎖槽位。保留 Raw Observation、玩家身份與公版分權。",
+      "formal_status": "UNKNOWN_UNTIL_FORMAL_RECONCILIATION",
+      "start_dependencies": [],
+      "closure_dependencies": [],
+      "source": {
+        "url": "https://github.com/easonliu714/pokemon-sleep-ai-manager/issues/796",
+        "updated_at": "2026-11-16T07:15:00Z",
+        "line": 11
+      }
+    },
+    {
+      "id": "RATE.6",
+      "parent": "issue:796",
+      "issue": 796,
+      "dod": "- [ ] **RATE.6 完整驗證／正式交付**：負向/邊界/同物種不同個體/重複套用/併發、真 Chromium 與隔離 SQLite fixture、實際 Exact-head PR CI、Protected Merge SHA、新 main CI+Pages；Android PWA Owner 檢視預覽→確認→離線/重載→失敗回復的正式證據達 `OWNER_PASS`。未通過不得 `CLOSED`。",
+      "formal_status": "UNKNOWN_UNTIL_FORMAL_RECONCILIATION",
+      "start_dependencies": [],
+      "closure_dependencies": [],
+      "source": {
+        "url": "https://github.com/easonliu714/pokemon-sleep-ai-manager/issues/796",
+        "updated_at": "2026-11-16T07:15:00Z",
+        "line": 12
+      }
+    }
+  ],
+  "edges": [
+    {
+      "from": "issue:861",
+      "to": "RATE.4",
+      "kind": "production_enablement_precondition",
+      "evidence": "https://github.com/easonliu714/pokemon-sleep-ai-manager/issues/861#issuecomment-6857839113",
+      "quote": "**Priority:** #861 G265 source-bound global pre-SQL writer safety → [#796 RATE.4](https://github.com/easonliu714/pokemon-sleep-ai-manager/issues/796) production confirmation integration/readback → RATE.5/6. #860 preserves tested rating writer but remains CLOSED_UNMERGED and OFF. [#479](https://github.com/easonliu714/pokemon-sleep-ai-manager/issues/479) separate Android bootstrap/public hydration incident, not an automatic hard blocker for all G265 source work. #482 second-phone HOLD does not block RATE.4 source work.",
+      "note": "Not a start prerequisite for safe isolated source work."
+    },
+    {
+      "from": "RATE.4",
+      "to": "RATE.5",
+      "kind": "product_priority_sequence",
+      "evidence": "https://github.com/easonliu714/pokemon-sleep-ai-manager/issues/861#issuecomment-6857839113"
+    },
+    {
+      "from": "RATE.4",
+      "to": "RATE.6",
+      "kind": "product_priority_sequence",
+      "evidence": "https://github.com/easonliu714/pokemon-sleep-ai-manager/issues/861#issuecomment-6857839113"
+    },
+    {
+      "from": "issue:6",
+      "to": "issue:16",
+      "kind": "closure_dependency",
+      "evidence": "https://github.com/easonliu714/pokemon-sleep-ai-manager/issues/16",
+      "note": "Parent closure distinct from child start; #5 historical CLOSED"
+    },
+    {
+      "from": "RATE.1",
+      "to": "issue:796",
+      "kind": "closure_dependency",
+      "evidence": "https://github.com/easonliu714/pokemon-sleep-ai-manager/issues/796"
+    },
+    {
+      "from": "RATE.2",
+      "to": "issue:796",
+      "kind": "closure_dependency",
+      "evidence": "https://github.com/easonliu714/pokemon-sleep-ai-manager/issues/796"
+    },
+    {
+      "from": "RATE.3",
+      "to": "issue:796",
+      "kind": "closure_dependency",
+      "evidence": "https://github.com/easonliu714/pokemon-sleep-ai-manager/issues/796"
+    },
+    {
+      "from": "RATE.4",
+      "to": "issue:796",
+      "kind": "closure_dependency",
+      "evidence": "https://github.com/easonliu714/pokemon-sleep-ai-manager/issues/796"
+    },
+    {
+      "from": "RATE.5",
+      "to": "issue:796",
+      "kind": "closure_dependency",
+      "evidence": "https://github.com/easonliu714/pokemon-sleep-ai-manager/issues/796"
+    },
+    {
+      "from": "RATE.6",
+      "to": "issue:796",
+      "kind": "closure_dependency",
+      "evidence": "https://github.com/easonliu714/pokemon-sleep-ai-manager/issues/796"
+    }
+  ],
+  "validation": {
+    "open_issues": 23,
+    "unique_nodes": 29,
+    "edges": 10,
+    "modeled_dag_acyclic": true,
+    "complete_gate_mapping": "NOT_VERIFIED",
+    "current_schema_api_mapping": "NOT_VERIFIED",
+    "compatibility": "NOT_VERIFIED",
+    "authority_switch": "HOLD"
+  }
+}
