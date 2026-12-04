@@ -1,0 +1,177 @@
+{
+  "schema": "pokemon-sleep-gov02-closure-scope-candidate/v1",
+  "status": "NON_AUTHORITATIVE_PARTIAL",
+  "ref": "ea83a6fa7624c2f7cc52e6d523f01b7a4364ff5e",
+  "captured_at": "2026-12-04T04:15:42.852Z",
+  "issues": [
+    {
+      "issue": 907,
+      "title": "fix(g141): wrap complete backup SHA-256 within mobile self-check report",
+      "state": "closed",
+      "closed_at": "2026-11-25T08:55:33Z",
+      "url": "https://github.com/easonliu714/pokemon-sleep-ai-manager/pull/907",
+      "updated_at": "2026-11-28T06:38:46Z",
+      "scope": "Bounded accepted Owner PASS only; no rerun, not #482 closure",
+      "owner_or_product_gate_status": "OWNER_PASS (existing Owner instruction, bounded scope)"
+    },
+    {
+      "issue": 880,
+      "title": "[SAFE_PARK / CLOSED_UNMERGED] RATE.5 native negative-first preserved (#796)",
+      "state": "closed",
+      "closed_at": "2026-11-16T06:37:28Z",
+      "url": "https://github.com/easonliu714/pokemon-sleep-ai-manager/pull/880",
+      "updated_at": "2026-11-16T06:37:29Z",
+      "scope": "SAFE_PARK / CLOSED_UNMERGED, no RATE.4/5 activation",
+      "owner_or_product_gate_status": "SAFE_PARK (existing instruction)"
+    },
+    {
+      "issue": 5,
+      "title": "G6.1 Ingredient Gap Planner：依庫存分析可嘗試料理與缺料數量",
+      "state": "closed",
+      "closed_at": "2026-09-30T13:34:07Z",
+      "url": "https://github.com/easonliu714/pokemon-sleep-ai-manager/issues/5",
+      "updated_at": "2026-09-30T13:34:07Z",
+      "scope": "Issue closure state only; reconcile exact canonical product/Owner evidence before NEVER_RERUN or Gate closure",
+      "owner_or_product_gate_status": "NOT_VERIFIED_BY_THIS_API"
+    },
+    {
+      "issue": 17,
+      "title": "G7 Cooking AI：依庫存、鍋子容量與料理目標推薦最佳料理",
+      "state": "closed",
+      "closed_at": "2026-09-30T13:38:15Z",
+      "url": "https://github.com/easonliu714/pokemon-sleep-ai-manager/issues/17",
+      "updated_at": "2026-09-30T13:38:15Z",
+      "scope": "Issue closure state only; reconcile exact canonical product/Owner evidence before NEVER_RERUN or Gate closure",
+      "owner_or_product_gate_status": "NOT_VERIFIED_BY_THIS_API"
+    },
+    {
+      "issue": 246,
+      "title": "G7.1 Verified Energy-aware Cooking Planner：玩家料理能量 × ACTIVE_VERIFIED 活動倍率",
+      "state": "closed",
+      "closed_at": "2026-09-30T13:35:08Z",
+      "url": "https://github.com/easonliu714/pokemon-sleep-ai-manager/issues/246",
+      "updated_at": "2026-09-30T13:35:08Z",
+      "scope": "Issue closure state only; reconcile exact canonical product/Owner evidence before NEVER_RERUN or Gate closure",
+      "owner_or_product_gate_status": "NOT_VERIFIED_BY_THIS_API"
+    },
+    {
+      "issue": 411,
+      "title": "G12.1A Readiness Audit：進化規則、個體共眠與資源 Authority 對齊",
+      "state": "closed",
+      "closed_at": "2026-09-30T13:34:24Z",
+      "url": "https://github.com/easonliu714/pokemon-sleep-ai-manager/issues/411",
+      "updated_at": "2026-09-30T13:34:24Z",
+      "scope": "Issue closure state only; reconcile exact canonical product/Owner evidence before NEVER_RERUN or Gate closure",
+      "owner_or_product_gate_status": "NOT_VERIFIED_BY_THIS_API"
+    },
+    {
+      "issue": 41,
+      "title": "G12.1 進化條件、共眠進度與資源取得建議引擎",
+      "state": "closed",
+      "closed_at": "2026-09-30T13:34:30Z",
+      "url": "https://github.com/easonliu714/pokemon-sleep-ai-manager/issues/41",
+      "updated_at": "2026-09-30T13:34:30Z",
+      "scope": "Issue closure state only; reconcile exact canonical product/Owner evidence before NEVER_RERUN or Gate closure",
+      "owner_or_product_gate_status": "NOT_VERIFIED_BY_THIS_API"
+    },
+    {
+      "issue": 1,
+      "title": "G5.1 Player Recipe State：Public Recipe Master + 玩家解鎖／等級／能量狀態",
+      "state": "closed",
+      "closed_at": "2026-10-02T07:48:08Z",
+      "url": "https://github.com/easonliu714/pokemon-sleep-ai-manager/issues/1",
+      "updated_at": "2026-10-02T07:48:08Z",
+      "scope": "Issue closure state only; reconcile exact canonical product/Owner evidence before NEVER_RERUN or Gate closure",
+      "owner_or_product_gate_status": "NOT_VERIFIED_BY_THIS_API"
+    },
+    {
+      "issue": 2,
+      "title": "G5.2 Update Center：Canonical Recipe State JSON 匯入",
+      "state": "closed",
+      "closed_at": "2026-10-05T13:55:55Z",
+      "url": "https://github.com/easonliu714/pokemon-sleep-ai-manager/issues/2",
+      "updated_at": "2026-10-05T13:55:55Z",
+      "scope": "Issue closure state only; reconcile exact canonical product/Owner evidence before NEVER_RERUN or Gate closure",
+      "owner_or_product_gate_status": "NOT_VERIFIED_BY_THIS_API"
+    },
+    {
+      "issue": 3,
+      "title": "G5.3 Screenshot→Recipe State：辨識公版料理並更新玩家狀態",
+      "state": "closed",
+      "closed_at": "2026-10-05T14:48:47Z",
+      "url": "https://github.com/easonliu714/pokemon-sleep-ai-manager/issues/3",
+      "updated_at": "2026-10-05T14:48:47Z",
+      "scope": "Issue closure state only; reconcile exact canonical product/Owner evidence before NEVER_RERUN or Gate closure",
+      "owner_or_product_gate_status": "NOT_VERIFIED_BY_THIS_API"
+    },
+    {
+      "issue": 4,
+      "title": "G5.4 Shared Recipe Authority：Public Recipe Master 來源治理與官方優先政策",
+      "state": "closed",
+      "closed_at": "2026-10-02T07:48:24Z",
+      "url": "https://github.com/easonliu714/pokemon-sleep-ai-manager/issues/4",
+      "updated_at": "2026-10-02T07:48:24Z",
+      "scope": "Issue closure state only; reconcile exact canonical product/Owner evidence before NEVER_RERUN or Gate closure",
+      "owner_or_product_gate_status": "NOT_VERIFIED_BY_THIS_API"
+    }
+  ],
+  "canonical_candidate_prefix_checks": [
+    {
+      "path": "docs/Pokemon_Sleep_Roadmap_PR_Issue_Closure_Audit_20261013.md",
+      "blob": "4a263eabf510544f782778e17c784a5cafed2f7c",
+      "range": [
+        1,
+        6
+      ],
+      "explicit_frozen_scope": true
+    },
+    {
+      "path": "docs/Pokemon_Sleep_UI_API_DB_Feature_Architecture_Tree_20261013.md",
+      "blob": "15128f782f3a72e49c66efe63ab06a9b4db90cf9",
+      "range": [
+        1,
+        6
+      ],
+      "explicit_frozen_scope": true
+    },
+    {
+      "path": "docs/PROJECT_GATE_ROADMAP.md",
+      "blob": "d802afeaa377e367900e9349d2a5de7c927ff6bd",
+      "range": [
+        1,
+        6
+      ],
+      "explicit_frozen_scope": true
+    }
+  ],
+  "never_rerun": [
+    {
+      "issue": 907,
+      "scope": "exact already accepted Owner validation only",
+      "not_equivalent_to": "#482 restore parity global closure"
+    }
+  ],
+  "hold": [
+    {
+      "issue": 482,
+      "scope": "old manifest"
+    },
+    {
+      "issue": 796,
+      "scope": "RATE.4 OFF"
+    },
+    {
+      "issue": 880,
+      "scope": "SAFE_PARK / no production promotion"
+    },
+    {
+      "issue": 19,
+      "scope": "source HOLD"
+    },
+    {
+      "issue": 861,
+      "scope": "global writer closure not achieved"
+    }
+  ],
+  "limits": "API closed is not Gate DoD. Remaining historical gate semantics, exact Owner/merge/CI evidence, full NEVER_RERUN mapping remain NOT_VERIFIED; no Issue state changes."
+}

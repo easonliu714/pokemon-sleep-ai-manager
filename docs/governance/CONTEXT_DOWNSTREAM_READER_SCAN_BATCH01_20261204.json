@@ -1,0 +1,580 @@
+{
+  "schema": "pokemon-sleep-gov02-downstream-reader-scan/v1",
+  "status": "NON_AUTHORITATIVE_PARTIAL",
+  "ref": "ea83a6fa7624c2f7cc52e6d523f01b7a4364ff5e",
+  "inventory_blob": "29f41a8eff5800f977fa9658d577411ed79d0264",
+  "scope": "Priority batch of CI governance/safety/audit and changed Apply tests. Exact literal scans, potential indirect readers and import locators only, not runtime compatibility after condensation.",
+  "total_distinct": 337,
+  "results": [
+    {
+      "path": "scripts/ci-topology-policy-contract.mjs",
+      "sha": "f973a5a274dac416f7d27c58ac6d747864a7b381",
+      "bytes": 19420,
+      "verified": true,
+      "exact_canonical_mentions": [],
+      "possible_indirect_readers": [
+        {
+          "line": 96,
+          "text": "  const result=spawnSync(process.execPath,[contract],{encoding:'utf8',env:process.env});"
+        },
+        {
+          "line": 117,
+          "text": "  const source=fs.readFileSync(path.join(WORKFLOW_DIR,name),'utf8');"
+        },
+        {
+          "line": 130,
+          "text": "const regressionWorkflow=fs.readFileSync(path.join(WORKFLOW_DIR,'regression-gate.yml'),'utf8');"
+        },
+        {
+          "line": 178,
+          "text": "const warroomFixture=fs.readFileSync('scripts/g265-warroom-production-native-durable.mjs','utf8');"
+        },
+        {
+          "line": 202,
+          "text": "const weeklySeedFixture=fs.readFileSync('scripts/g265-weekly-context-production-native-durable.mjs','utf8');"
+        },
+        {
+          "line": 241,
+          "text": "const collectionFixture=fs.readFileSync('scripts/g265-collection-production-native-durable.mjs','utf8');"
+        }
+      ],
+      "imports": [
+        {
+          "line": 1,
+          "text": "import assert from 'node:assert/strict';"
+        },
+        {
+          "line": 2,
+          "text": "import fs from 'node:fs';"
+        },
+        {
+          "line": 3,
+          "text": "import path from 'node:path';"
+        },
+        {
+          "line": 4,
+          "text": "import {spawnSync} from 'node:child_process';"
+        }
+      ]
+    },
+    {
+      "path": "scripts/ci-production-evidence-regression.mjs",
+      "sha": "fb46e775b6032123c4682b430b44963ac345c598",
+      "bytes": 16873,
+      "verified": true,
+      "exact_canonical_mentions": [],
+      "possible_indirect_readers": [
+        {
+          "line": 106,
+          "text": "for(const forbidden of ['fetch(', 'localStorage', 'sessionStorage', 'indexedDB', 'INSERT INTO', 'UPDATE ', 'DELETE FROM', 'applyPayload(', 'dryRun('])assert.equal(slotSource.includes(forbidden),false,`ingredient-slot contract contains forbidden path: ${forbidden}`);"
+        },
+        {
+          "line": 108,
+          "text": "for(const forbidden of ['fetch(', 'XMLHttpRequest', 'localStorage', 'sessionStorage', 'indexedDB'])assert.equal(observationSource.includes(forbidden),false,`first-party observation contract contains forbidden path: ${forbidden}`);"
+        },
+        {
+          "line": 114,
+          "text": "for(const forbidden of ['fetch(', 'XMLHttpRequest', 'localStorage', 'sessionStorage', 'indexedDB', 'INSERT INTO', 'UPDATE ', 'DELETE FROM', 'applyPayload(', 'dryRun('])assert.equal(readinessSource.includes(forbidden),false,`E3C-7 readiness contains forbidden authority path: ${forbidden}`);"
+        },
+        {
+          "line": 149,
+          "text": "for(const forbidden of ['fetch(', 'XMLHttpRequest', 'localStorage', 'sessionStorage', 'indexedDB', 'INSERT INTO', 'UPDATE ', 'DELETE FROM', 'applyPayload(', 'dryRun('])assert.equal(recordedResolutionSource.includes(forbidden),false,`E3C-7C6 resolution pack contains forbidden authority/write path: ${forbidden}`);"
+        },
+        {
+          "line": 161,
+          "text": "for(const forbidden of ['fetch(', 'XMLHttpRequest', 'localStorage', 'sessionStorage', 'indexedDB', 'INSERT INTO', 'UPDATE ', 'DELETE FROM', 'applyPayload(', 'dryRun('])assert.equal(sufficiencySource.includes(forbidden),false,`E3C-7C1 pack contains forbidden authority/write path: ${forbidden}`);"
+        }
+      ],
+      "imports": [
+        {
+          "line": 1,
+          "text": "import assert from 'node:assert/strict';"
+        },
+        {
+          "line": 2,
+          "text": "import fs from 'node:fs';"
+        },
+        {
+          "line": 3,
+          "text": "import {spawnSync} from 'node:child_process';"
+        }
+      ]
+    },
+    {
+      "path": "scripts/version-authority-audit.mjs",
+      "sha": "84a863805256985ac01664ed4622249f98837007",
+      "bytes": 1705,
+      "verified": true,
+      "exact_canonical_mentions": [],
+      "possible_indirect_readers": [
+        {
+          "line": 7,
+          "text": "const source=fs.readFileSync(authorityPath,'utf8');"
+        },
+        {
+          "line": 17,
+          "text": "  const executable=stripComments(fs.readFileSync(path.join(root,file),'utf8'));"
+        },
+        {
+          "line": 21,
+          "text": "const bootstrap=fs.readFileSync(path.join(root,'assets/js/bootstrap.js'),'utf8');"
+        },
+        {
+          "line": 22,
+          "text": "const worker=fs.readFileSync(path.join(root,'service-worker.js'),'utf8');"
+        }
+      ],
+      "imports": [
+        {
+          "line": 1,
+          "text": "import fs from 'node:fs';"
+        },
+        {
+          "line": 2,
+          "text": "import path from 'node:path';"
+        },
+        {
+          "line": 3,
+          "text": "import vm from 'node:vm';"
+        }
+      ]
+    },
+    {
+      "path": "scripts/g265-sqlite-mutation-boundary-audit.mjs",
+      "sha": "5edc0afba7859fb49c582baa114518eba45b0673",
+      "bytes": 5453,
+      "verified": true,
+      "exact_canonical_mentions": [],
+      "possible_indirect_readers": [
+        {
+          "line": 8,
+          "text": "const read=path=>fs.readFileSync(path,'utf8');"
+        }
+      ],
+      "imports": [
+        {
+          "line": 1,
+          "text": "import assert from 'node:assert/strict';"
+        },
+        {
+          "line": 2,
+          "text": "import fs from 'node:fs';"
+        },
+        {
+          "line": 3,
+          "text": "import vm from 'node:vm';"
+        },
+        {
+          "line": 4,
+          "text": "import initSqlJs from 'sql.js';"
+        }
+      ]
+    },
+    {
+      "path": "scripts/g265-canonical-legacy-writer-identity-dedup-audit.mjs",
+      "sha": "1897f476c1fd947fb0f3f847dc737630db5ebcb3",
+      "bytes": 4930,
+      "verified": true,
+      "exact_canonical_mentions": [],
+      "possible_indirect_readers": [
+        {
+          "line": 7,
+          "text": "const read=path=>fs.readFileSync(path,'utf8');"
+        },
+        {
+          "line": 27,
+          "text": "for(const file of fs.readdirSync(scriptsDir).filter(name=>name.startsWith('g265-')&&name.endsWith('.mjs'))){"
+        }
+      ],
+      "imports": [
+        {
+          "line": 4,
+          "text": "import assert from 'node:assert/strict';"
+        },
+        {
+          "line": 5,
+          "text": "import fs from 'node:fs';"
+        }
+      ]
+    },
+    {
+      "path": "scripts/g265-remaining-writer-containment-cross-tab-policy.mjs",
+      "sha": "d59a0a7359860bf265a0c5f7c4bf44cf35c34ee9",
+      "bytes": 6589,
+      "verified": true,
+      "exact_canonical_mentions": [],
+      "possible_indirect_readers": [],
+      "imports": [
+        {
+          "line": 1,
+          "text": "import assert from 'node:assert/strict';"
+        },
+        {
+          "line": 2,
+          "text": "import fs from 'node:fs';"
+        },
+        {
+          "line": 3,
+          "text": "import vm from 'node:vm';"
+        },
+        {
+          "line": 4,
+          "text": "import initSqlJs from 'sql.js';"
+        },
+        {
+          "line": 5,
+          "text": "import {createSqlitePersistCoordinator} from '../assets/js/sqlite-persist-coordinator.js';"
+        },
+        {
+          "line": 6,
+          "text": "import {createSqliteWriteSessionCoordinator} from '../assets/js/sqlite-write-session-coordinator.js';"
+        }
+      ]
+    },
+    {
+      "path": "scripts/pinned-evidence-fetch-resilience-contract.mjs",
+      "sha": "6ef8744e7d7a25ec875f0fc69eff69c92b5ec62a",
+      "bytes": 7121,
+      "verified": true,
+      "exact_canonical_mentions": [],
+      "possible_indirect_readers": [
+        {
+          "line": 3,
+          "text": "import {createPinnedEvidenceFetch,pinnedGitHubContentsApiUrl,PINNED_EVIDENCE_FETCH_RESILIENCE_VERSION} from './pinned-evidence-fetch-resilience.mjs';"
+        },
+        {
+          "line": 24,
+          "text": "    fetchImpl:async(url,init)=>{calls.push({url:String(url),init});return sequence.shift();},"
+        },
+        {
+          "line": 48,
+          "text": "  const wrapped=createPinnedEvidenceFetch({fetchImpl:async(url,init)=>{calls.push({url:String(url),init});return sequence.shift();},sleepFn:async()=>{},primaryAttempts:2});"
+        },
+        {
+          "line": 56,
+          "text": "  const wrapped=createPinnedEvidenceFetch({fetchImpl:async(url,init)=>{calls.push({url:String(url),init});return response(404);},sleepFn:async()=>{}});"
+        },
+        {
+          "line": 65,
+          "text": "  const wrapped=createPinnedEvidenceFetch({fetchImpl:async(url,init)=>{calls.push({url:String(url),init});return response(429);},sleepFn:async()=>{}});"
+        },
+        {
+          "line": 75,
+          "text": "    fetchImpl:async(url,init)=>{calls.push({url:String(url),init});n+=1;if(n<=2)throw new Error('network down');return apiFile('api recovered');},"
+        },
+        {
+          "line": 87,
+          "text": "  const wrapped=createPinnedEvidenceFetch({fetchImpl:async(url,init)=>{calls.push({url:String(url),init});return sequence.shift();},sleepFn:async()=>{},primaryAttempts:2,apiAttempts:2});"
+        },
+        {
+          "line": 101,
+          "text": "const ingredientExtractor=fs.readFileSync('scripts/species-ingredient-candidate-source-extract.mjs','utf8');"
+        },
+        {
+          "line": 102,
+          "text": "const identityExtractor=fs.readFileSync('scripts/species-form-zh-tw-identity-source-extract.mjs','utf8');"
+        }
+      ],
+      "imports": [
+        {
+          "line": 1,
+          "text": "import assert from 'node:assert/strict';"
+        },
+        {
+          "line": 2,
+          "text": "import fs from 'node:fs';"
+        },
+        {
+          "line": 3,
+          "text": "import {createPinnedEvidenceFetch,pinnedGitHubContentsApiUrl,PINNED_EVIDENCE_FETCH_RESILIENCE_VERSION} from './pinned-evidence-fetch-resilience.mjs';"
+        }
+      ]
+    },
+    {
+      "path": "scripts/g121a-readiness-audit-contract.mjs",
+      "sha": "27e3bd22f1701ec7a8750ff09de12931e1c3981e",
+      "bytes": 9927,
+      "verified": true,
+      "exact_canonical_mentions": [],
+      "possible_indirect_readers": [
+        {
+          "line": 14,
+          "text": "const read=path=>fs.readFileSync(path,'utf8');"
+        }
+      ],
+      "imports": [
+        {
+          "line": 1,
+          "text": "import assert from 'node:assert/strict';"
+        },
+        {
+          "line": 2,
+          "text": "import fs from 'node:fs';"
+        },
+        {
+          "line": 3,
+          "text": "import {"
+        },
+        {
+          "line": 7,
+          "text": "import {"
+        },
+        {
+          "line": 11,
+          "text": "import {RESOURCE_CONTEXT_VERSION} from '../assets/js/resource-context.js';"
+        },
+        {
+          "line": 12,
+          "text": "import {CANDY_FAMILY_STORAGE_MIGRATION_VERSION} from '../assets/js/candy-family-storage-authority.js';"
+        }
+      ]
+    },
+    {
+      "path": "scripts/g121a-authority-closure-contract.mjs",
+      "sha": "4701aa1e03ce867b7f6ba9815fd0431a51c2965d",
+      "bytes": 8157,
+      "verified": true,
+      "exact_canonical_mentions": [],
+      "possible_indirect_readers": [],
+      "imports": [
+        {
+          "line": 1,
+          "text": "import assert from 'node:assert/strict';"
+        },
+        {
+          "line": 2,
+          "text": "import fs from 'node:fs';"
+        },
+        {
+          "line": 3,
+          "text": "import initSqlJs from 'sql.js';"
+        },
+        {
+          "line": 4,
+          "text": "import {DDL} from '../assets/js/schema.js';"
+        },
+        {
+          "line": 5,
+          "text": "import {applySharedMasterSchema} from '../assets/js/shared-master-schema.js';"
+        },
+        {
+          "line": 6,
+          "text": "import {"
+        },
+        {
+          "line": 11,
+          "text": "import {"
+        },
+        {
+          "line": 20,
+          "text": "import {CANDY_FAMILY_STORAGE_MIGRATION_VERSION} from '../assets/js/candy-family-storage-authority.js';"
+        },
+        {
+          "line": 135,
+          "text": "await import('./g121b-deterministic-evolution-status-contract.mjs');"
+        },
+        {
+          "line": 136,
+          "text": "await import('./g121b-schema-safe-read-adapter-contract.mjs');"
+        },
+        {
+          "line": 137,
+          "text": "await import('./g121c-explainable-evolution-recommendation-contract.mjs');"
+        }
+      ]
+    },
+    {
+      "path": "scripts/v04275532-release-version-authority-contract.mjs",
+      "sha": "77f165f03028f0953388f764bdea2e76dba1a826",
+      "bytes": 11334,
+      "verified": true,
+      "exact_canonical_mentions": [],
+      "possible_indirect_readers": [
+        {
+          "line": 4,
+          "text": "const authority = fs.readFileSync(new URL('../assets/js/version-authority.js', import.meta.url), 'utf8');"
+        },
+        {
+          "line": 5,
+          "text": "const sw = fs.readFileSync(new URL('../service-worker.js', import.meta.url), 'utf8');"
+        }
+      ],
+      "imports": [
+        {
+          "line": 1,
+          "text": "import fs from 'node:fs';"
+        },
+        {
+          "line": 2,
+          "text": "import assert from 'node:assert/strict';"
+        }
+      ]
+    },
+    {
+      "path": "scripts/g265-analysis-revision-binding-atomic-contract.mjs",
+      "sha": "75a60830fd26dcef6134b4dfefc12a047dca4c3a",
+      "bytes": 32507,
+      "verified": true,
+      "exact_canonical_mentions": [],
+      "possible_indirect_readers": [
+        {
+          "line": 241,
+          "text": "  const applySource=await readFile(new URL('../assets/js/analysis-confirmation-workbench.js',import.meta.url),'utf8');"
+        },
+        {
+          "line": 242,
+          "text": "  const coreSource=await readFile(new URL('../assets/js/data-consistency-multicapture.js',import.meta.url),'utf8');"
+        },
+        {
+          "line": 292,
+          "text": "  const manualSource=await readFile(new URL('../assets/js/explicit-manual-draft-save-v042737.js',import.meta.url),'utf8');"
+        }
+      ],
+      "imports": [
+        {
+          "line": 3,
+          "text": "import assert from 'node:assert/strict';"
+        },
+        {
+          "line": 4,
+          "text": "import {mkdtemp,copyFile,writeFile,rm} from 'node:fs/promises';"
+        },
+        {
+          "line": 5,
+          "text": "import {tmpdir} from 'node:os';"
+        },
+        {
+          "line": 6,
+          "text": "import {join} from 'node:path';"
+        },
+        {
+          "line": 7,
+          "text": "import {fileURLToPath,pathToFileURL} from 'node:url';"
+        },
+        {
+          "line": 21,
+          "text": "    import {assertSqliteDirectWriteAllowed as guard} from './sqlite-direct-write-window-guard.js';"
+        },
+        {
+          "line": 240,
+          "text": "  const {readFile}=await import('node:fs/promises');"
+        }
+      ]
+    },
+    {
+      "path": "scripts/g265-analysis-confirmation-canonical-legacy-cross-tab-negative.mjs",
+      "sha": "2f1ffbdd965c45e3b7837ea7468c13943c0a4e0c",
+      "bytes": 10378,
+      "verified": true,
+      "exact_canonical_mentions": [],
+      "possible_indirect_readers": [
+        {
+          "line": 12,
+          "text": "const source=fs.readFileSync(new URL('./fixtures/g265-analysis-confirmation-pre-admission-source.txt',import.meta.url),'utf8');"
+        }
+      ],
+      "imports": [
+        {
+          "line": 7,
+          "text": "import assert from 'node:assert/strict';"
+        },
+        {
+          "line": 8,
+          "text": "import fs from 'node:fs';"
+        },
+        {
+          "line": 9,
+          "text": "import vm from 'node:vm';"
+        },
+        {
+          "line": 10,
+          "text": "import initSqlJs from 'sql.js';"
+        }
+      ]
+    },
+    {
+      "path": "scripts/g265-analysis-confirmation-canonical-legacy-optin-cas-recovery.mjs",
+      "sha": "92e8233a1fc6b7a6832cffae6683600bd2829f76",
+      "bytes": 15144,
+      "verified": true,
+      "exact_canonical_mentions": [],
+      "possible_indirect_readers": [
+        {
+          "line": 12,
+          "text": "const source=fs.readFileSync(new URL('./fixtures/g265-analysis-confirmation-pre-admission-source.txt',import.meta.url),'utf8');"
+        }
+      ],
+      "imports": [
+        {
+          "line": 5,
+          "text": "import assert from 'node:assert/strict';"
+        },
+        {
+          "line": 6,
+          "text": "import fs from 'node:fs';"
+        },
+        {
+          "line": 7,
+          "text": "import vm from 'node:vm';"
+        },
+        {
+          "line": 8,
+          "text": "import initSqlJs from 'sql.js';"
+        },
+        {
+          "line": 9,
+          "text": "import {webcrypto} from 'node:crypto';"
+        },
+        {
+          "line": 10,
+          "text": "import {createSqliteCrossTabWriteAdmission,sha256SqliteBytes} from '../assets/js/sqlite-cross-tab-write-admission.js';"
+        }
+      ]
+    },
+    {
+      "path": "scripts/g265-native-chromium-canonical-analysis-confirmation-cas.mjs",
+      "sha": "060601988ec1d5d29690814ebf2513a1bfcac34b",
+      "bytes": 19500,
+      "verified": true,
+      "exact_canonical_mentions": [],
+      "possible_indirect_readers": [
+        {
+          "line": 15,
+          "text": "const source=fs.readFileSync(new URL('./fixtures/g265-analysis-confirmation-pre-admission-source.txt',import.meta.url),'utf8');"
+        }
+      ],
+      "imports": [
+        {
+          "line": 8,
+          "text": "import assert from 'node:assert/strict';"
+        },
+        {
+          "line": 9,
+          "text": "import fs from 'node:fs';"
+        },
+        {
+          "line": 10,
+          "text": "import vm from 'node:vm';"
+        },
+        {
+          "line": 11,
+          "text": "import initSqlJs from 'sql.js';"
+        },
+        {
+          "line": 12,
+          "text": "import {createHash} from 'node:crypto';"
+        },
+        {
+          "line": 13,
+          "text": "import {chromium} from 'playwright';"
+        },
+        {
+          "line": 72,
+          "text": "      await import('/assets/js/sqlite-cross-tab-write-admission.js');"
+        }
+      ]
+    }
+  ],
+  "unscanned": 323,
+  "limitations": "No canonical rewrite. Need traverse imports, dynamic paths, external automation, Host/packaging; unscanned not counted PASS."
+}

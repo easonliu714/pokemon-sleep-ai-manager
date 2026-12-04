@@ -1,0 +1,3799 @@
+{
+  "schema": "pokemon-sleep-gov02-downstream-inventory/v1",
+  "status": "NON_AUTHORITATIVE_PARTIAL",
+  "ref": "ea83a6fa7624c2f7cc52e6d523f01b7a4364ff5e",
+  "source_blob": "1c39c3dd0def2e1cf0fd5fda87435458659b2964",
+  "source_invocations": 357,
+  "distinct": 337,
+  "unparsed": [],
+  "items": [
+    {
+      "path": "scripts/ci-p8-safety-boundary-parity-contract.mjs",
+      "invocations": [
+        {
+          "workflow": ".github/workflows/data-boundary-regression.yml",
+          "line": 118
+        },
+        {
+          "workflow": ".github/workflows/g14-safety-regression.yml",
+          "line": 170
+        },
+        {
+          "workflow": ".github/workflows/historical-release-regression.yml",
+          "line": 83
+        }
+      ],
+      "blob": "ef135b8098bca602e9439b73a65c412868b121ff",
+      "bytes": 8663
+    },
+    {
+      "path": "scripts/g9r-official-event-feed-contract.mjs",
+      "invocations": [
+        {
+          "workflow": ".github/workflows/data-boundary-regression.yml",
+          "line": 120
+        }
+      ],
+      "blob": "4775b08e4785c9fe287d021ea29ff6eab0032035",
+      "bytes": 31948
+    },
+    {
+      "path": "scripts/g9r-november-official-notice-strict-contract.mjs",
+      "invocations": [
+        {
+          "workflow": ".github/workflows/data-boundary-regression.yml",
+          "line": 122
+        }
+      ],
+      "blob": "b54502e8fcc7d3c22b288e3052b4fd27f72831a2",
+      "bytes": 44376
+    },
+    {
+      "path": "scripts/g9r-official-live-source-provenance.mjs",
+      "invocations": [
+        {
+          "workflow": ".github/workflows/data-boundary-regression.yml",
+          "line": 124
+        }
+      ],
+      "blob": "ff9af65b30a66334e4dea5c0cf67b50d37882e82",
+      "bytes": 12587
+    },
+    {
+      "path": "scripts/g9r-banquet-preview-source-contract.mjs",
+      "invocations": [
+        {
+          "workflow": ".github/workflows/data-boundary-regression.yml",
+          "line": 126
+        },
+        {
+          "workflow": ".github/workflows/data-boundary-regression.yml",
+          "line": 156
+        }
+      ],
+      "blob": "4faea110c16bbd188feebf408fdc52dd618fabdc",
+      "bytes": 17173
+    },
+    {
+      "path": "scripts/g9r-banquet-detailed-source-contract.mjs",
+      "invocations": [
+        {
+          "workflow": ".github/workflows/data-boundary-regression.yml",
+          "line": 128
+        },
+        {
+          "workflow": ".github/workflows/data-boundary-regression.yml",
+          "line": 159
+        }
+      ],
+      "blob": "8f7d734aa233b58b06aea2e146bde463c8ab6f3e",
+      "bytes": 24072
+    },
+    {
+      "path": "scripts/g9r-november-live-source-replay-contract.mjs",
+      "invocations": [
+        {
+          "workflow": ".github/workflows/data-boundary-regression.yml",
+          "line": 130
+        },
+        {
+          "workflow": ".github/workflows/data-boundary-regression.yml",
+          "line": 153
+        }
+      ],
+      "blob": "9a7e3fb7da57ca7284514c3f2ea7da849ee7772e",
+      "bytes": 11990
+    },
+    {
+      "path": "scripts/g9r-november-data-only-admission-contract.mjs",
+      "invocations": [
+        {
+          "workflow": ".github/workflows/data-boundary-regression.yml",
+          "line": 132
+        }
+      ],
+      "blob": "12c3a8da81ffbbd764d1b26c3abed58855639a43",
+      "bytes": 11031
+    },
+    {
+      "path": "scripts/g9r-november-published-data-only-contract.mjs",
+      "invocations": [
+        {
+          "workflow": ".github/workflows/data-boundary-regression.yml",
+          "line": 134
+        }
+      ],
+      "blob": "ff56ec83f19c54c3324c17c1120e9f09cdf36b67",
+      "bytes": 3752
+    },
+    {
+      "path": "scripts/g9r-banquet-live-official-master-contract.mjs",
+      "invocations": [
+        {
+          "workflow": ".github/workflows/data-boundary-regression.yml",
+          "line": 137
+        }
+      ],
+      "blob": "db89069093c17c3b9a8453740d6529c53c836422",
+      "bytes": 4630
+    },
+    {
+      "path": "scripts/g9r-official-event-source-refresh.mjs",
+      "invocations": [
+        {
+          "workflow": ".github/workflows/data-boundary-regression.yml",
+          "line": 150
+        }
+      ],
+      "blob": "ceffd3953169328fa2781b63a8aef9671c3dc114",
+      "bytes": 18277
+    },
+    {
+      "path": "scripts/g121d-evolution-recommendation-ui-contract.mjs",
+      "invocations": [
+        {
+          "workflow": ".github/workflows/g121e-evolution-ui-regression.yml",
+          "line": 35
+        }
+      ],
+      "blob": "d4795e482915d5a33120ba06978f8f397df4ef2c",
+      "bytes": 8155
+    },
+    {
+      "path": "scripts/g121d-warroom-recommendation-slot-contract.mjs",
+      "invocations": [
+        {
+          "workflow": ".github/workflows/g121e-evolution-ui-regression.yml",
+          "line": 37
+        }
+      ],
+      "blob": "ca8ea41d78f86c86abb79b5fe82e5bb070e40f2c",
+      "bytes": 3331
+    },
+    {
+      "path": "scripts/g121d-variant-route-authority-contract.mjs",
+      "invocations": [
+        {
+          "workflow": ".github/workflows/g121e-evolution-ui-regression.yml",
+          "line": 39
+        }
+      ],
+      "blob": "9038acc383a59bd6e6a5d5bdb134c55bea538dbf",
+      "bytes": 2218
+    },
+    {
+      "path": "scripts/g121d-candy-read-authority-contract.mjs",
+      "invocations": [
+        {
+          "workflow": ".github/workflows/g121e-evolution-ui-regression.yml",
+          "line": 41
+        }
+      ],
+      "blob": "7e173bc7a0667c4d1c88eb3a3082b2a1116916ef",
+      "bytes": 6241
+    },
+    {
+      "path": "scripts/g121d-warroom-recommendation-provider-contract.mjs",
+      "invocations": [
+        {
+          "workflow": ".github/workflows/g121e-evolution-ui-regression.yml",
+          "line": 43
+        }
+      ],
+      "blob": "e803de2a4b367e1c955631eab454e324cf31f364",
+      "bytes": 4374
+    },
+    {
+      "path": "scripts/g121e-evolution-ui-mobile-render-smoke.mjs",
+      "invocations": [
+        {
+          "workflow": ".github/workflows/g121e-evolution-ui-regression.yml",
+          "line": 45
+        }
+      ],
+      "blob": "37bc4a3e9f1584434c161768543138fc359af468",
+      "bytes": 6642
+    },
+    {
+      "path": "scripts/g14-training-derived-state-regression.mjs",
+      "invocations": [
+        {
+          "workflow": ".github/workflows/g14-safety-regression.yml",
+          "line": 33
+        }
+      ],
+      "blob": "c3f2d9dfc1888fe12ed20c24faa75be6649bf8d9",
+      "bytes": 21974
+    },
+    {
+      "path": "scripts/pokemon-roster-filter-regression.mjs",
+      "invocations": [
+        {
+          "workflow": ".github/workflows/g14-safety-regression.yml",
+          "line": 35
+        },
+        {
+          "workflow": ".github/workflows/regression-gate.yml",
+          "line": 338
+        }
+      ],
+      "blob": "018f0130b5f0058b7fba5b3b5ca8296b64f09b96",
+      "bytes": 8277
+    },
+    {
+      "path": "tests/test_g14_backup_truth_restore.py",
+      "invocations": [
+        {
+          "workflow": ".github/workflows/g14-safety-regression.yml",
+          "line": 48
+        }
+      ],
+      "blob": "474d0f53caac57e2dfdc242ca49ddf890ac0a1f9",
+      "bytes": 3008
+    },
+    {
+      "path": "tests/test_g14_public_catalog_renderer_authority.py",
+      "invocations": [
+        {
+          "workflow": ".github/workflows/g14-safety-regression.yml",
+          "line": 160
+        },
+        {
+          "workflow": ".github/workflows/recipe-regression.yml",
+          "line": 207
+        }
+      ],
+      "blob": "cd9bb4f89de965c470617f54f8b3cc6459e068ec",
+      "bytes": 10274
+    },
+    {
+      "path": "scripts/ci-workflow-consolidation-contract.mjs",
+      "invocations": [
+        {
+          "workflow": ".github/workflows/historical-release-regression.yml",
+          "line": 65
+        }
+      ],
+      "blob": "e438e42f36bcf1fc675a0570e41003424e844930",
+      "bytes": 3339
+    },
+    {
+      "path": "scripts/ci-historical-release-regression.mjs",
+      "invocations": [
+        {
+          "workflow": ".github/workflows/historical-release-regression.yml",
+          "line": 69
+        }
+      ],
+      "blob": "d3247bef78ef7bdf5cbe70d4cd889a3651093702",
+      "bytes": 2193
+    },
+    {
+      "path": "scripts/ci-legacy-runtime-regression.mjs",
+      "invocations": [
+        {
+          "workflow": ".github/workflows/legacy-runtime-regression.yml",
+          "line": 75
+        }
+      ],
+      "blob": "b3fcb7c92b0d8feaac2f35ac68a4610e23e2724e",
+      "bytes": 9311
+    },
+    {
+      "path": "scripts/ci-legacy-runtime-workflow-consolidation-contract.mjs",
+      "invocations": [
+        {
+          "workflow": ".github/workflows/legacy-runtime-regression.yml",
+          "line": 77
+        }
+      ],
+      "blob": "cff5b70db7c8d741744bdd0d3007305d73b88de2",
+      "bytes": 8218
+    },
+    {
+      "path": "scripts/v03981-confirmation-dryrun-browser.mjs",
+      "invocations": [
+        {
+          "workflow": ".github/workflows/legacy-runtime-regression.yml",
+          "line": 97
+        }
+      ],
+      "blob": "07d17ae520e0b0fa52cd671a00081fe7313785b6",
+      "bytes": 8070
+    },
+    {
+      "path": "scripts/ci-production-evidence-regression.mjs",
+      "invocations": [
+        {
+          "workflow": ".github/workflows/production-evidence-regression.yml",
+          "line": 63
+        }
+      ],
+      "blob": "fb46e775b6032123c4682b430b44963ac345c598",
+      "bytes": 16873
+    },
+    {
+      "path": "scripts/v0428-g75e3c6c-multislot-first-party-observation-contract.mjs",
+      "invocations": [
+        {
+          "workflow": ".github/workflows/production-evidence-regression.yml",
+          "line": 66
+        }
+      ],
+      "blob": "f3b471c27ef4581746044d06a5064f096acb94c9",
+      "bytes": 8781
+    },
+    {
+      "path": "scripts/v0428-g75e3c6c-legacy-single-slot-compat-contract.mjs",
+      "invocations": [
+        {
+          "workflow": ".github/workflows/production-evidence-regression.yml",
+          "line": 67
+        }
+      ],
+      "blob": "bc11bb79100b6f737ed0ee44ff09deeacdf6a9b8",
+      "bytes": 4481
+    },
+    {
+      "path": "scripts/v0428-g75e3c6d-multislot-first-party-observation-ui-contract.mjs",
+      "invocations": [
+        {
+          "workflow": ".github/workflows/production-evidence-regression.yml",
+          "line": 69
+        }
+      ],
+      "blob": "a0b6d971bab0f41bb2e540ab124c14eb48e799bb",
+      "bytes": 10047
+    },
+    {
+      "path": "scripts/ci-production-workflow-consolidation-contract.mjs",
+      "invocations": [
+        {
+          "workflow": ".github/workflows/production-evidence-regression.yml",
+          "line": 71
+        }
+      ],
+      "blob": "f823fd55698bbccc99b74c1d3aa9d008faa3a622",
+      "bytes": 5610
+    },
+    {
+      "path": "scripts/v042-release-integration-contract.mjs",
+      "invocations": [
+        {
+          "workflow": ".github/workflows/recipe-regression.yml",
+          "line": 33
+        },
+        {
+          "workflow": ".github/workflows/recipe-regression.yml",
+          "line": 253
+        }
+      ],
+      "blob": "4049d3ff3acc96da1c589809d4498cf8f4915f76",
+      "bytes": 7129
+    },
+    {
+      "path": "scripts/v042-public-recipe-authority-contract.mjs",
+      "invocations": [
+        {
+          "workflow": ".github/workflows/recipe-regression.yml",
+          "line": 37
+        }
+      ],
+      "blob": "5671c9c1ef86e5b9ff0a9aeeeb5b897640288f99",
+      "bytes": 9562
+    },
+    {
+      "path": "scripts/v042-recipe-provenance-audit.mjs",
+      "invocations": [
+        {
+          "workflow": ".github/workflows/recipe-regression.yml",
+          "line": 41
+        },
+        {
+          "workflow": ".github/workflows/recipe-regression.yml",
+          "line": 177
+        }
+      ],
+      "blob": "c3959fc91f855d1edf6ed7fab974087d1a032904",
+      "bytes": 10268
+    },
+    {
+      "path": "scripts/v042-recipe-strategy-projection-contract.mjs",
+      "invocations": [
+        {
+          "workflow": ".github/workflows/recipe-regression.yml",
+          "line": 45
+        }
+      ],
+      "blob": "d9d4870fbd78795ac21d0b0e64cbbfe1fc65a6cb",
+      "bytes": 32362
+    },
+    {
+      "path": "scripts/v042-war-room-recipe-ui-contract.mjs",
+      "invocations": [
+        {
+          "workflow": ".github/workflows/recipe-regression.yml",
+          "line": 49
+        }
+      ],
+      "blob": "331b1be79e81eedc533703093709ca7c8eda8771",
+      "bytes": 3524
+    },
+    {
+      "path": "scripts/v042-pokemon-candidate-feature-contract.mjs",
+      "invocations": [
+        {
+          "workflow": ".github/workflows/recipe-regression.yml",
+          "line": 53
+        }
+      ],
+      "blob": "d8d964a41fba7d3033659c4f9e7ced5839f0b3be",
+      "bytes": 9691
+    },
+    {
+      "path": "scripts/v042-pokemon-scoring-engine-contract.mjs",
+      "invocations": [
+        {
+          "workflow": ".github/workflows/recipe-regression.yml",
+          "line": 57
+        }
+      ],
+      "blob": "ce6aad5da8761f99457c1763e29d8ea48137a337",
+      "bytes": 4942
+    },
+    {
+      "path": "scripts/v042-strategy-context-package-contract.mjs",
+      "invocations": [
+        {
+          "workflow": ".github/workflows/recipe-regression.yml",
+          "line": 61
+        }
+      ],
+      "blob": "7659940620126fc80de3162e30fcdd809b021ad8",
+      "bytes": 8920
+    },
+    {
+      "path": "scripts/v042-war-room-goal-evaluation-contract.mjs",
+      "invocations": [
+        {
+          "workflow": ".github/workflows/recipe-regression.yml",
+          "line": 67
+        }
+      ],
+      "blob": "37a067ed82be551da2efb3acab908d235300f0f5",
+      "bytes": 9597
+    },
+    {
+      "path": "scripts/v042-recipe-sync-preservation-contract.mjs",
+      "invocations": [
+        {
+          "workflow": ".github/workflows/recipe-regression.yml",
+          "line": 71
+        },
+        {
+          "workflow": ".github/workflows/recipe-regression.yml",
+          "line": 192
+        }
+      ],
+      "blob": "f8a3e4eadbeb5689d56cb85ed89d3dc31be71a5f",
+      "bytes": 8519
+    },
+    {
+      "path": "scripts/g51-canonical-recipe-state-authority-contract.mjs",
+      "invocations": [
+        {
+          "workflow": ".github/workflows/recipe-regression.yml",
+          "line": 79
+        }
+      ],
+      "blob": "9bd9066cb545b2a027340b3421ce867fe66290a2",
+      "bytes": 3042
+    },
+    {
+      "path": "scripts/g52-canonical-recipe-state-import-hardening-contract.mjs",
+      "invocations": [
+        {
+          "workflow": ".github/workflows/recipe-regression.yml",
+          "line": 81
+        }
+      ],
+      "blob": "7e405983b80b7666450f0739bfa554a60472a616",
+      "bytes": 8905
+    },
+    {
+      "path": "scripts/g62-recipe-attempt-feedback-contract.mjs",
+      "invocations": [
+        {
+          "workflow": ".github/workflows/recipe-regression.yml",
+          "line": 83
+        }
+      ],
+      "blob": "50716043ba62df42e8c5749017b1aaf634908fab",
+      "bytes": 15697
+    },
+    {
+      "path": "scripts/g62-recipe-attempt-feedback-ui-binding-contract.mjs",
+      "invocations": [
+        {
+          "workflow": ".github/workflows/recipe-regression.yml",
+          "line": 85
+        }
+      ],
+      "blob": "82e68415d89b6c4c695a9c0f4f6e83a100c3d8c3",
+      "bytes": 12783
+    },
+    {
+      "path": "scripts/g62-unified-workbench-feedback-readside-contract.mjs",
+      "invocations": [
+        {
+          "workflow": ".github/workflows/recipe-regression.yml",
+          "line": 87
+        }
+      ],
+      "blob": "ce01736fd04f05fa5977b45299372bdafa9271b3",
+      "bytes": 20688
+    },
+    {
+      "path": "scripts/g62-legacy-weekly-badge-feedback-contract.mjs",
+      "invocations": [
+        {
+          "workflow": ".github/workflows/recipe-regression.yml",
+          "line": 89
+        }
+      ],
+      "blob": "7608a1288856c007713924ca0ce2d3abc653798e",
+      "bytes": 21867
+    },
+    {
+      "path": "scripts/g62-concurrent-player-write-overlap-repro.mjs",
+      "invocations": [
+        {
+          "workflow": ".github/workflows/recipe-regression.yml",
+          "line": 91
+        }
+      ],
+      "blob": "14922da02ab19eb861cbba8940badad8d8a2b22f",
+      "bytes": 4607
+    },
+    {
+      "path": "scripts/g62-postcommit-persistence-ambiguity-repro.mjs",
+      "invocations": [
+        {
+          "workflow": ".github/workflows/recipe-regression.yml",
+          "line": 93
+        }
+      ],
+      "blob": "6aae3979513c2fb16dfa2482b8ecaa88b30daaa8",
+      "bytes": 15192
+    },
+    {
+      "path": "scripts/g63-unlock-preparation-inventory-parity-contract.mjs",
+      "invocations": [
+        {
+          "workflow": ".github/workflows/recipe-regression.yml",
+          "line": 95
+        }
+      ],
+      "blob": "47e4477f68116b244332448349848ec081e0c8cd",
+      "bytes": 13143
+    },
+    {
+      "path": "scripts/ingredient-recognition-review-sync-regression.mjs",
+      "invocations": [
+        {
+          "workflow": ".github/workflows/recipe-regression.yml",
+          "line": 97
+        }
+      ],
+      "blob": "6c7bfc2eace08e79b5897415d5862071c39c4a84",
+      "bytes": 3242
+    },
+    {
+      "path": "scripts/weekly-manual-activity-bonus-contract.mjs",
+      "invocations": [
+        {
+          "workflow": ".github/workflows/recipe-regression.yml",
+          "line": 99
+        }
+      ],
+      "blob": "0582ed37cb29e265ec4d5002bf9b900901f14740",
+      "bytes": 2718
+    },
+    {
+      "path": "scripts/g51-personal-recipe-retirement-contract.mjs",
+      "invocations": [
+        {
+          "workflow": ".github/workflows/recipe-regression.yml",
+          "line": 101
+        }
+      ],
+      "blob": "5256d54b826cdcf2fc2716e3cb3b219154ada317",
+      "bytes": 3210
+    },
+    {
+      "path": "scripts/version-authority-audit.mjs",
+      "invocations": [
+        {
+          "workflow": ".github/workflows/recipe-regression.yml",
+          "line": 124
+        }
+      ],
+      "blob": "84a863805256985ac01664ed4622249f98837007",
+      "bytes": 1705
+    },
+    {
+      "path": "scripts/v04221-recipe-formula-authority-audit.mjs",
+      "invocations": [
+        {
+          "workflow": ".github/workflows/recipe-regression.yml",
+          "line": 126
+        }
+      ],
+      "blob": "f776ed907d01eda5b18a6ed06db8b47690080658",
+      "bytes": 10978
+    },
+    {
+      "path": "scripts/v0423-predecessor-contract-runner.mjs",
+      "invocations": [
+        {
+          "workflow": ".github/workflows/recipe-regression.yml",
+          "line": 128
+        }
+      ],
+      "blob": "1f65f79e3dd7395a8960be470559c554c43bfdc6",
+      "bytes": 1914
+    },
+    {
+      "path": "scripts/v043-recipe-zh-tw-evidence-audit-contract.mjs",
+      "invocations": [
+        {
+          "workflow": ".github/workflows/recipe-regression.yml",
+          "line": 148
+        }
+      ],
+      "blob": "cecff044eb2f090e17cca7609c63ed652f916568",
+      "bytes": 3376
+    },
+    {
+      "path": "scripts/v043-recipe-zh-tw-evidence-audit.mjs",
+      "invocations": [
+        {
+          "workflow": ".github/workflows/recipe-regression.yml",
+          "line": 153
+        }
+      ],
+      "blob": "df387148821b72bdbfcacc00bf325f87ba15b41c",
+      "bytes": 14005
+    },
+    {
+      "path": "scripts/v043-full50-recipe-evidence-contract.mjs",
+      "invocations": [
+        {
+          "workflow": ".github/workflows/recipe-regression.yml",
+          "line": 164
+        }
+      ],
+      "blob": "c1fb52ee595893f6ef4b58f7c881aeda0b5884fb",
+      "bytes": 7625
+    },
+    {
+      "path": "scripts/v043-r22-recipe-canonical-name-contract.mjs",
+      "invocations": [
+        {
+          "workflow": ".github/workflows/recipe-regression.yml",
+          "line": 174
+        }
+      ],
+      "blob": "7d7b8b2896bb394eccb5a863ff62578da8fcd3e3",
+      "bytes": 10969
+    },
+    {
+      "path": "scripts/v043-r24-controlled-selector-contract.mjs",
+      "invocations": [
+        {
+          "workflow": ".github/workflows/recipe-regression.yml",
+          "line": 180
+        },
+        {
+          "workflow": ".github/workflows/recipe-regression.yml",
+          "line": 244
+        }
+      ],
+      "blob": "e61241ce895ad60bf7b8913ecee27a29a686cb04",
+      "bytes": 8845
+    },
+    {
+      "path": "scripts/v043-r25-team-optimizer-contract.mjs",
+      "invocations": [
+        {
+          "workflow": ".github/workflows/recipe-regression.yml",
+          "line": 183
+        },
+        {
+          "workflow": ".github/workflows/recipe-regression.yml",
+          "line": 247
+        }
+      ],
+      "blob": "02515d73d212f4c090bfa89ce1f4586586712c4e",
+      "bytes": 8360
+    },
+    {
+      "path": "scripts/v043-r26-team-ux-contract.mjs",
+      "invocations": [
+        {
+          "workflow": ".github/workflows/recipe-regression.yml",
+          "line": 186
+        },
+        {
+          "workflow": ".github/workflows/recipe-regression.yml",
+          "line": 250
+        }
+      ],
+      "blob": "4f2583792f882c3bd8c4b612e35d0d32270fca7a",
+      "bytes": 4757
+    },
+    {
+      "path": "scripts/v0412-recipe-unified-player-workbench-contract.mjs",
+      "invocations": [
+        {
+          "workflow": ".github/workflows/recipe-regression.yml",
+          "line": 233
+        },
+        {
+          "workflow": ".github/workflows/screenshot-pipeline-regression.yml",
+          "line": 100
+        }
+      ],
+      "blob": "1efed73e95e2859c2b72974094fdc925dd5f3231",
+      "bytes": 9213
+    },
+    {
+      "path": "scripts/v0412-release-contract.mjs",
+      "invocations": [
+        {
+          "workflow": ".github/workflows/recipe-regression.yml",
+          "line": 235
+        },
+        {
+          "workflow": ".github/workflows/screenshot-pipeline-regression.yml",
+          "line": 110
+        }
+      ],
+      "blob": "f5b10d61eaa6fd25665458403109c637ad8dc5c0",
+      "bytes": 5959
+    },
+    {
+      "path": "scripts/personal-weekly-recommendation-regression.mjs",
+      "invocations": [
+        {
+          "workflow": ".github/workflows/recipe-regression.yml",
+          "line": 236
+        },
+        {
+          "workflow": ".github/workflows/regression-gate.yml",
+          "line": 356
+        }
+      ],
+      "blob": "f497be78881baee6f782f217b73dc1dbdf13e271",
+      "bytes": 2196
+    },
+    {
+      "path": "scripts/v043-release-integration-contract.mjs",
+      "invocations": [
+        {
+          "workflow": ".github/workflows/recipe-regression.yml",
+          "line": 256
+        }
+      ],
+      "blob": "36717a1c39854f3368491ae4aae1c606acdd684d",
+      "bytes": 8988
+    },
+    {
+      "path": "scripts/ci-p7-recipe-regression-parity-contract.mjs",
+      "invocations": [
+        {
+          "workflow": ".github/workflows/recipe-regression.yml",
+          "line": 264
+        }
+      ],
+      "blob": "604096bce510938cc9caba1e00e612bd1d4b94b9",
+      "bytes": 6970
+    },
+    {
+      "path": "scripts/ci-topology-policy-contract.mjs",
+      "invocations": [
+        {
+          "workflow": ".github/workflows/regression-gate.yml",
+          "line": 45
+        }
+      ],
+      "blob": "f973a5a274dac416f7d27c58ac6d747864a7b381",
+      "bytes": 19420
+    },
+    {
+      "path": "scripts/ci-g121-sleep-duration-authority-regression.mjs",
+      "invocations": [
+        {
+          "workflow": ".github/workflows/regression-gate.yml",
+          "line": 48
+        }
+      ],
+      "blob": "7335c6d8bb1697ab612e8834dee7851407cc2bf2",
+      "bytes": 4136
+    },
+    {
+      "path": "tests/v0427553310_business_outcome_telemetry_regression_gate.mjs",
+      "invocations": [
+        {
+          "workflow": ".github/workflows/regression-gate.yml",
+          "line": 51
+        }
+      ],
+      "blob": "5cb3a657da6f5626d329f6f5f9037fdb279904f3",
+      "bytes": 8389
+    },
+    {
+      "path": "tests/v0427553310_update_center_mobile_navigation_regression_gate.mjs",
+      "invocations": [
+        {
+          "workflow": ".github/workflows/regression-gate.yml",
+          "line": 54
+        }
+      ],
+      "blob": "510fecd2313f06b03ddbe22a356706b01a57d585",
+      "bytes": 1713
+    },
+    {
+      "path": "tests/v0427553311_uc_img_weekly_provider_normalization_gate.mjs",
+      "invocations": [
+        {
+          "workflow": ".github/workflows/regression-gate.yml",
+          "line": 58
+        }
+      ],
+      "blob": "1017b74d3b49122c8e2b6d763b1d6b0cfe97c01c",
+      "bytes": 6331
+    },
+    {
+      "path": "tests/v0427553311_update_center_task_navigation_gate.mjs",
+      "invocations": [
+        {
+          "workflow": ".github/workflows/regression-gate.yml",
+          "line": 59
+        }
+      ],
+      "blob": "85cf68db4b5551fd6a8a9d41f9fc6a0fec028880",
+      "bytes": 2184
+    },
+    {
+      "path": "tests/v0427553312_real_device_weekly_review_navigation_gate.mjs",
+      "invocations": [
+        {
+          "workflow": ".github/workflows/regression-gate.yml",
+          "line": 60
+        }
+      ],
+      "blob": "9e7812981de8d950fdafd9e566cc842959431061",
+      "bytes": 5790
+    },
+    {
+      "path": "scripts/ci-p5-wrapper-parity-contract.mjs",
+      "invocations": [
+        {
+          "workflow": ".github/workflows/regression-gate.yml",
+          "line": 63
+        }
+      ],
+      "blob": "a6fd522b05336fa471d4299524a793e113078c75",
+      "bytes": 4714
+    },
+    {
+      "path": "scripts/debug-trace-manager-regression.mjs",
+      "invocations": [
+        {
+          "workflow": ".github/workflows/regression-gate.yml",
+          "line": 67
+        }
+      ],
+      "blob": "e8cdc5b17ca1fa2e14e55f49597b2b49e655c135",
+      "bytes": 8582
+    },
+    {
+      "path": "scripts/identity-dedup-recipe-guard-regression.mjs",
+      "invocations": [
+        {
+          "workflow": ".github/workflows/regression-gate.yml",
+          "line": 68
+        },
+        {
+          "workflow": ".github/workflows/regression-gate.yml",
+          "line": 359
+        },
+        {
+          "workflow": ".github/workflows/tech2d-android-import-regression.yml",
+          "line": 34
+        }
+      ],
+      "blob": "4b8a833bf55fbcfe53740819f83c4efdf00304f7",
+      "bytes": 10789
+    },
+    {
+      "path": "scripts/ci-p5-core-update-review-successor-contract.mjs",
+      "invocations": [
+        {
+          "workflow": ".github/workflows/regression-gate.yml",
+          "line": 81
+        }
+      ],
+      "blob": "7451dc2269e6f093bf2c3792c7ddc753a18c496c",
+      "bytes": 9377
+    },
+    {
+      "path": "scripts/pinned-evidence-fetch-resilience-contract.mjs",
+      "invocations": [
+        {
+          "workflow": ".github/workflows/regression-gate.yml",
+          "line": 85
+        }
+      ],
+      "blob": "6ef8744e7d7a25ec875f0fc69eff69c92b5ec62a",
+      "bytes": 7121
+    },
+    {
+      "path": "scripts/species-ingredient-candidate-source-extract-contract.mjs",
+      "invocations": [
+        {
+          "workflow": ".github/workflows/regression-gate.yml",
+          "line": 86
+        }
+      ],
+      "blob": "fe4449f59ba092517b5b6b9a37d03ef2b56b7493",
+      "bytes": 3698
+    },
+    {
+      "path": "scripts/species-ingredient-candidate-runtime-parity.mjs",
+      "invocations": [
+        {
+          "workflow": ".github/workflows/regression-gate.yml",
+          "line": 95
+        }
+      ],
+      "blob": "5e5e3ccf59f94b516f32422a608e977cdd6f87ab",
+      "bytes": 3686
+    },
+    {
+      "path": "scripts/species-form-zh-tw-identity-runtime-parity.mjs",
+      "invocations": [
+        {
+          "workflow": ".github/workflows/regression-gate.yml",
+          "line": 104
+        }
+      ],
+      "blob": "f489a8c4e7ca02c8a941efcc6584e7ff64ebe1b6",
+      "bytes": 5987
+    },
+    {
+      "path": "scripts/pokemon-visual-prompt-policy-contract.mjs",
+      "invocations": [
+        {
+          "workflow": ".github/workflows/regression-gate.yml",
+          "line": 117
+        }
+      ],
+      "blob": "4fc505a463b80030b39869a357e224e170ddc374",
+      "bytes": 14566
+    },
+    {
+      "path": "scripts/pokemon-visual-evidence-regression.mjs",
+      "invocations": [
+        {
+          "workflow": ".github/workflows/regression-gate.yml",
+          "line": 120
+        }
+      ],
+      "blob": "076a54ce9e19aa4f71770e3b59b7ce37f277a31b",
+      "bytes": 14807
+    },
+    {
+      "path": "scripts/direct-observation-display-vocabulary-regression.mjs",
+      "invocations": [
+        {
+          "workflow": ".github/workflows/regression-gate.yml",
+          "line": 123
+        }
+      ],
+      "blob": "2b961c294aae6c0bb7433946169aaf5f1e41bbaf",
+      "bytes": 2729
+    },
+    {
+      "path": "scripts/pokemon-75-visual-reaudit-compiler-regression.mjs",
+      "invocations": [
+        {
+          "workflow": ".github/workflows/regression-gate.yml",
+          "line": 126
+        }
+      ],
+      "blob": "d7c41f6a69e97cd921cbf6ad55774db3f7e86554",
+      "bytes": 6207
+    },
+    {
+      "path": "scripts/v0428-g75e3c6e-first-party-observation-pwa-offline-contract.mjs",
+      "invocations": [
+        {
+          "workflow": ".github/workflows/regression-gate.yml",
+          "line": 129
+        }
+      ],
+      "blob": "625ca867f1ae125418576e5b1f115c965558fe41",
+      "bytes": 3636
+    },
+    {
+      "path": "scripts/g121a-readiness-audit-contract.mjs",
+      "invocations": [
+        {
+          "workflow": ".github/workflows/regression-gate.yml",
+          "line": 132
+        }
+      ],
+      "blob": "27e3bd22f1701ec7a8750ff09de12931e1c3981e",
+      "bytes": 9927
+    },
+    {
+      "path": "scripts/g265-weekly-postcommit-ack-error-contract.mjs",
+      "invocations": [
+        {
+          "workflow": ".github/workflows/regression-gate.yml",
+          "line": 142
+        }
+      ],
+      "blob": "59cd94c2ee8dc9027c5dcf8e35e124c056f36d82",
+      "bytes": 5636
+    },
+    {
+      "path": "scripts/g265-weekly-account-pot-rollback-provenance-contract.mjs",
+      "invocations": [
+        {
+          "workflow": ".github/workflows/regression-gate.yml",
+          "line": 146
+        }
+      ],
+      "blob": "3e59764396eccab75bcd51e10426fb1688c26e23",
+      "bytes": 4478
+    },
+    {
+      "path": "scripts/g265-identity-dedup-rollback-original-error-contract.mjs",
+      "invocations": [
+        {
+          "workflow": ".github/workflows/regression-gate.yml",
+          "line": 150
+        }
+      ],
+      "blob": "a3e47491fea68c6eb35a2499f763c46f50efd60b",
+      "bytes": 4545
+    },
+    {
+      "path": "scripts/g265-weekly-dual-ack-ui-disclosure-contract.mjs",
+      "invocations": [
+        {
+          "workflow": ".github/workflows/regression-gate.yml",
+          "line": 153
+        }
+      ],
+      "blob": "ad32079b84990a189a2057dc7fde7f2f7b18616b",
+      "bytes": 3524
+    },
+    {
+      "path": "scripts/g14-rate-current-future-user-guide-contract.mjs",
+      "invocations": [
+        {
+          "workflow": ".github/workflows/regression-gate.yml",
+          "line": 156
+        }
+      ],
+      "blob": "76a4d01ff4d5aaf4b53fbc670a91cf7fa99066e8",
+      "bytes": 25926
+    },
+    {
+      "path": "scripts/g14-rate5-full-source-refresh-contract.mjs",
+      "invocations": [
+        {
+          "workflow": ".github/workflows/regression-gate.yml",
+          "line": 160
+        }
+      ],
+      "blob": "a5a50768fcf5f0339eacea97dc56a2787589ddd7",
+      "bytes": 5178
+    },
+    {
+      "path": "scripts/g14-rate-readonly-selection-chromium-ui.mjs",
+      "invocations": [
+        {
+          "workflow": ".github/workflows/regression-gate.yml",
+          "line": 161
+        }
+      ],
+      "blob": "c4124ea40bbaf101da99e0f1788ae46eed5f6081",
+      "bytes": 11573
+    },
+    {
+      "path": "scripts/g14-rate4-isolated-durable-writer-contract.mjs",
+      "invocations": [
+        {
+          "workflow": ".github/workflows/regression-gate.yml",
+          "line": 164
+        }
+      ],
+      "blob": "c4632eefd1994eef703ad0d8ed035ff67f21811d",
+      "bytes": 10540
+    },
+    {
+      "path": "scripts/g121a-authority-closure-contract.mjs",
+      "invocations": [
+        {
+          "workflow": ".github/workflows/regression-gate.yml",
+          "line": 167
+        }
+      ],
+      "blob": "4701aa1e03ce867b7f6ba9815fd0431a51c2965d",
+      "bytes": 8157
+    },
+    {
+      "path": "scripts/v042755334-page-status-visibility-watchdog-contract.mjs",
+      "invocations": [
+        {
+          "workflow": ".github/workflows/regression-gate.yml",
+          "line": 170
+        }
+      ],
+      "blob": "0c9f7dd3302ca485ee19158ab8e8085d23331835",
+      "bytes": 30050
+    },
+    {
+      "path": "scripts/g295-current-watchdog-lifecycle-vm-contract.mjs",
+      "invocations": [
+        {
+          "workflow": ".github/workflows/regression-gate.yml",
+          "line": 173
+        }
+      ],
+      "blob": "944b553742c4045020c6c2c84af8a5449f57d414",
+      "bytes": 25624
+    },
+    {
+      "path": "scripts/g295-current-watchdog-chromium-dialog-contract.mjs",
+      "invocations": [
+        {
+          "workflow": ".github/workflows/regression-gate.yml",
+          "line": 176
+        }
+      ],
+      "blob": "d4879b60fba73adc70e131986b37fcf40895130b",
+      "bytes": 27858
+    },
+    {
+      "path": "scripts/v042755333-candy-master-progressive-render-contract.mjs",
+      "invocations": [
+        {
+          "workflow": ".github/workflows/regression-gate.yml",
+          "line": 179
+        }
+      ],
+      "blob": "9990dca2bcaef1c73b66d976872df2d2b119af8e",
+      "bytes": 30249
+    },
+    {
+      "path": "scripts/v04275532-release-version-authority-contract.mjs",
+      "invocations": [
+        {
+          "workflow": ".github/workflows/regression-gate.yml",
+          "line": 182
+        }
+      ],
+      "blob": "77f165f03028f0953388f764bdea2e76dba1a826",
+      "bytes": 11334
+    },
+    {
+      "path": "scripts/v04275532-page-aware-static-shell-contract.mjs",
+      "invocations": [
+        {
+          "workflow": ".github/workflows/regression-gate.yml",
+          "line": 185
+        }
+      ],
+      "blob": "b1753c48cbd2bb51775e7a08ee5aebc4697d8f0c",
+      "bytes": 6688
+    },
+    {
+      "path": "scripts/v04275531-startup-idb-sw-reliability-contract.mjs",
+      "invocations": [
+        {
+          "workflow": ".github/workflows/regression-gate.yml",
+          "line": 188
+        }
+      ],
+      "blob": "2887f6796cd87f176219e6b3831b3ef088052fdd",
+      "bytes": 15289
+    },
+    {
+      "path": "scripts/v0427553-mobile-snapshot-candy-ui-performance-contract.mjs",
+      "invocations": [
+        {
+          "workflow": ".github/workflows/regression-gate.yml",
+          "line": 191
+        }
+      ],
+      "blob": "ef47c32acccc7a835be1d58d725ad9691b1babe5",
+      "bytes": 12053
+    },
+    {
+      "path": "scripts/regression-gate.mjs",
+      "invocations": [
+        {
+          "workflow": ".github/workflows/regression-gate.yml",
+          "line": 194
+        }
+      ],
+      "blob": "4f1cb8595b4e79d1e73eaedbf889e9785c637ec0",
+      "bytes": 21237
+    },
+    {
+      "path": "scripts/ingredient-inventory-integrity-regression.mjs",
+      "invocations": [
+        {
+          "workflow": ".github/workflows/regression-gate.yml",
+          "line": 197
+        }
+      ],
+      "blob": "ba8b06f43e66154652efc69160eb06290ac0e654",
+      "bytes": 8363
+    },
+    {
+      "path": "scripts/v04275-predecessor-release-contract-runner.mjs",
+      "invocations": [
+        {
+          "workflow": ".github/workflows/regression-gate.yml",
+          "line": 200
+        }
+      ],
+      "blob": "aa9c3b99872287ff644b5497f91214980b1cad3c",
+      "bytes": 1719
+    },
+    {
+      "path": "scripts/v04273-weekly-recipe-semantic-intake-contract.mjs",
+      "invocations": [
+        {
+          "workflow": ".github/workflows/regression-gate.yml",
+          "line": 203
+        }
+      ],
+      "blob": "8a0a6f7d6efcb4c3f6a54dd83eacab533a6d88f0",
+      "bytes": 5018
+    },
+    {
+      "path": "scripts/g9r-november-2026-official-overlap-readonly-contract.mjs",
+      "invocations": [
+        {
+          "workflow": ".github/workflows/regression-gate.yml",
+          "line": 206
+        }
+      ],
+      "blob": "4fd01aa00878d54cc5aa561899f12309227b4106",
+      "bytes": 6371
+    },
+    {
+      "path": "scripts/v04276-public-event-predecessor-contract-runner.mjs",
+      "invocations": [
+        {
+          "workflow": ".github/workflows/regression-gate.yml",
+          "line": 209
+        }
+      ],
+      "blob": "f9afabeab6120eb275e1d310fc6a3657d914ec90",
+      "bytes": 2330
+    },
+    {
+      "path": "scripts/v04275-pe4-effective-weekly-consumer-banner-contract.mjs",
+      "invocations": [
+        {
+          "workflow": ".github/workflows/regression-gate.yml",
+          "line": 212
+        }
+      ],
+      "blob": "2b3bab82bfc6b8b9b84bad5be81022eff110abfa",
+      "bytes": 3950
+    },
+    {
+      "path": "scripts/v04275-pe6-strategy-event-provenance-contract.mjs",
+      "invocations": [
+        {
+          "workflow": ".github/workflows/regression-gate.yml",
+          "line": 215
+        }
+      ],
+      "blob": "16bd97fbdc355f17d1bcd47e11b687ca53be198c",
+      "bytes": 7048
+    },
+    {
+      "path": "scripts/v04275-g72-effective-event-energy-authority-contract.mjs",
+      "invocations": [
+        {
+          "workflow": ".github/workflows/regression-gate.yml",
+          "line": 218
+        }
+      ],
+      "blob": "16030b9dd5e3c22b1bbcaeb2e04df838d28a859b",
+      "bytes": 5435
+    },
+    {
+      "path": "scripts/g265-concise-warroom-decision-vm-contract.mjs",
+      "invocations": [
+        {
+          "workflow": ".github/workflows/regression-gate.yml",
+          "line": 221
+        }
+      ],
+      "blob": "6cce25cba936df75b8fefb149f9cbb60605596f5",
+      "bytes": 2481
+    },
+    {
+      "path": "scripts/g265-named-team-draft-eligibility-vm-contract.mjs",
+      "invocations": [
+        {
+          "workflow": ".github/workflows/regression-gate.yml",
+          "line": 224
+        }
+      ],
+      "blob": "4a7746eed93e947e6208753495c0ebdc71557641",
+      "bytes": 4620
+    },
+    {
+      "path": "scripts/g265-named-draft-future-apply-review-contract.mjs",
+      "invocations": [
+        {
+          "workflow": ".github/workflows/regression-gate.yml",
+          "line": 226
+        }
+      ],
+      "blob": "8c4c39a9f8f8f335781a4bb7cf79c59ed08da78e",
+      "bytes": 4947
+    },
+    {
+      "path": "scripts/g265-named-team-draft-sqlite-contract.mjs",
+      "invocations": [
+        {
+          "workflow": ".github/workflows/regression-gate.yml",
+          "line": 229
+        }
+      ],
+      "blob": "4f25b80f70ca28797bee9b2052550a1d02ebe1f0",
+      "bytes": 8878
+    },
+    {
+      "path": "scripts/g265-cross-module-stale-export-race-repro.mjs",
+      "invocations": [
+        {
+          "workflow": ".github/workflows/regression-gate.yml",
+          "line": 232
+        }
+      ],
+      "blob": "9b1442eeea2b2dde613d3caf6b4e3e48e19efa25",
+      "bytes": 4338
+    },
+    {
+      "path": "scripts/g265-shared-sqlite-persist-coordinator-contract.mjs",
+      "invocations": [
+        {
+          "workflow": ".github/workflows/regression-gate.yml",
+          "line": 235
+        }
+      ],
+      "blob": "73d41d9c88a0d3e4feaa0d28ea7c37e7f86eda54",
+      "bytes": 3076
+    },
+    {
+      "path": "scripts/g265-database-runtime-shared-persist-regression.mjs",
+      "invocations": [
+        {
+          "workflow": ".github/workflows/regression-gate.yml",
+          "line": 238
+        }
+      ],
+      "blob": "e510a45815e081923930ad9cc6a1afeb48833da4",
+      "bytes": 3111
+    },
+    {
+      "path": "scripts/g265-replace-database-native-admission-contract.mjs",
+      "invocations": [
+        {
+          "workflow": ".github/workflows/regression-gate.yml",
+          "line": 242
+        }
+      ],
+      "blob": "15f3a1e34f896a1cea65b699e1e80cf9c11b57ed",
+      "bytes": 5685
+    },
+    {
+      "path": "scripts/g265-bare-persist-uncertain-direct-write-hold.mjs",
+      "invocations": [
+        {
+          "workflow": ".github/workflows/regression-gate.yml",
+          "line": 245
+        }
+      ],
+      "blob": "6394dc023303a0b54e0cad67d32e50bc2e454f03",
+      "bytes": 3561
+    },
+    {
+      "path": "scripts/g265-bare-persist-inflight-direct-sql-hold.mjs",
+      "invocations": [
+        {
+          "workflow": ".github/workflows/regression-gate.yml",
+          "line": 248
+        }
+      ],
+      "blob": "8a7afe4798f5a14c4786dc78f6738a9e647e7a0b",
+      "bytes": 4198
+    },
+    {
+      "path": "scripts/g265-sqlite-mutation-boundary-audit.mjs",
+      "invocations": [
+        {
+          "workflow": ".github/workflows/regression-gate.yml",
+          "line": 251
+        }
+      ],
+      "blob": "5edc0afba7859fb49c582baa114518eba45b0673",
+      "bytes": 5453
+    },
+    {
+      "path": "scripts/g265-sqlite-write-session-contract.mjs",
+      "invocations": [
+        {
+          "workflow": ".github/workflows/regression-gate.yml",
+          "line": 254
+        }
+      ],
+      "blob": "e71a16c9474d2c83fc553d4d741104e1365e54bf",
+      "bytes": 5743
+    },
+    {
+      "path": "scripts/g265-two-writer-runtime-session-sqlite.mjs",
+      "invocations": [
+        {
+          "workflow": ".github/workflows/regression-gate.yml",
+          "line": 257
+        }
+      ],
+      "blob": "4a0ea457eac45cb8f1c6711cbbf1389d03c3b094",
+      "bytes": 4303
+    },
+    {
+      "path": "scripts/g265-remaining-writer-containment-cross-tab-policy.mjs",
+      "invocations": [
+        {
+          "workflow": ".github/workflows/regression-gate.yml",
+          "line": 260
+        }
+      ],
+      "blob": "d59a0a7359860bf265a0c5f7c4bf44cf35c34ee9",
+      "bytes": 6589
+    },
+    {
+      "path": "scripts/g265-importer-production-pretransaction-source.mjs",
+      "invocations": [
+        {
+          "workflow": ".github/workflows/regression-gate.yml",
+          "line": 263
+        }
+      ],
+      "blob": "ab21322d2b34900cb061963d2bea77c08af510fa",
+      "bytes": 5272
+    },
+    {
+      "path": "scripts/g265-importer-fourteenth-legacy-cross-tab-negative.mjs",
+      "invocations": [
+        {
+          "workflow": ".github/workflows/regression-gate.yml",
+          "line": 266
+        }
+      ],
+      "blob": "57439d9abeed0c752ee778569a67cab64113f1fe",
+      "bytes": 5598
+    },
+    {
+      "path": "scripts/g265-recipe-workbench-fifteenth-legacy-cross-tab-negative.mjs",
+      "invocations": [
+        {
+          "workflow": ".github/workflows/regression-gate.yml",
+          "line": 269
+        }
+      ],
+      "blob": "11ea0f9bac1f1ec21877e1859504eba057657917",
+      "bytes": 6303
+    },
+    {
+      "path": "scripts/g265-recipe-workbench-fifteenth-legacy-optin-cas-recovery.mjs",
+      "invocations": [
+        {
+          "workflow": ".github/workflows/regression-gate.yml",
+          "line": 271
+        }
+      ],
+      "blob": "e09e0c240402dec60a07b30be53d8d16b038a8ed",
+      "bytes": 10979
+    },
+    {
+      "path": "scripts/g265-recipe-workbench-production-pretransaction-source.mjs",
+      "invocations": [
+        {
+          "workflow": ".github/workflows/regression-gate.yml",
+          "line": 274
+        }
+      ],
+      "blob": "44a85295e4e3843503e31999d2239e988bd31339",
+      "bytes": 5023
+    },
+    {
+      "path": "scripts/g265-cross-tab-stale-sqlite-overwrite-negative.mjs",
+      "invocations": [
+        {
+          "workflow": ".github/workflows/regression-gate.yml",
+          "line": 277
+        }
+      ],
+      "blob": "1bdaeb92b3e6b0fd76a8380fe3582021a72e7a39",
+      "bytes": 5595
+    },
+    {
+      "path": "scripts/g265-cross-tab-write-admission-contract.mjs",
+      "invocations": [
+        {
+          "workflow": ".github/workflows/regression-gate.yml",
+          "line": 280
+        }
+      ],
+      "blob": "f2de5908cd8e5138aca4c9b5d0fd44d39edbda8c",
+      "bytes": 7152
+    },
+    {
+      "path": "scripts/g265-cross-tab-aba-revision-negative.mjs",
+      "invocations": [
+        {
+          "workflow": ".github/workflows/regression-gate.yml",
+          "line": 283
+        }
+      ],
+      "blob": "1a86f0744d2db299f6d9f603ff238f5385ee4571",
+      "bytes": 3661
+    },
+    {
+      "path": "scripts/g265-durable-revision-atomic-aba-contract.mjs",
+      "invocations": [
+        {
+          "workflow": ".github/workflows/regression-gate.yml",
+          "line": 287
+        }
+      ],
+      "blob": "66f555121d913189f9366b75376243538561d140",
+      "bytes": 6789
+    },
+    {
+      "path": "scripts/g265-legacy-compatible-atomic-pair-feasibility.mjs",
+      "invocations": [
+        {
+          "workflow": ".github/workflows/regression-gate.yml",
+          "line": 290
+        }
+      ],
+      "blob": "4f2ac09f291f2dcc19309c1cacad9f9bab59a061",
+      "bytes": 6336
+    },
+    {
+      "path": "scripts/g265-production-atomic-primary-revision-cas.mjs",
+      "invocations": [
+        {
+          "workflow": ".github/workflows/regression-gate.yml",
+          "line": 293
+        }
+      ],
+      "blob": "91e5659bf0db85fcd985f1a3bc73aea12cd0dea0",
+      "bytes": 5657
+    },
+    {
+      "path": "scripts/g265-production-idb-compatibility-negative.mjs",
+      "invocations": [
+        {
+          "workflow": ".github/workflows/regression-gate.yml",
+          "line": 296
+        }
+      ],
+      "blob": "96765b1c0e0333ca621f9a182bc769effac9b6e9",
+      "bytes": 5466
+    },
+    {
+      "path": "scripts/g265-named-draft-sixth-legacy-cross-tab-negative.mjs",
+      "invocations": [
+        {
+          "workflow": ".github/workflows/regression-gate.yml",
+          "line": 299
+        }
+      ],
+      "blob": "f2c2ee710041c3d54a7b1ad4222873af1f27879e",
+      "bytes": 4448
+    },
+    {
+      "path": "scripts/g265-named-draft-sixth-legacy-writer-optin.mjs",
+      "invocations": [
+        {
+          "workflow": ".github/workflows/regression-gate.yml",
+          "line": 302
+        }
+      ],
+      "blob": "58a7fe9dff8b78707638553f7366ddc11fd01ca8",
+      "bytes": 9050
+    },
+    {
+      "path": "scripts/v042712-confirmation-lifecycle-ux-contract.mjs",
+      "invocations": [
+        {
+          "workflow": ".github/workflows/regression-gate.yml",
+          "line": 305
+        }
+      ],
+      "blob": "04defbc2baa10f2e444bd775aebf079f2a190633",
+      "bytes": 10015
+    },
+    {
+      "path": "scripts/v042724-predecessor-v042723-runner.mjs",
+      "invocations": [
+        {
+          "workflow": ".github/workflows/regression-gate.yml",
+          "line": 308
+        }
+      ],
+      "blob": "97547b70532811cc948c1d2c487e7f0ed847f25e",
+      "bytes": 1850
+    },
+    {
+      "path": "scripts/v042724-e3c6f-censored-series-observation-contract.mjs",
+      "invocations": [
+        {
+          "workflow": ".github/workflows/regression-gate.yml",
+          "line": 311
+        }
+      ],
+      "blob": "78067060a20b4d3da3ca7a8d9ce2e1d950466cd5",
+      "bytes": 8095
+    },
+    {
+      "path": "scripts/v042746-p0b1-professor-candy-observed-delta-contract.mjs",
+      "invocations": [
+        {
+          "workflow": ".github/workflows/regression-gate.yml",
+          "line": 314
+        }
+      ],
+      "blob": "f089ff7c1a4b5bfaf8d231687acbba239571a019",
+      "bytes": 31860
+    },
+    {
+      "path": "scripts/v042747-p0b2-public-pokemon-species-authority-contract.mjs",
+      "invocations": [
+        {
+          "workflow": ".github/workflows/regression-gate.yml",
+          "line": 317
+        }
+      ],
+      "blob": "10bc8cf93b08f08e50ef3831c2ac7f37250f69b7",
+      "bytes": 53369
+    },
+    {
+      "path": "scripts/v042748-ingredient-inferred-zero-integrity-contract.mjs",
+      "invocations": [
+        {
+          "workflow": ".github/workflows/regression-gate.yml",
+          "line": 320
+        }
+      ],
+      "blob": "731f6e080ec43d660ca429b91256dd4457961bab",
+      "bytes": 4416
+    },
+    {
+      "path": "scripts/v042749-p0b3-candy-family-authority-contract.mjs",
+      "invocations": [
+        {
+          "workflow": ".github/workflows/regression-gate.yml",
+          "line": 323
+        }
+      ],
+      "blob": "dae9b1c6e290d8fdec524be75c7928ed6a539807",
+      "bytes": 15205
+    },
+    {
+      "path": "scripts/v042750-p0b4-candy-display-name-authority-contract.mjs",
+      "invocations": [
+        {
+          "workflow": ".github/workflows/regression-gate.yml",
+          "line": 326
+        }
+      ],
+      "blob": "e6e9c20d431e8ef906df16ade68d07c9d6bb02c1",
+      "bytes": 11169
+    },
+    {
+      "path": "scripts/v042755-p0b6-candy-family-storage-contract.mjs",
+      "invocations": [
+        {
+          "workflow": ".github/workflows/regression-gate.yml",
+          "line": 329
+        }
+      ],
+      "blob": "6676d9320b28440ef7f75bbc512634887ce56596",
+      "bytes": 10230
+    },
+    {
+      "path": "scripts/v0427551-visible-target-count-confirmation-contract.mjs",
+      "invocations": [
+        {
+          "workflow": ".github/workflows/regression-gate.yml",
+          "line": 332
+        }
+      ],
+      "blob": "e37dd61af8862858e6d0b3ad71324a2c478e3568",
+      "bytes": 49294
+    },
+    {
+      "path": "scripts/v0427552-local-gap-field-precedence-contract.mjs",
+      "invocations": [
+        {
+          "workflow": ".github/workflows/regression-gate.yml",
+          "line": 335
+        }
+      ],
+      "blob": "89e129a791a2263bd33cc7a717d01117270b5bab",
+      "bytes": 37269
+    },
+    {
+      "path": "scripts/shared-personal-isolation.mjs",
+      "invocations": [
+        {
+          "workflow": ".github/workflows/regression-gate.yml",
+          "line": 341
+        }
+      ],
+      "blob": "cdba5b9be596b1a048e3e0159e92da458b121615",
+      "bytes": 2355
+    },
+    {
+      "path": "scripts/update-center-regression.mjs",
+      "invocations": [
+        {
+          "workflow": ".github/workflows/regression-gate.yml",
+          "line": 344
+        }
+      ],
+      "blob": "e3f7434c8da2952c426df5eeabb87c116678097b",
+      "bytes": 15018
+    },
+    {
+      "path": "scripts/ingredient-gap-regression.mjs",
+      "invocations": [
+        {
+          "workflow": ".github/workflows/regression-gate.yml",
+          "line": 347
+        }
+      ],
+      "blob": "143d0c9d8145a2a9ac45c8a67c3a10c1d00e5036",
+      "bytes": 1683
+    },
+    {
+      "path": "scripts/weekly-select-regression.mjs",
+      "invocations": [
+        {
+          "workflow": ".github/workflows/regression-gate.yml",
+          "line": 350
+        }
+      ],
+      "blob": "cadb5339d60bc937e624449d330f71009f33b1b8",
+      "bytes": 832
+    },
+    {
+      "path": "scripts/preview-identity-regression.mjs",
+      "invocations": [
+        {
+          "workflow": ".github/workflows/regression-gate.yml",
+          "line": 353
+        }
+      ],
+      "blob": "bf3a107491de0b8b6352b485287d8e2a823ceab8",
+      "bytes": 1043
+    },
+    {
+      "path": "scripts/g141-backup-sha-mobile-chromium.mjs",
+      "invocations": [
+        {
+          "workflow": ".github/workflows/regression-gate.yml",
+          "line": 378
+        }
+      ],
+      "blob": "18ab1db1f3840abc4270a9b04e1f7b6a58b3a396",
+      "bytes": 4098
+    },
+    {
+      "path": "scripts/g51-personal-recipe-retirement-browser-contract.mjs",
+      "invocations": [
+        {
+          "workflow": ".github/workflows/regression-gate.yml",
+          "line": 383
+        }
+      ],
+      "blob": "ef3fa6a3fb665acf31ba8ccd9a07f431e245ac78",
+      "bytes": 3252
+    },
+    {
+      "path": "scripts/v042721-browser-contract.mjs",
+      "invocations": [
+        {
+          "workflow": ".github/workflows/regression-gate.yml",
+          "line": 388
+        }
+      ],
+      "blob": "7fcf4db711961cd461f1bf016ad4a04ca450fda5",
+      "bytes": 18609
+    },
+    {
+      "path": "scripts/v042722-browser-contract.mjs",
+      "invocations": [
+        {
+          "workflow": ".github/workflows/regression-gate.yml",
+          "line": 393
+        }
+      ],
+      "blob": "53da4b40ba5804b7cb9553f76dbd63683d207277",
+      "bytes": 3011
+    },
+    {
+      "path": "scripts/v042723-browser-contract.mjs",
+      "invocations": [
+        {
+          "workflow": ".github/workflows/regression-gate.yml",
+          "line": 398
+        }
+      ],
+      "blob": "aa17a8711626a5d4d7483b2cdaf6520bea56f9e4",
+      "bytes": 11990
+    },
+    {
+      "path": "scripts/v042724-browser-contract.mjs",
+      "invocations": [
+        {
+          "workflow": ".github/workflows/regression-gate.yml",
+          "line": 403
+        }
+      ],
+      "blob": "305e258962e5a4fcfbfc0fb0571759ed56b2952b",
+      "bytes": 5064
+    },
+    {
+      "path": "scripts/e3c6f-update-center-mobile-field-containment-browser.mjs",
+      "invocations": [
+        {
+          "workflow": ".github/workflows/regression-gate.yml",
+          "line": 408
+        }
+      ],
+      "blob": "77ff9487f267ab72a94f89b4bb2a574c25daa302",
+      "bytes": 4008
+    },
+    {
+      "path": "scripts/v042748-ingredient-zero-browser-contract.mjs",
+      "invocations": [
+        {
+          "workflow": ".github/workflows/regression-gate.yml",
+          "line": 413
+        }
+      ],
+      "blob": "c407ac8d69f862b4c18739e49ebf42256af6177a",
+      "bytes": 7322
+    },
+    {
+      "path": "scripts/v042751-p0b5-candy-quantity-browser-contract.mjs",
+      "invocations": [
+        {
+          "workflow": ".github/workflows/regression-gate.yml",
+          "line": 418
+        }
+      ],
+      "blob": "97355bd8b5dea9e844e7a59df314706c4d92036f",
+      "bytes": 9540
+    },
+    {
+      "path": "scripts/v042755-p0b6-candy-family-storage-browser-contract.mjs",
+      "invocations": [
+        {
+          "workflow": ".github/workflows/regression-gate.yml",
+          "line": 423
+        }
+      ],
+      "blob": "a97bca7673d1d94f153b7dc6a8f670b2c74c08f6",
+      "bytes": 11468
+    },
+    {
+      "path": "scripts/browser-runtime-gate.mjs",
+      "invocations": [
+        {
+          "workflow": ".github/workflows/regression-gate.yml",
+          "line": 428
+        }
+      ],
+      "blob": "9250466582c0df49f4825ae3c2a27b1004b5145d",
+      "bytes": 11219
+    },
+    {
+      "path": "scripts/g479-chromium-esm-transport-classification.mjs",
+      "invocations": [
+        {
+          "workflow": ".github/workflows/regression-gate.yml",
+          "line": 433
+        }
+      ],
+      "blob": "18f94a24cc0b645aa30a1fd4d05386164eb1caca",
+      "bytes": 2990
+    },
+    {
+      "path": "scripts/g479-chromium-production-sw-esm-replay.mjs",
+      "invocations": [
+        {
+          "workflow": ".github/workflows/regression-gate.yml",
+          "line": 436
+        }
+      ],
+      "blob": "8e959261f667c51529a183badd1f1ea20c6badcd",
+      "bytes": 34404
+    },
+    {
+      "path": "scripts/g479-debug-trace-history-scope-contract.mjs",
+      "invocations": [
+        {
+          "workflow": ".github/workflows/regression-gate.yml",
+          "line": 439
+        }
+      ],
+      "blob": "74deb2febfd3b6756089916fe8e7ce8a26f9f1cf",
+      "bytes": 13220
+    },
+    {
+      "path": "scripts/v0427553324-mobile-warroom-knowledge-browser-gate.mjs",
+      "invocations": [
+        {
+          "workflow": ".github/workflows/regression-gate.yml",
+          "line": 444
+        }
+      ],
+      "blob": "218de2e9c54f596b69e6afff083ce213f0e9d996",
+      "bytes": 5973
+    },
+    {
+      "path": "scripts/v0427553325-weekly-pot-capacity-browser-gate.mjs",
+      "invocations": [
+        {
+          "workflow": ".github/workflows/regression-gate.yml",
+          "line": 449
+        }
+      ],
+      "blob": "58bfe1bac53fb09cce616cb11da34b9f7845a768",
+      "bytes": 5304
+    },
+    {
+      "path": "scripts/g14-rate4-native-chromium-batch-atomicity.mjs",
+      "invocations": [
+        {
+          "workflow": ".github/workflows/regression-gate.yml",
+          "line": 454
+        }
+      ],
+      "blob": "28dac1547fec77a608fc2e6c9451315615506421",
+      "bytes": 16456
+    },
+    {
+      "path": "scripts/g265-native-chromium-two-tab-web-locks.mjs",
+      "invocations": [
+        {
+          "workflow": ".github/workflows/regression-gate.yml",
+          "line": 459
+        }
+      ],
+      "blob": "e5c20a05608261bb38522be6ac9e0cab14e3769b",
+      "bytes": 7887
+    },
+    {
+      "path": "scripts/g265-collection-production-handler-native-denial.mjs",
+      "invocations": [
+        {
+          "workflow": ".github/workflows/regression-gate.yml",
+          "line": 465
+        }
+      ],
+      "blob": "618582688df0cbc94b782626c56a8104b4d895f1",
+      "bytes": 4743
+    },
+    {
+      "path": "scripts/g265-candy-admission-pre-sql-contract.mjs",
+      "invocations": [
+        {
+          "workflow": ".github/workflows/regression-gate.yml",
+          "line": 469
+        }
+      ],
+      "blob": "e9df695bc0687676ee8de3f543a7b3cd2ebf1914",
+      "bytes": 6358
+    },
+    {
+      "path": "scripts/g265-candy-admission-production-native.mjs",
+      "invocations": [
+        {
+          "workflow": ".github/workflows/regression-gate.yml",
+          "line": 474
+        }
+      ],
+      "blob": "645cf540bd1fd10120241f35c7682be5d5fddaaf",
+      "bytes": 8318
+    },
+    {
+      "path": "scripts/g265-collection-production-postcommit-sqljs.mjs",
+      "invocations": [
+        {
+          "workflow": ".github/workflows/regression-gate.yml",
+          "line": 477
+        }
+      ],
+      "blob": "541d9f657d86c667dc6aed290bcc3ea8f264b49f",
+      "bytes": 7832
+    },
+    {
+      "path": "scripts/g265-collection-production-native-durable.mjs",
+      "invocations": [
+        {
+          "workflow": ".github/workflows/regression-gate.yml",
+          "line": 484
+        }
+      ],
+      "blob": "00d66d4057e60684a793c6dd8c4c7be6dde35242",
+      "bytes": 20073
+    },
+    {
+      "path": "scripts/g265-native-chromium-atomic-revision-two-tab.mjs",
+      "invocations": [
+        {
+          "workflow": ".github/workflows/regression-gate.yml",
+          "line": 489
+        }
+      ],
+      "blob": "52115c42eedd60fc4b41062a64dfae4e8fd1c7c7",
+      "bytes": 9543
+    },
+    {
+      "path": "scripts/g265-native-chromium-version-neutral-pair.mjs",
+      "invocations": [
+        {
+          "workflow": ".github/workflows/regression-gate.yml",
+          "line": 494
+        }
+      ],
+      "blob": "795ee0444dacf1ab35e02d42e368c6c8fb709be8",
+      "bytes": 8441
+    },
+    {
+      "path": "scripts/g265-native-chromium-optin-atomic-pair-source.mjs",
+      "invocations": [
+        {
+          "workflow": ".github/workflows/regression-gate.yml",
+          "line": 499
+        }
+      ],
+      "blob": "4134ab0cb1ec0671b731a20e218796483f8427f8",
+      "bytes": 6736
+    },
+    {
+      "path": "scripts/g265-native-chromium-fresh-durable-builder.mjs",
+      "invocations": [
+        {
+          "workflow": ".github/workflows/regression-gate.yml",
+          "line": 504
+        }
+      ],
+      "blob": "ebe0c5e1959da650b18864104e955e32b3efd722",
+      "bytes": 7011
+    },
+    {
+      "path": "scripts/g265-native-chromium-locked-sqljs-transaction.mjs",
+      "invocations": [
+        {
+          "workflow": ".github/workflows/regression-gate.yml",
+          "line": 509
+        }
+      ],
+      "blob": "4b61ecae415f75937cfceb69ccf9be2380632b7d",
+      "bytes": 7826
+    },
+    {
+      "path": "scripts/g265-native-chromium-lock-held-legacy-bypass-negative.mjs",
+      "invocations": [
+        {
+          "workflow": ".github/workflows/regression-gate.yml",
+          "line": 514
+        }
+      ],
+      "blob": "2a0ab1cd022719c907fc54136efdff9be475af9e",
+      "bytes": 8780
+    },
+    {
+      "path": "scripts/g265-weekly-fallback-production-pretransaction-source.mjs",
+      "invocations": [
+        {
+          "workflow": ".github/workflows/regression-gate.yml",
+          "line": 516
+        }
+      ],
+      "blob": "0a3cc6f4faacdb930e9875a1ec2ff529d96e4932",
+      "bytes": 7056
+    },
+    {
+      "path": "scripts/g265-weekly-clear-production-pretransaction-source.mjs",
+      "invocations": [
+        {
+          "workflow": ".github/workflows/regression-gate.yml",
+          "line": 519
+        }
+      ],
+      "blob": "850c3e9327f921b311668a82cdc613b0326bd417",
+      "bytes": 5299
+    },
+    {
+      "path": "scripts/g265-native-chromium-weekly-fallback-production-pretransaction.mjs",
+      "invocations": [
+        {
+          "workflow": ".github/workflows/regression-gate.yml",
+          "line": 523
+        }
+      ],
+      "blob": "e635dda41a5d33f48048b06d378f09e2d7212a1a",
+      "bytes": 11638
+    },
+    {
+      "path": "scripts/g265-native-chromium-weekly-clear-pretransaction.mjs",
+      "invocations": [
+        {
+          "workflow": ".github/workflows/regression-gate.yml",
+          "line": 528
+        }
+      ],
+      "blob": "216d4551d20052271deddbc7d6109adf5c729a49",
+      "bytes": 10169
+    },
+    {
+      "path": "scripts/g265-weekly-override-production-pretransaction-source.mjs",
+      "invocations": [
+        {
+          "workflow": ".github/workflows/regression-gate.yml",
+          "line": 530
+        }
+      ],
+      "blob": "7488d054e9190ee0aa3d7a1fc5282992b134ae23",
+      "bytes": 4889
+    },
+    {
+      "path": "scripts/g265-native-chromium-weekly-override-pretransaction.mjs",
+      "invocations": [
+        {
+          "workflow": ".github/workflows/regression-gate.yml",
+          "line": 534
+        }
+      ],
+      "blob": "d9f466dec00f975dd2793312cec8fb8915cb37b8",
+      "bytes": 9184
+    },
+    {
+      "path": "scripts/g265-manual-item-production-pretransaction-source.mjs",
+      "invocations": [
+        {
+          "workflow": ".github/workflows/regression-gate.yml",
+          "line": 536
+        }
+      ],
+      "blob": "df077b9475251eb83d666338967150f6c8cdaff9",
+      "bytes": 5022
+    },
+    {
+      "path": "scripts/g265-native-chromium-manual-item-pretransaction.mjs",
+      "invocations": [
+        {
+          "workflow": ".github/workflows/regression-gate.yml",
+          "line": 540
+        }
+      ],
+      "blob": "293f776958fe41171e11f7dfb9e65c048a9476bc",
+      "bytes": 10083
+    },
+    {
+      "path": "scripts/g265-manual-ingredient-pretransaction-source.mjs",
+      "invocations": [
+        {
+          "workflow": ".github/workflows/regression-gate.yml",
+          "line": 542
+        }
+      ],
+      "blob": "ff5c27df299af5f7eef3179403901e79b96b5c16",
+      "bytes": 5087
+    },
+    {
+      "path": "scripts/g265-native-chromium-manual-ingredient-pretransaction.mjs",
+      "invocations": [
+        {
+          "workflow": ".github/workflows/regression-gate.yml",
+          "line": 546
+        }
+      ],
+      "blob": "2506723e70a5af6ce77b2eaa40c60287aa0e9890",
+      "bytes": 10296
+    },
+    {
+      "path": "scripts/g265-manual-pokemon-pretransaction-admission.mjs",
+      "invocations": [
+        {
+          "workflow": ".github/workflows/regression-gate.yml",
+          "line": 548
+        }
+      ],
+      "blob": "09a598d477db652b68a172a895ede7a098e5d065",
+      "bytes": 5318
+    },
+    {
+      "path": "scripts/g265-native-chromium-manual-pokemon-pretransaction.mjs",
+      "invocations": [
+        {
+          "workflow": ".github/workflows/regression-gate.yml",
+          "line": 550
+        }
+      ],
+      "blob": "bcc90d23acbac376b0216b928e92f5c98f57bed0",
+      "bytes": 6906
+    },
+    {
+      "path": "scripts/g265-recipe-attempt-production-pretransaction-source.mjs",
+      "invocations": [
+        {
+          "workflow": ".github/workflows/regression-gate.yml",
+          "line": 553
+        }
+      ],
+      "blob": "9823d4847d85390e00c6d339a26a74fe3491bcff",
+      "bytes": 5197
+    },
+    {
+      "path": "scripts/g265-recipe-pause-production-pretransaction-source.mjs",
+      "invocations": [
+        {
+          "workflow": ".github/workflows/regression-gate.yml",
+          "line": 556
+        }
+      ],
+      "blob": "83784ff53c5e27e99bbfd0008bd55a04febcaa2a",
+      "bytes": 6529
+    },
+    {
+      "path": "scripts/g265-native-chromium-recipe-attempt-pretransaction.mjs",
+      "invocations": [
+        {
+          "workflow": ".github/workflows/regression-gate.yml",
+          "line": 561
+        }
+      ],
+      "blob": "3025088495876fd8d1ea13cb7bc2dc69fc6b1e1d",
+      "bytes": 11252
+    },
+    {
+      "path": "scripts/g265-native-chromium-recipe-pause-pretransaction.mjs",
+      "invocations": [
+        {
+          "workflow": ".github/workflows/regression-gate.yml",
+          "line": 566
+        }
+      ],
+      "blob": "16bbf33045160ac4e4c42357f4310f067d6f6b86",
+      "bytes": 10322
+    },
+    {
+      "path": "scripts/g265-recipe-pause-first-legacy-writer-optin.mjs",
+      "invocations": [
+        {
+          "workflow": ".github/workflows/regression-gate.yml",
+          "line": 569
+        }
+      ],
+      "blob": "ee01ae66f82a862e0821882b1beb6f3c23360e94",
+      "bytes": 8484
+    },
+    {
+      "path": "scripts/g265-weekly-manual-override-second-legacy-writer-optin.mjs",
+      "invocations": [
+        {
+          "workflow": ".github/workflows/regression-gate.yml",
+          "line": 572
+        }
+      ],
+      "blob": "2ceeb273b46d5729ccc14e69f09903f9174b9bca",
+      "bytes": 7005
+    },
+    {
+      "path": "scripts/g265-weekly-manual-override-clear-third-legacy-operation-optin.mjs",
+      "invocations": [
+        {
+          "workflow": ".github/workflows/regression-gate.yml",
+          "line": 575
+        }
+      ],
+      "blob": "3259d7c3f9807b3aeb07e7e79cb38908eea1f87e",
+      "bytes": 10423
+    },
+    {
+      "path": "scripts/g265-record-attempt-fourth-legacy-cross-tab-negative.mjs",
+      "invocations": [
+        {
+          "workflow": ".github/workflows/regression-gate.yml",
+          "line": 578
+        }
+      ],
+      "blob": "48ea234453574dd07c5d6fd13c720619c3f9a2e0",
+      "bytes": 1122
+    },
+    {
+      "path": "scripts/g265-record-attempt-fourth-legacy-writer-optin.mjs",
+      "invocations": [
+        {
+          "workflow": ".github/workflows/regression-gate.yml",
+          "line": 581
+        }
+      ],
+      "blob": "e7ca37fa42a1ac4a45511e2f97c30f6031dd0726",
+      "bytes": 9012
+    },
+    {
+      "path": "scripts/g265-native-chromium-weekly-clear-noop-timeout.mjs",
+      "invocations": [
+        {
+          "workflow": ".github/workflows/regression-gate.yml",
+          "line": 586
+        }
+      ],
+      "blob": "98528b2bf184fd4627e4cbc2c1ea1b644a545a1a",
+      "bytes": 25386
+    },
+    {
+      "path": "scripts/g265-native-chromium-fourth-recipe-attempt-cas.mjs",
+      "invocations": [
+        {
+          "workflow": ".github/workflows/regression-gate.yml",
+          "line": 591
+        }
+      ],
+      "blob": "8ce4d2a66de160455cda6594cfca94c3b2385c56",
+      "bytes": 10266
+    },
+    {
+      "path": "scripts/g265-analysis-revision-fifth-legacy-cross-tab-negative.mjs",
+      "invocations": [
+        {
+          "workflow": ".github/workflows/regression-gate.yml",
+          "line": 594
+        }
+      ],
+      "blob": "fd9420985d38bf42ccc635060f069547f18d93ab",
+      "bytes": 4326
+    },
+    {
+      "path": "scripts/g265-analysis-revision-production-pretransaction-source.mjs",
+      "invocations": [
+        {
+          "workflow": ".github/workflows/regression-gate.yml",
+          "line": 597
+        }
+      ],
+      "blob": "3777f0e7b6663b6ab4b80ff430fc4d93ce3c35fe",
+      "bytes": 4757
+    },
+    {
+      "path": "scripts/g265-analysis-revision-binding-atomic-contract.mjs",
+      "invocations": [
+        {
+          "workflow": ".github/workflows/regression-gate.yml",
+          "line": 600
+        }
+      ],
+      "blob": "75a60830fd26dcef6134b4dfefc12a047dca4c3a",
+      "bytes": 32507
+    },
+    {
+      "path": "scripts/g265-analysis-revision-fifth-legacy-writer-optin.mjs",
+      "invocations": [
+        {
+          "workflow": ".github/workflows/regression-gate.yml",
+          "line": 603
+        }
+      ],
+      "blob": "504da8749fb8d5f94b076b2d97f4ed1aa0751b12",
+      "bytes": 8594
+    },
+    {
+      "path": "scripts/g265-native-chromium-importer-production-pretransaction.mjs",
+      "invocations": [
+        {
+          "workflow": ".github/workflows/regression-gate.yml",
+          "line": 608
+        }
+      ],
+      "blob": "8760b6742deb2aa06aaec64c2e42a496e0ab27b7",
+      "bytes": 11263
+    },
+    {
+      "path": "scripts/g265-native-chromium-recipe-workbench-production-pretransaction.mjs",
+      "invocations": [
+        {
+          "workflow": ".github/workflows/regression-gate.yml",
+          "line": 613
+        }
+      ],
+      "blob": "220f9ab91cb7f4ecd5f9be9248cc6d82d66f0756",
+      "bytes": 10639
+    },
+    {
+      "path": "scripts/g265-native-chromium-analysis-revision-production-pretransaction.mjs",
+      "invocations": [
+        {
+          "workflow": ".github/workflows/regression-gate.yml",
+          "line": 618
+        }
+      ],
+      "blob": "0378fbaaa8b0b8a788cfcc42a7f0c8b8c01c7077",
+      "bytes": 10350
+    },
+    {
+      "path": "scripts/g265-analysis-revision-binding-production-native.mjs",
+      "invocations": [
+        {
+          "workflow": ".github/workflows/regression-gate.yml",
+          "line": 623
+        }
+      ],
+      "blob": "cb43c719a6bd970cca44e0f422f9f452beefc181",
+      "bytes": 11848
+    },
+    {
+      "path": "scripts/g265-native-chromium-fifth-analysis-revision-cas.mjs",
+      "invocations": [
+        {
+          "workflow": ".github/workflows/regression-gate.yml",
+          "line": 628
+        }
+      ],
+      "blob": "11a53d2d92575d93968a7d5c722e809331a1fef2",
+      "bytes": 10167
+    },
+    {
+      "path": "scripts/g265-native-chromium-sixth-named-draft-cas.mjs",
+      "invocations": [
+        {
+          "workflow": ".github/workflows/regression-gate.yml",
+          "line": 633
+        }
+      ],
+      "blob": "71c6b49b5ed6d06805a9916a61121376c79ac3e1",
+      "bytes": 10769
+    },
+    {
+      "path": "scripts/g265-native-chromium-named-draft-source-writer-cas.mjs",
+      "invocations": [
+        {
+          "workflow": ".github/workflows/regression-gate.yml",
+          "line": 638
+        }
+      ],
+      "blob": "d6621cdf021ecf6293675abbf1be6e8bb15323ea",
+      "bytes": 14823
+    },
+    {
+      "path": "scripts/g265-account-pot-seventh-legacy-cross-tab-negative.mjs",
+      "invocations": [
+        {
+          "workflow": ".github/workflows/regression-gate.yml",
+          "line": 641
+        }
+      ],
+      "blob": "bbcc4b49e12922bc10d12d4d46b37754365d08ae",
+      "bytes": 4268
+    },
+    {
+      "path": "scripts/g265-account-pot-seventh-legacy-writer-optin.mjs",
+      "invocations": [
+        {
+          "workflow": ".github/workflows/regression-gate.yml",
+          "line": 644
+        }
+      ],
+      "blob": "df6c75f1a9634a0d8871060c155f57aa26d205c9",
+      "bytes": 7914
+    },
+    {
+      "path": "scripts/g265-native-chromium-seventh-account-pot-cas.mjs",
+      "invocations": [
+        {
+          "workflow": ".github/workflows/regression-gate.yml",
+          "line": 649
+        }
+      ],
+      "blob": "29ad5d2a82fca623bd3dba688ba529f8e90b5bfb",
+      "bytes": 10128
+    },
+    {
+      "path": "scripts/g265-account-pot-production-presql-chromium.mjs",
+      "invocations": [
+        {
+          "workflow": ".github/workflows/regression-gate.yml",
+          "line": 654
+        }
+      ],
+      "blob": "9d91161bce0f18a48b09cfaf0fa1ed74e93d202f",
+      "bytes": 15917
+    },
+    {
+      "path": "scripts/g265-manual-item-eighth-legacy-cross-tab-negative.mjs",
+      "invocations": [
+        {
+          "workflow": ".github/workflows/regression-gate.yml",
+          "line": 657
+        }
+      ],
+      "blob": "b459cf7172f250c2cce1a3ee4abab1287e09033e",
+      "bytes": 5684
+    },
+    {
+      "path": "scripts/g265-manual-item-eighth-legacy-writer-optin.mjs",
+      "invocations": [
+        {
+          "workflow": ".github/workflows/regression-gate.yml",
+          "line": 660
+        }
+      ],
+      "blob": "ca7a17afafb54e86b9c6815972716548ea000fde",
+      "bytes": 10221
+    },
+    {
+      "path": "scripts/g265-native-chromium-eighth-manual-item-cas.mjs",
+      "invocations": [
+        {
+          "workflow": ".github/workflows/regression-gate.yml",
+          "line": 665
+        }
+      ],
+      "blob": "580b1a754586511423b55b687e07031bba29c40a",
+      "bytes": 11355
+    },
+    {
+      "path": "scripts/g265-manual-ingredient-ninth-legacy-cross-tab-negative.mjs",
+      "invocations": [
+        {
+          "workflow": ".github/workflows/regression-gate.yml",
+          "line": 668
+        }
+      ],
+      "blob": "90e57c9d2ffefed3b8058c7a6f068c2dc597a34c",
+      "bytes": 7866
+    },
+    {
+      "path": "scripts/g265-manual-ingredient-ninth-legacy-writer-optin.mjs",
+      "invocations": [
+        {
+          "workflow": ".github/workflows/regression-gate.yml",
+          "line": 671
+        }
+      ],
+      "blob": "532173b2472407b66efbab20c07b62f6f2aac2d6",
+      "bytes": 11859
+    },
+    {
+      "path": "scripts/g265-native-chromium-ninth-manual-ingredient-cas.mjs",
+      "invocations": [
+        {
+          "workflow": ".github/workflows/regression-gate.yml",
+          "line": 676
+        }
+      ],
+      "blob": "7832d9c8a868e28d4c6f75b8566dd83d68ddc5c8",
+      "bytes": 13410
+    },
+    {
+      "path": "scripts/g265-weekly-strategy-tenth-legacy-cross-tab-negative.mjs",
+      "invocations": [
+        {
+          "workflow": ".github/workflows/regression-gate.yml",
+          "line": 679
+        }
+      ],
+      "blob": "a258a4dbb6fb562cc0ede4bdaf5bfaeebbca2bd2",
+      "bytes": 4147
+    },
+    {
+      "path": "scripts/g265-weekly-strategy-tenth-legacy-writer-optin.mjs",
+      "invocations": [
+        {
+          "workflow": ".github/workflows/regression-gate.yml",
+          "line": 682
+        }
+      ],
+      "blob": "c8ea3f8c7b8f26324ea26e54a993eb3113ab38ea",
+      "bytes": 8908
+    },
+    {
+      "path": "scripts/g265-native-chromium-tenth-weekly-strategy-cas.mjs",
+      "invocations": [
+        {
+          "workflow": ".github/workflows/regression-gate.yml",
+          "line": 687
+        }
+      ],
+      "blob": "260e659a6f35743776c9935e2cc5034b704d1608",
+      "bytes": 11186
+    },
+    {
+      "path": "scripts/g265-bootstrap-production-presql-contract.mjs",
+      "invocations": [
+        {
+          "workflow": ".github/workflows/regression-gate.yml",
+          "line": 692
+        }
+      ],
+      "blob": "5636cf56f10da0eac0f9cd52f92c432b95cda29e",
+      "bytes": 1747
+    },
+    {
+      "path": "scripts/g265-bootstrap-production-native-durable.mjs",
+      "invocations": [
+        {
+          "workflow": ".github/workflows/regression-gate.yml",
+          "line": 697
+        }
+      ],
+      "blob": "35988ff95efd6d62e460ab97b84f852a7988dddd",
+      "bytes": 35542
+    },
+    {
+      "path": "scripts/g265-weekly-context-production-presql-contract.mjs",
+      "invocations": [
+        {
+          "workflow": ".github/workflows/regression-gate.yml",
+          "line": 699
+        }
+      ],
+      "blob": "9e94290c42720b05cefb310732b9e0ebf3c2b607",
+      "bytes": 2774
+    },
+    {
+      "path": "scripts/g265-account-pot-production-behavior.mjs",
+      "invocations": [
+        {
+          "workflow": ".github/workflows/regression-gate.yml",
+          "line": 701
+        }
+      ],
+      "blob": "2b1c740e71797d78113f26b91ca06cbfd358398c",
+      "bytes": 6360
+    },
+    {
+      "path": "scripts/g265-weekly-context-production-postcommit-sqljs.mjs",
+      "invocations": [
+        {
+          "workflow": ".github/workflows/regression-gate.yml",
+          "line": 704
+        }
+      ],
+      "blob": "da8030693d19e3b1984598cf67f90dfe50d120ea",
+      "bytes": 7070
+    },
+    {
+      "path": "scripts/g265-weekly-context-eleventh-legacy-cross-tab-negative.mjs",
+      "invocations": [
+        {
+          "workflow": ".github/workflows/regression-gate.yml",
+          "line": 710
+        }
+      ],
+      "blob": "686134688b99293ebb91752ce84a910540ab4965",
+      "bytes": 5821
+    },
+    {
+      "path": "scripts/g265-weekly-context-eleventh-legacy-writer-optin.mjs",
+      "invocations": [
+        {
+          "workflow": ".github/workflows/regression-gate.yml",
+          "line": 713
+        }
+      ],
+      "blob": "165e8bca7f81159e93d0d83c61595187343783a6",
+      "bytes": 9472
+    },
+    {
+      "path": "scripts/g265-native-chromium-eleventh-weekly-context-cas.mjs",
+      "invocations": [
+        {
+          "workflow": ".github/workflows/regression-gate.yml",
+          "line": 718
+        }
+      ],
+      "blob": "16bd7e3e1cdadfe97d86ec7981a0c8c094e3586e",
+      "bytes": 11742
+    },
+    {
+      "path": "scripts/g265-collection-target-twelfth-legacy-cross-tab-negative.mjs",
+      "invocations": [
+        {
+          "workflow": ".github/workflows/regression-gate.yml",
+          "line": 721
+        }
+      ],
+      "blob": "ea3cceab0cab1ba63ad04664a8533d58b28be081",
+      "bytes": 2676
+    },
+    {
+      "path": "scripts/g265-collection-target-twelfth-legacy-writer-optin.mjs",
+      "invocations": [
+        {
+          "workflow": ".github/workflows/regression-gate.yml",
+          "line": 724
+        }
+      ],
+      "blob": "842e7271a31edf24e0947b977756c2f01b76752b",
+      "bytes": 9416
+    },
+    {
+      "path": "scripts/g265-native-chromium-twelfth-collection-target-cas.mjs",
+      "invocations": [
+        {
+          "workflow": ".github/workflows/regression-gate.yml",
+          "line": 729
+        }
+      ],
+      "blob": "61ed200d076c89df5f9ccc0438afb259d7000e47",
+      "bytes": 64192
+    },
+    {
+      "path": "scripts/g265-pokemon-evaluation-snapshot-legacy-negative.mjs",
+      "invocations": [
+        {
+          "workflow": ".github/workflows/regression-gate.yml",
+          "line": 732
+        }
+      ],
+      "blob": "63be0c7c5d433dc0019ebb234b42a3a95fd9cf7c",
+      "bytes": 5708
+    },
+    {
+      "path": "scripts/g265-evaluation-snapshot-optin.mjs",
+      "invocations": [
+        {
+          "workflow": ".github/workflows/regression-gate.yml",
+          "line": 735
+        }
+      ],
+      "blob": "8d158ab94be82c1800852f0911c408623b554b5a",
+      "bytes": 10726
+    },
+    {
+      "path": "scripts/g265-native-chromium-thirteenth-evaluation-snapshot-cas.mjs",
+      "invocations": [
+        {
+          "workflow": ".github/workflows/regression-gate.yml",
+          "line": 740
+        }
+      ],
+      "blob": "607267ceb621c2a61ce0142d99a225b4f128fefa",
+      "bytes": 12729
+    },
+    {
+      "path": "scripts/g265-evaluation-pretransaction-escrow-failclosed.mjs",
+      "invocations": [
+        {
+          "workflow": ".github/workflows/regression-gate.yml",
+          "line": 743
+        }
+      ],
+      "blob": "5df1b4e4ed6ddd6ebea0b9ab1ed1674a549afe31",
+      "bytes": 45876
+    },
+    {
+      "path": "scripts/g265-importer-fourteenth-legacy-optin-cas-recovery.mjs",
+      "invocations": [
+        {
+          "workflow": ".github/workflows/regression-gate.yml",
+          "line": 746
+        }
+      ],
+      "blob": "def341873d9767959864e5653ca45344de542117",
+      "bytes": 9869
+    },
+    {
+      "path": "scripts/g265-native-chromium-fourteenth-importer-cas.mjs",
+      "invocations": [
+        {
+          "workflow": ".github/workflows/regression-gate.yml",
+          "line": 751
+        }
+      ],
+      "blob": "334e544e7ed01f19261f80f14ba3c618504df266",
+      "bytes": 13460
+    },
+    {
+      "path": "scripts/g265-native-chromium-fifteenth-recipe-cas.mjs",
+      "invocations": [
+        {
+          "workflow": ".github/workflows/regression-gate.yml",
+          "line": 756
+        }
+      ],
+      "blob": "7fc20a994e5b52585b8529039851af445f07ce01",
+      "bytes": 14337
+    },
+    {
+      "path": "scripts/g265-recipe-display-name-sixteenth-legacy-cross-tab-negative.mjs",
+      "invocations": [
+        {
+          "workflow": ".github/workflows/regression-gate.yml",
+          "line": 759
+        }
+      ],
+      "blob": "63d94b829be81c591ccb885901b5b937aa9f1753",
+      "bytes": 5966
+    },
+    {
+      "path": "scripts/g265-recipe-display-name-sixteenth-legacy-optin-cas-recovery.mjs",
+      "invocations": [
+        {
+          "workflow": ".github/workflows/regression-gate.yml",
+          "line": 762
+        }
+      ],
+      "blob": "e5f4d6af818967d27b0ba0af2e09165aac0af779",
+      "bytes": 11097
+    },
+    {
+      "path": "scripts/g265-native-chromium-sixteenth-recipe-evidence-cas.mjs",
+      "invocations": [
+        {
+          "workflow": ".github/workflows/regression-gate.yml",
+          "line": 767
+        }
+      ],
+      "blob": "9357a818b13767cf10633f4bb142bd6829460e61",
+      "bytes": 14508
+    },
+    {
+      "path": "scripts/g265-identity-review-seventeenth-legacy-cross-tab-negative.mjs",
+      "invocations": [
+        {
+          "workflow": ".github/workflows/regression-gate.yml",
+          "line": 770
+        }
+      ],
+      "blob": "57cb3d32813c85b4fd10627e95a0c51c6d8c92fb",
+      "bytes": 5302
+    },
+    {
+      "path": "scripts/g265-identity-review-seventeenth-legacy-optin-cas-recovery.mjs",
+      "invocations": [
+        {
+          "workflow": ".github/workflows/regression-gate.yml",
+          "line": 773
+        }
+      ],
+      "blob": "aaf4c028608030ee47fef5f3978d81bd1c676c32",
+      "bytes": 10526
+    },
+    {
+      "path": "scripts/g265-native-chromium-seventeenth-identity-cas.mjs",
+      "invocations": [
+        {
+          "workflow": ".github/workflows/regression-gate.yml",
+          "line": 778
+        }
+      ],
+      "blob": "01b2913d76f9d7cc617bf3fbc7820d2a840484ec",
+      "bytes": 13599
+    },
+    {
+      "path": "scripts/g265-professor-transfer-production-pretransaction-source.mjs",
+      "invocations": [
+        {
+          "workflow": ".github/workflows/regression-gate.yml",
+          "line": 781
+        }
+      ],
+      "blob": "ad8da160e84ee4c66097a579e293237defc508f5",
+      "bytes": 7030
+    },
+    {
+      "path": "scripts/g265-professor-transfer-eighteenth-legacy-cross-tab-negative.mjs",
+      "invocations": [
+        {
+          "workflow": ".github/workflows/regression-gate.yml",
+          "line": 784
+        }
+      ],
+      "blob": "09b692287d905b5820d84a96afbd88fa2ca71604",
+      "bytes": 7734
+    },
+    {
+      "path": "scripts/g265-professor-transfer-eighteenth-legacy-optin-cas-recovery.mjs",
+      "invocations": [
+        {
+          "workflow": ".github/workflows/regression-gate.yml",
+          "line": 787
+        }
+      ],
+      "blob": "0e017cc80b99ec2d1e8f818784d629c9a6284d2f",
+      "bytes": 12679
+    },
+    {
+      "path": "scripts/g265-native-chromium-eighteenth-professor-cas.mjs",
+      "invocations": [
+        {
+          "workflow": ".github/workflows/regression-gate.yml",
+          "line": 792
+        }
+      ],
+      "blob": "4a8de9e22b753f18372960354e8da8f645eede31",
+      "bytes": 17192
+    },
+    {
+      "path": "scripts/g265-native-chromium-professor-production-pretransaction.mjs",
+      "invocations": [
+        {
+          "workflow": ".github/workflows/regression-gate.yml",
+          "line": 797
+        }
+      ],
+      "blob": "97f883ac363490eaa7e21f3a79767fedd2ef78b7",
+      "bytes": 11656
+    },
+    {
+      "path": "scripts/g265-identity-convergence-production-native-admission-contract.mjs",
+      "invocations": [
+        {
+          "workflow": ".github/workflows/regression-gate.yml",
+          "line": 800
+        }
+      ],
+      "blob": "47814666e16b22d2e0af7f01193c1013abf0cdd3",
+      "bytes": 6418
+    },
+    {
+      "path": "scripts/g265-identity-convergence-production-native-chromium.mjs",
+      "invocations": [
+        {
+          "workflow": ".github/workflows/regression-gate.yml",
+          "line": 804
+        }
+      ],
+      "blob": "a986239f518834ccfcd086ec8d696bbf226decfb",
+      "bytes": 9838
+    },
+    {
+      "path": "scripts/g265-identity-convergence-nineteenth-legacy-cross-tab-negative.mjs",
+      "invocations": [
+        {
+          "workflow": ".github/workflows/regression-gate.yml",
+          "line": 807
+        }
+      ],
+      "blob": "9a4934e79947bd3c7c72571b584d869b92ef1096",
+      "bytes": 7212
+    },
+    {
+      "path": "scripts/g265-identity-convergence-nineteenth-legacy-optin-cas-recovery.mjs",
+      "invocations": [
+        {
+          "workflow": ".github/workflows/regression-gate.yml",
+          "line": 810
+        }
+      ],
+      "blob": "a5101a69a3eda4463b71e4113b56fb71c735b954",
+      "bytes": 11953
+    },
+    {
+      "path": "scripts/g265-native-chromium-nineteenth-identity-convergence-cas.mjs",
+      "invocations": [
+        {
+          "workflow": ".github/workflows/regression-gate.yml",
+          "line": 813
+        }
+      ],
+      "blob": "a74b12d34d6789a2e03ecff071976cfbe3fa26ed",
+      "bytes": 14740
+    },
+    {
+      "path": "scripts/g265-ability-evidence-production-native-admission-contract.mjs",
+      "invocations": [
+        {
+          "workflow": ".github/workflows/regression-gate.yml",
+          "line": 816
+        }
+      ],
+      "blob": "1b1f80cab882d794148100a699f620c77aeb7a80",
+      "bytes": 7307
+    },
+    {
+      "path": "scripts/g265-ability-evidence-production-native-chromium.mjs",
+      "invocations": [
+        {
+          "workflow": ".github/workflows/regression-gate.yml",
+          "line": 821
+        }
+      ],
+      "blob": "74f918146afc54beee0e6a8517cf98feb9a84553",
+      "bytes": 10238
+    },
+    {
+      "path": "scripts/g265-ability-evidence-twentieth-legacy-cross-tab-negative.mjs",
+      "invocations": [
+        {
+          "workflow": ".github/workflows/regression-gate.yml",
+          "line": 824
+        }
+      ],
+      "blob": "b0cb40146c7a758a6c6fc64336d5f595746cba95",
+      "bytes": 7582
+    },
+    {
+      "path": "scripts/g265-ability-evidence-twentieth-legacy-optin-cas-recovery.mjs",
+      "invocations": [
+        {
+          "workflow": ".github/workflows/regression-gate.yml",
+          "line": 827
+        }
+      ],
+      "blob": "46266027c7cce1350a993e0315d1dcc79fe199b6",
+      "bytes": 13168
+    },
+    {
+      "path": "scripts/g265-native-chromium-twentieth-ability-evidence-cas.mjs",
+      "invocations": [
+        {
+          "workflow": ".github/workflows/regression-gate.yml",
+          "line": 832
+        }
+      ],
+      "blob": "ea78a2800af428e90917f6feb08b7179ac00c985",
+      "bytes": 16419
+    },
+    {
+      "path": "scripts/g265-analysis-revision-twenty-first-legacy-cross-tab-negative.mjs",
+      "invocations": [
+        {
+          "workflow": ".github/workflows/regression-gate.yml",
+          "line": 835
+        }
+      ],
+      "blob": "d8279ea02153a577cffd0d0a0270e0d8b3c577a9",
+      "bytes": 5405
+    },
+    {
+      "path": "scripts/g265-canonical-legacy-writer-identity-dedup-audit.mjs",
+      "invocations": [
+        {
+          "workflow": ".github/workflows/regression-gate.yml",
+          "line": 838
+        }
+      ],
+      "blob": "1897f476c1fd947fb0f3f847dc737630db5ebcb3",
+      "bytes": 4930
+    },
+    {
+      "path": "scripts/g265-identity-dedup-production-presql-negative.mjs",
+      "invocations": [
+        {
+          "workflow": ".github/workflows/regression-gate.yml",
+          "line": 842
+        }
+      ],
+      "blob": "5a237da66f941f612c3079a13f549e8a2cab0e55",
+      "bytes": 1952
+    },
+    {
+      "path": "scripts/g265-identity-dedup-production-native-chromium.mjs",
+      "invocations": [
+        {
+          "workflow": ".github/workflows/regression-gate.yml",
+          "line": 847
+        }
+      ],
+      "blob": "41e2d410e2fb06192a4f7b72320270b9da255b6f",
+      "bytes": 28059
+    },
+    {
+      "path": "scripts/g265-identity-dedup-canonical-legacy-cross-tab-negative.mjs",
+      "invocations": [
+        {
+          "workflow": ".github/workflows/regression-gate.yml",
+          "line": 850
+        }
+      ],
+      "blob": "cf8d05ef3de10cb285714f19e48534eb23b84d3e",
+      "bytes": 8266
+    },
+    {
+      "path": "scripts/g265-identity-dedup-canonical-legacy-optin-cas-recovery.mjs",
+      "invocations": [
+        {
+          "workflow": ".github/workflows/regression-gate.yml",
+          "line": 853
+        }
+      ],
+      "blob": "593e2b05585903c608b2b63b2736ba44d50eba7d",
+      "bytes": 14103
+    },
+    {
+      "path": "scripts/g265-native-chromium-canonical-identity-dedup-cas.mjs",
+      "invocations": [
+        {
+          "workflow": ".github/workflows/regression-gate.yml",
+          "line": 858
+        }
+      ],
+      "blob": "042efc1c06867b6856cdb378d435420b7a3f6571",
+      "bytes": 17887
+    },
+    {
+      "path": "scripts/g265-evolution-override-canonical-legacy-cross-tab-negative.mjs",
+      "invocations": [
+        {
+          "workflow": ".github/workflows/regression-gate.yml",
+          "line": 861
+        }
+      ],
+      "blob": "a89ebd6ad0134696b95099e58387cc20cc1b9f9d",
+      "bytes": 7841
+    },
+    {
+      "path": "scripts/g265-evolution-override-canonical-legacy-optin-cas-recovery.mjs",
+      "invocations": [
+        {
+          "workflow": ".github/workflows/regression-gate.yml",
+          "line": 864
+        }
+      ],
+      "blob": "22010e37911e2c0c41dd8ba913d4f99cdfdfde30",
+      "bytes": 13292
+    },
+    {
+      "path": "scripts/g265-native-chromium-canonical-evolution-override-cas.mjs",
+      "invocations": [
+        {
+          "workflow": ".github/workflows/regression-gate.yml",
+          "line": 869
+        }
+      ],
+      "blob": "f7a23017847f8a6ff9482be584b598f2f37c7f7b",
+      "bytes": 17057
+    },
+    {
+      "path": "scripts/g265-analysis-target-identity-production-pre-sql-contract.mjs",
+      "invocations": [
+        {
+          "workflow": ".github/workflows/regression-gate.yml",
+          "line": 872
+        }
+      ],
+      "blob": "9dd2f6647d873ff61214a562d3e66b01f26acbea",
+      "bytes": 5264
+    },
+    {
+      "path": "scripts/g265-analysis-target-identity-canonical-legacy-cross-tab-negative.mjs",
+      "invocations": [
+        {
+          "workflow": ".github/workflows/regression-gate.yml",
+          "line": 874
+        }
+      ],
+      "blob": "15b1be4e6897e30244a40d14ef78bb2ff467e736",
+      "bytes": 7227
+    },
+    {
+      "path": "scripts/g265-analysis-target-identity-canonical-legacy-optin-cas-recovery.mjs",
+      "invocations": [
+        {
+          "workflow": ".github/workflows/regression-gate.yml",
+          "line": 877
+        }
+      ],
+      "blob": "843993933c15f060a2a009b7ae4f9358af0481d8",
+      "bytes": 12133
+    },
+    {
+      "path": "scripts/g265-native-chromium-canonical-analysis-target-identity-cas.mjs",
+      "invocations": [
+        {
+          "workflow": ".github/workflows/regression-gate.yml",
+          "line": 882
+        }
+      ],
+      "blob": "061827d76881a8a2cc8e3f16640e13b0419e43bc",
+      "bytes": 15952
+    },
+    {
+      "path": "scripts/g265-analysis-target-identity-production-native.mjs",
+      "invocations": [
+        {
+          "workflow": ".github/workflows/regression-gate.yml",
+          "line": 887
+        }
+      ],
+      "blob": "f9bd5e3e550fae611b26367ecee1c4d73964ba5b",
+      "bytes": 7700
+    },
+    {
+      "path": "scripts/g265-analysis-confirmation-canonical-legacy-cross-tab-negative.mjs",
+      "invocations": [
+        {
+          "workflow": ".github/workflows/regression-gate.yml",
+          "line": 890
+        }
+      ],
+      "blob": "2f1ffbdd965c45e3b7837ea7468c13943c0a4e0c",
+      "bytes": 10378
+    },
+    {
+      "path": "scripts/g265-analysis-confirmation-canonical-legacy-optin-cas-recovery.mjs",
+      "invocations": [
+        {
+          "workflow": ".github/workflows/regression-gate.yml",
+          "line": 893
+        }
+      ],
+      "blob": "92e8233a1fc6b7a6832cffae6683600bd2829f76",
+      "bytes": 15144
+    },
+    {
+      "path": "scripts/g265-native-chromium-canonical-analysis-confirmation-cas.mjs",
+      "invocations": [
+        {
+          "workflow": ".github/workflows/regression-gate.yml",
+          "line": 895
+        }
+      ],
+      "blob": "060601988ec1d5d29690814ebf2513a1bfcac34b",
+      "bytes": 19500
+    },
+    {
+      "path": "scripts/g265-replace-database-native-chromium.mjs",
+      "invocations": [
+        {
+          "workflow": ".github/workflows/regression-gate.yml",
+          "line": 901
+        }
+      ],
+      "blob": "e0da0d50b58a5aaf0f4b49264c28a6673e4440cb",
+      "bytes": 5071
+    },
+    {
+      "path": "scripts/g265-warroom-production-native-durable.mjs",
+      "invocations": [
+        {
+          "workflow": ".github/workflows/regression-gate.yml",
+          "line": 907
+        }
+      ],
+      "blob": "99fcdcabdc767aab4adf8110add2416b9dc6191b",
+      "bytes": 14946
+    },
+    {
+      "path": "scripts/g9r-november-recipe-evidence-hold-contract.mjs",
+      "invocations": [
+        {
+          "workflow": ".github/workflows/regression-gate.yml",
+          "line": 911
+        }
+      ],
+      "blob": "860b971444537204dd1ada116d94d32538dcb416",
+      "bytes": 1493
+    },
+    {
+      "path": "scripts/g9r-november-recipe-production-ui-hold-contract.mjs",
+      "invocations": [
+        {
+          "workflow": ".github/workflows/regression-gate.yml",
+          "line": 915
+        }
+      ],
+      "blob": "97c25a96f92327d83a76df46b95f313ee2b9f9e3",
+      "bytes": 2613
+    },
+    {
+      "path": "scripts/g9r-november-recipe-hold-source-bound-ui.mjs",
+      "invocations": [
+        {
+          "workflow": ".github/workflows/regression-gate.yml",
+          "line": 919
+        }
+      ],
+      "blob": "39db43de573dacd0ea32e946c5dafc273c3b3aaf",
+      "bytes": 2081
+    },
+    {
+      "path": "scripts/g265-public-event-refresh-production-native-admission.mjs",
+      "invocations": [
+        {
+          "workflow": ".github/workflows/regression-gate.yml",
+          "line": 923
+        }
+      ],
+      "blob": "83de97ec2f287d3d662a31203cdb6bde19540aff",
+      "bytes": 1255
+    },
+    {
+      "path": "scripts/ci-data1d1-ocr-regression.mjs",
+      "invocations": [
+        {
+          "workflow": ".github/workflows/screenshot-pipeline-regression.yml",
+          "line": 27
+        }
+      ],
+      "blob": "50af020a426dd0855bcca860990cce3135ec6033",
+      "bytes": 1564
+    },
+    {
+      "path": "scripts/ci-data1d1-workflow-consolidation-contract.mjs",
+      "invocations": [
+        {
+          "workflow": ".github/workflows/screenshot-pipeline-regression.yml",
+          "line": 29
+        }
+      ],
+      "blob": "ce15d9fea87d3bf25ad435e70483f3b85beb0d34",
+      "bytes": 2838
+    },
+    {
+      "path": "scripts/ci-g13-workflow-consolidation-contract.mjs",
+      "invocations": [
+        {
+          "workflow": ".github/workflows/screenshot-pipeline-regression.yml",
+          "line": 42
+        }
+      ],
+      "blob": "2f6ed39f72458a72242d1769d8c0af406dc874ce",
+      "bytes": 3448
+    },
+    {
+      "path": "scripts/ci-g13-ocr-ai-regression.mjs",
+      "invocations": [
+        {
+          "workflow": ".github/workflows/screenshot-pipeline-regression.yml",
+          "line": 45
+        },
+        {
+          "workflow": ".github/workflows/screenshot-pipeline-regression.yml",
+          "line": 48
+        }
+      ],
+      "blob": "ec78b29063f0adbe8c5c3b854d6997120156e773",
+      "bytes": 6277
+    },
+    {
+      "path": "scripts/uc-img-root-contract.mjs",
+      "invocations": [
+        {
+          "workflow": ".github/workflows/screenshot-pipeline-regression.yml",
+          "line": 68
+        }
+      ],
+      "blob": "addbec4bdf2ad769378dc90e60e1d384860babad",
+      "bytes": 6593
+    },
+    {
+      "path": "scripts/v04131-data-preservation-contract.mjs",
+      "invocations": [
+        {
+          "workflow": ".github/workflows/screenshot-pipeline-regression.yml",
+          "line": 70
+        },
+        {
+          "workflow": ".github/workflows/tech2d-android-import-regression.yml",
+          "line": 32
+        }
+      ],
+      "blob": "0a643b1cebbe259488f20b534267652c338e173c",
+      "bytes": 6025
+    },
+    {
+      "path": "scripts/v04132-pot-authority-recipe78-contract.mjs",
+      "invocations": [
+        {
+          "workflow": ".github/workflows/screenshot-pipeline-regression.yml",
+          "line": 72
+        }
+      ],
+      "blob": "f27a5af8a0b695348ae461b27812b9288393592b",
+      "bytes": 12298
+    },
+    {
+      "path": "scripts/v04133-shared-gemini-transport-diagnostic-contract.mjs",
+      "invocations": [
+        {
+          "workflow": ".github/workflows/screenshot-pipeline-regression.yml",
+          "line": 74
+        }
+      ],
+      "blob": "7f80cec4f4589f29936679a0773a2a7d9f9cb39d",
+      "bytes": 9149
+    },
+    {
+      "path": "scripts/v04134-recipe-pot-scenario-contract.mjs",
+      "invocations": [
+        {
+          "workflow": ".github/workflows/screenshot-pipeline-regression.yml",
+          "line": 76
+        }
+      ],
+      "blob": "3fba70790a8816af4a894c71b1423ba9ad3d3bef",
+      "bytes": 3468
+    },
+    {
+      "path": "scripts/v04135-account-capacity-apply-not-null-contract.mjs",
+      "invocations": [
+        {
+          "workflow": ".github/workflows/screenshot-pipeline-regression.yml",
+          "line": 78
+        }
+      ],
+      "blob": "4615a59d0d6fd558b300ed27ff7dfa5012687f3f",
+      "bytes": 6426
+    },
+    {
+      "path": "scripts/v04136-pot-manual-authority-alignment-contract.mjs",
+      "invocations": [
+        {
+          "workflow": ".github/workflows/screenshot-pipeline-regression.yml",
+          "line": 80
+        }
+      ],
+      "blob": "44776b5efac1204f37276a7cf2833c044790a017",
+      "bytes": 4277
+    },
+    {
+      "path": "scripts/uc-img-a-contract.mjs",
+      "invocations": [
+        {
+          "workflow": ".github/workflows/screenshot-pipeline-regression.yml",
+          "line": 82
+        }
+      ],
+      "blob": "561ac837f8470fffba7767e6e3cc093622eaced8",
+      "bytes": 12367
+    },
+    {
+      "path": "scripts/ci-uc-img-a-weekly-berry-visual-authority-regression.mjs",
+      "invocations": [
+        {
+          "workflow": ".github/workflows/screenshot-pipeline-regression.yml",
+          "line": 84
+        }
+      ],
+      "blob": "96d56a801a093457dc30f7fa1e668f116fe5bc69",
+      "bytes": 13075
+    },
+    {
+      "path": "scripts/uc-img-internal-gemini-contract.mjs",
+      "invocations": [
+        {
+          "workflow": ".github/workflows/screenshot-pipeline-regression.yml",
+          "line": 86
+        }
+      ],
+      "blob": "8145d7e7a71c9d252cb2249d8a61ae2f0c950eb5",
+      "bytes": 15517
+    },
+    {
+      "path": "scripts/uc-img-ingredient-key-contract.mjs",
+      "invocations": [
+        {
+          "workflow": ".github/workflows/screenshot-pipeline-regression.yml",
+          "line": 88
+        }
+      ],
+      "blob": "168672e64e991baddfc4398ca94e999463b7c32b",
+      "bytes": 2215
+    },
+    {
+      "path": "scripts/public-master-recognition-contract.mjs",
+      "invocations": [
+        {
+          "workflow": ".github/workflows/screenshot-pipeline-regression.yml",
+          "line": 90
+        }
+      ],
+      "blob": "c7a81fe539cfa76f3f489e95634002dcd1321e71",
+      "bytes": 12889
+    },
+    {
+      "path": "scripts/v04111-uc-img-session-timestamp-contract.mjs",
+      "invocations": [
+        {
+          "workflow": ".github/workflows/screenshot-pipeline-regression.yml",
+          "line": 92
+        }
+      ],
+      "blob": "fc127089ddf36c46ee9c6f7a3a0de3b96a6ed514",
+      "bytes": 7007
+    },
+    {
+      "path": "scripts/v04112-android-eager-image-bytes-contract.mjs",
+      "invocations": [
+        {
+          "workflow": ".github/workflows/screenshot-pipeline-regression.yml",
+          "line": 94
+        }
+      ],
+      "blob": "b6abeb1ce8524529f4d67df21ec9f6d64d581de3",
+      "bytes": 5996
+    },
+    {
+      "path": "scripts/v04113-weekly-recipe-semantic-safety-contract.mjs",
+      "invocations": [
+        {
+          "workflow": ".github/workflows/screenshot-pipeline-regression.yml",
+          "line": 96
+        }
+      ],
+      "blob": "f04968a89f78d46bb682dc211aaef4fb295890fa",
+      "bytes": 9264
+    },
+    {
+      "path": "scripts/v04114-recipe-zh-tw-diagnostic-export-contract.mjs",
+      "invocations": [
+        {
+          "workflow": ".github/workflows/screenshot-pipeline-regression.yml",
+          "line": 98
+        }
+      ],
+      "blob": "2192a8dbb37da3d891115e04bc473d05c58a20b6",
+      "bytes": 13438
+    },
+    {
+      "path": "scripts/ci-p6a-ucimg-wrapper-parity-contract.mjs",
+      "invocations": [
+        {
+          "workflow": ".github/workflows/screenshot-pipeline-regression.yml",
+          "line": 102
+        }
+      ],
+      "blob": "b038cacb36f441db9033839699a9c240649fbf72",
+      "bytes": 5186
+    },
+    {
+      "path": "scripts/ci-p6b-screenshot-pipeline-parity-contract.mjs",
+      "invocations": [
+        {
+          "workflow": ".github/workflows/screenshot-pipeline-regression.yml",
+          "line": 104
+        }
+      ],
+      "blob": "8aa44b31b6dbadfe4b18dbd2bbbd17b3b3480e68",
+      "bytes": 4979
+    },
+    {
+      "path": "scripts/v04132-release-contract.mjs",
+      "invocations": [
+        {
+          "workflow": ".github/workflows/screenshot-pipeline-regression.yml",
+          "line": 108
+        }
+      ],
+      "blob": "6222a95bc88b4ec7634a5559aa9b017b08b3ef3b",
+      "bytes": 8781
+    },
+    {
+      "path": "scripts/v04131-release-contract.mjs",
+      "invocations": [
+        {
+          "workflow": ".github/workflows/screenshot-pipeline-regression.yml",
+          "line": 109
+        }
+      ],
+      "blob": "9e23b15edb074b21e59b95472d4457a3155b96c1",
+      "bytes": 5974
+    },
+    {
+      "path": "scripts/v04114-release-contract.mjs",
+      "invocations": [
+        {
+          "workflow": ".github/workflows/screenshot-pipeline-regression.yml",
+          "line": 111
+        }
+      ],
+      "blob": "5052c7d5872e034e7333e00f5830924274099319",
+      "bytes": 8292
+    },
+    {
+      "path": "scripts/v04113-release-contract.mjs",
+      "invocations": [
+        {
+          "workflow": ".github/workflows/screenshot-pipeline-regression.yml",
+          "line": 112
+        }
+      ],
+      "blob": "1eb097e689829eb69b4aea4a9444137c27e57bef",
+      "bytes": 5781
+    },
+    {
+      "path": "scripts/v04112-release-contract.mjs",
+      "invocations": [
+        {
+          "workflow": ".github/workflows/screenshot-pipeline-regression.yml",
+          "line": 113
+        }
+      ],
+      "blob": "f0005f74312facc6036736dc08fd776f09751040",
+      "bytes": 7307
+    },
+    {
+      "path": "scripts/v04111-release-contract.mjs",
+      "invocations": [
+        {
+          "workflow": ".github/workflows/screenshot-pipeline-regression.yml",
+          "line": 114
+        }
+      ],
+      "blob": "d079b6d5b6d02702ffa312428ce68ad7fbbe6727",
+      "bytes": 10198
+    },
+    {
+      "path": "scripts/v0411-release-contract.mjs",
+      "invocations": [
+        {
+          "workflow": ".github/workflows/screenshot-pipeline-regression.yml",
+          "line": 115
+        }
+      ],
+      "blob": "5536698b2d4c244d8aaaa708acf46234412f275f",
+      "bytes": 13741
+    },
+    {
+      "path": "scripts/v04103-release-contract.mjs",
+      "invocations": [
+        {
+          "workflow": ".github/workflows/screenshot-pipeline-regression.yml",
+          "line": 116
+        }
+      ],
+      "blob": "71c85f824815546ba020bf2e3e81a7fb6f35edcb",
+      "bytes": 4339
+    },
+    {
+      "path": "scripts/v04102-release-contract.mjs",
+      "invocations": [
+        {
+          "workflow": ".github/workflows/screenshot-pipeline-regression.yml",
+          "line": 117
+        }
+      ],
+      "blob": "1db39c6c792a9f49d1389d90b48333ee0df4b9ad",
+      "bytes": 8579
+    },
+    {
+      "path": "scripts/v04101-release-contract.mjs",
+      "invocations": [
+        {
+          "workflow": ".github/workflows/screenshot-pipeline-regression.yml",
+          "line": 118
+        }
+      ],
+      "blob": "a875b8f6613fca8e9f6d5fb636275767f70bd7b9",
+      "bytes": 4212
+    },
+    {
+      "path": "scripts/v0410-release-contract.mjs",
+      "invocations": [
+        {
+          "workflow": ".github/workflows/screenshot-pipeline-regression.yml",
+          "line": 119
+        }
+      ],
+      "blob": "b92d45a1cbfce1ce41681b6373c6a6db45883ba0",
+      "bytes": 6473
+    },
+    {
+      "path": "scripts/v0491-release-contract.mjs",
+      "invocations": [
+        {
+          "workflow": ".github/workflows/screenshot-pipeline-regression.yml",
+          "line": 120
+        }
+      ],
+      "blob": "49b5dfc5c18ff5738b9b45cdf7dc253fceddebdf",
+      "bytes": 5607
+    },
+    {
+      "path": "scripts/war3c-external-strategy-analysis-pack-contract.mjs",
+      "invocations": [
+        {
+          "workflow": ".github/workflows/screenshot-pipeline-regression.yml",
+          "line": 121
+        }
+      ],
+      "blob": "9acf26158086ee74e166620790c6b118f2ae884d",
+      "bytes": 17317
+    },
+    {
+      "path": "scripts/v0485-release-contract.mjs",
+      "invocations": [
+        {
+          "workflow": ".github/workflows/screenshot-pipeline-regression.yml",
+          "line": 122
+        }
+      ],
+      "blob": "6c58610098f0e814cccace1753ddac8531655a92",
+      "bytes": 5954
+    },
+    {
+      "path": "scripts/tech2d-android-import-regression.mjs",
+      "invocations": [
+        {
+          "workflow": ".github/workflows/tech2d-android-import-regression.yml",
+          "line": 30
+        }
+      ],
+      "blob": "09092b9facf9cbc3b1e774b2eb01459337d7cead",
+      "bytes": 2102
+    },
+    {
+      "path": "scripts/ci-war-room-regression.mjs",
+      "invocations": [
+        {
+          "workflow": ".github/workflows/war-room-regression.yml",
+          "line": 83
+        }
+      ],
+      "blob": "8aadf035fa9d09b1cb51ec03647e0df8dd936614",
+      "bytes": 5458
+    },
+    {
+      "path": "scripts/ci-war-room-workflow-consolidation-contract.mjs",
+      "invocations": [
+        {
+          "workflow": ".github/workflows/war-room-regression.yml",
+          "line": 85
+        }
+      ],
+      "blob": "7d8982aca99020ab8617a46695fd8cf79e5ceb3f",
+      "bytes": 5023
+    }
+  ],
+  "limitations": "Only previously located direct command occurrences; shell variable, indirect imports, dynamically invoked commands and external readers not fully enumerated."
+}
