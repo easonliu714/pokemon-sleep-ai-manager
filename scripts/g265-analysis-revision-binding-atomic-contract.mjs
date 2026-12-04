@@ -243,28 +243,41 @@ try {
   const applyBody=applySource.slice(applySource.indexOf('let applyInFlight=false;'),applySource.indexOf('\nfunction activateGroup('));
   const probeApply=new Function('phase','mode',[
     "let currentRevision={analysis_id:'A',source_image_ref:'image-A',revision_no:1},currentGroupId='group-A';",
-    "const calls=[],status={},rows=()=>[],root={querySelector:s=>s==='#analysisConfirmationStatus'?status:s.includes('checked')?{value:mode}:{value:''}};",
+    "const calls=[],admission=[],status={},rows=()=>{admission.push('READ');return []},root={querySelector:s=>s==='#analysisConfirmationStatus'?status:s.includes('checked')?{value:mode}:{value:''}};",
     "const ensureRoot=()=>root,readDraft=()=>({species:'Pikachu',ingredients:[],subskills:[]}),makeId=()=> 'new-id',patchValue=(v,b)=>v??b??null;",
-    "const run=(sql,args)=>calls.push({sql,args}),switchGroup=()=>{currentRevision={analysis_id:'B',source_image_ref:'image-B',revision_no:2};currentGroupId='group-B'};",
-    "let hold=phase==='reconciliation';const snapshot=async()=>{if(phase==='snapshot')switchGroup();if(phase==='mutate')currentRevision.analysis_id='B';if(phase==='reconciliation_after_snapshot')hold=true},begin=()=>calls.push('BEGIN'),commit=()=>calls.push('COMMIT'),persist=async()=>{calls.push('ACK');if(phase==='ack')switchGroup()},rollback=()=>calls.push('ROLLBACK');",
+    "let activeLease=null,window=false,privileged=false,uncertain=false,hold=phase==='reconciliation';const lease={};const beginSqliteExclusiveWriteWindow=()=>{window=true;admission.push('WINDOW');return ({uncertainOutcome})=>{window=false;uncertain=uncertainOutcome;admission.push('CLOSE')}};",
+    "const withPrimarySqliteMutationLock=async fn=>{admission.push('LEASE');if(phase==='deny')throw Error('DENIED');activeLease=lease;try{if(phase==='lock_drift')switchGroup();return await fn(lease)}finally{activeLease=null}},withSqliteCoordinatedMutation=fn=>{privileged=true;try{return fn()}finally{privileged=false}};",
+    "const requireSQL=()=>{if(!activeLease||!window||!privileged)throw Error('SQL_WITHOUT_ADMISSION')};",
+    "const run=(sql,args)=>{requireSQL();calls.push({sql,args});if(sql==='ROLLBACK'&&phase==='rollback_fail')throw Error('ROLLBACK_FAILED');if(/INSERT.*pokemon_history|INSERT OR REPLACE INTO pokemon_analysis_observation/.test(sql)&&['sql_fail','rollback_fail'].includes(phase))throw Error('SQL_FAILED')},switchGroup=()=>{currentRevision={analysis_id:'B',source_image_ref:'image-B',revision_no:2};currentGroupId='group-B'};",
+    "const snapshot=async()=>{if(!activeLease||!window)throw Error('SNAPSHOT_WITHOUT_ADMISSION');admission.push('SNAPSHOT');if(phase==='snapshot')switchGroup();if(phase==='mutate')currentRevision.analysis_id='B';if(phase==='reconciliation_after_snapshot')hold=true},begin=()=>{requireSQL();calls.push('BEGIN')},commit=()=>{requireSQL();calls.push('COMMIT')},persist=async options=>{requireSQL();if(options?.primaryMutationLease!==lease)throw Error('ACK_WITHOUT_EXACT_LEASE');calls.push('ACK');if(phase==='ack_loss')throw Error('ACK_LOST');if(phase==='ack')switchGroup()},rollback=()=>calls.push('LEGACY_ROLLBACK');",
     "const sealConfirmation=()=>calls.push('SEAL'),dispatchConfirmationTerminal=(reason,detail)=>calls.push({reason,detail}),canonical=()=>null,meaningful=v=>v!=null&&v!=='',trace=()=>{};",
     "const globalThis={PokemonSleepManualSaveAuthorityPromotionV042742:{getReconciliationHold:()=>hold?{status:'MANUAL_SAVE_RECONCILIATION_REQUIRED'}:null},dispatchEvent:e=>calls.push(e.detail)},CustomEvent=class{constructor(type,{detail}){this.detail=detail}};",
     applyBody,
-    "return applyConfirmed().then(()=>({calls,status}));"
+    "return applyConfirmed().then(()=>({calls,status,admission,uncertain,window}));"
   ].join('\n'));
   for(const mode of ['hold','new']){
-    for(const phase of ['snapshot','mutate','reconciliation','reconciliation_after_snapshot']){const stale=await probeApply(phase,mode);assert.deepEqual(stale.calls,[],'changed or unresolved group/receipt before SQL must never write or terminate');}
-    const normal=await probeApply('none',mode);
-    const late=await probeApply('ack',mode);
+    for(const phase of ['deny','lock_drift','snapshot','mutate','reconciliation','reconciliation_after_snapshot']){
+      const stale=await probeApply(phase,mode);assert.deepEqual(stale.calls,[],'changed or unresolved group/receipt before SQL must never write or terminate');
+      assert.equal(stale.window,false);if(['deny','lock_drift','reconciliation'].includes(phase))assert.ok(!stale.admission.includes('SNAPSHOT'));
+    }
+    const normal=await probeApply('none',mode),late=await probeApply('ack',mode);
     for(const result of [normal,late]){
+      assert.deepEqual(result.admission.slice(0,3),['WINDOW','LEASE','SNAPSHOT']);
       const observation=result.calls.find(x=>x?.sql?.includes('pokemon_analysis_observation'));
       assert.equal(observation?.args[0],'obs:A:1');assert.equal(observation?.args[3],'image-A');assert.equal(observation?.args[4],'A');
       assert.equal(result.calls.find(x=>x?.reason)?.detail.group_id,'group-A');
       assert.equal(result.calls.find(x=>x?.reason)?.detail.analysis_id,'A');
-      assert.equal(result.calls.filter(x=>x==='ACK').length,1);
+      assert.equal(result.calls.filter(x=>x==='ACK').length,1);assert.equal(result.uncertain,false);assert.equal(result.window,false);
     }
     assert.ok(normal.calls.includes('SEAL'));assert.ok(!late.calls.includes('SEAL'),'late ACK must not seal another review');
+    for(const phase of ['sql_fail','rollback_fail','ack_loss']){
+      const failed=await probeApply(phase,mode);assert.ok(!failed.calls.some(x=>x?.reason));assert.ok(!failed.calls.includes('SEAL'));assert.equal(failed.window,false);
+      assert.equal(failed.uncertain,phase!=='sql_fail');
+      assert.equal(failed.calls.filter(x=>x?.sql==='ROLLBACK').length,phase==='ack_loss'?0:1);
+      assert.equal(failed.calls.filter(x=>x==='ACK').length,phase==='ack_loss'?1:0);
+    }
   }
+  console.log('PASS_G265_CONFIRMATION_PRODUCTION_PRIMARY_LEASE_ROLLBACK_ACK_GUARD');
   const terminalBody=coreSource.slice(coreSource.indexOf('function closeTerminalGroup('),coreSource.indexOf("\nglobalThis.addEventListener('pokemon-sleep:analysis-confirmation-terminal'"));
   const probeTerminal=new Function("id",[
     "let activeGroupId='B';const groups=new Map([['A',{status:'pending'}],['B',{status:'pending'}]]),nowIso=()=> 'now',trace=()=>{},publishNavigation=()=>{},closeActiveGroup=()=>{groups.get(activeGroupId).status='closed'};",
