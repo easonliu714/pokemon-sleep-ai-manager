@@ -1,0 +1,753 @@
+{
+  "schema": "pokemon-sleep-gov02-downstream-reader-scan/v1",
+  "status": "NON_AUTHORITATIVE_PARTIAL",
+  "ref": "ed6e1f2d86ebad1495acf291cb1cace9544d53ab",
+  "prior_inventory_ref": "ea83a6fa7624c2f7cc52e6d523f01b7a4364ff5e",
+  "inventory_blob": "29f41a8eff5800f977fa9658d577411ed79d0264",
+  "prior_scan_blob": "aa68103245989b19abb3a2abb6fcb674834d1ff8",
+  "governance_parent": "a6f5b55b88db30651e7f0cc787065e39f064f3fd",
+  "scope": "Next 12 unscanned unchanged inventory scripts, previously omitted indirect run_native weekly fixture, new direct synthetic script. Exact blob checks; literal/possible indirect readers, not transitive proof.",
+  "inventory_delta": {
+    "added": [
+      {
+        "path": "scripts/g265-weekly-context-production-native-durable.mjs",
+        "blob": "87a72ce6ff250821bc7132b476167e376562c67d",
+        "workflow": ".github/workflows/regression-gate.yml",
+        "reason": "existing shell run_native indirect invocation not present in 337 direct inventory"
+      },
+      {
+        "path": "scripts/g265-public-event-master-store-await-isolation.mjs",
+        "blob": "f1edb8729fa70dc66ca611c9d4f7408641316722",
+        "workflow": ".github/workflows/regression-gate.yml",
+        "reason": "new direct invocation"
+      }
+    ],
+    "previous_total": 337,
+    "candidate_total": 339
+  },
+  "results": [
+    {
+      "path": "scripts/ci-p8-safety-boundary-parity-contract.mjs",
+      "sha": "ef135b8098bca602e9439b73a65c412868b121ff",
+      "chars": 8663,
+      "verified": true,
+      "exact_canonical_mentions": [],
+      "possible_indirect_readers": [
+        {
+          "line": 38,
+          "text": "const read=path=>fs.readFileSync(path,'utf8');"
+        },
+        {
+          "line": 135,
+          "text": "const actual=fs.readdirSync(WORKFLOW_DIR).filter(name=>/\\.ya?ml$/i.test(name));"
+        }
+      ],
+      "imports": [
+        {
+          "line": 1,
+          "text": "import assert from 'node:assert/strict';"
+        },
+        {
+          "line": 2,
+          "text": "import fs from 'node:fs';"
+        }
+      ]
+    },
+    {
+      "path": "scripts/g9r-official-event-feed-contract.mjs",
+      "sha": "4775b08e4785c9fe287d021ea29ff6eab0032035",
+      "chars": 30830,
+      "verified": true,
+      "exact_canonical_mentions": [],
+      "possible_indirect_readers": [
+        {
+          "line": 5,
+          "text": "import {readFileSync} from 'node:fs';"
+        },
+        {
+          "line": 15,
+          "text": "const raw=readFileSync('assets/data/public-event-master.json','utf8');"
+        },
+        {
+          "line": 16,
+          "text": "const manifest=validatePublicEventManifest(JSON.parse(readFileSync('assets/data/public-event-master-manifest.json','utf8')));"
+        },
+        {
+          "line": 130,
+          "text": "assert.equal(readFileSync('assets/js/version-authority.js','utf8').includes(\"app_version: 'v0.4.27.55.3.3.23'\"),true);"
+        },
+        {
+          "line": 161,
+          "text": "const version=readFileSync('assets/js/version-authority.js','utf8');"
+        },
+        {
+          "line": 169,
+          "text": "const sw=readFileSync('service-worker.js','utf8');"
+        },
+        {
+          "line": 174,
+          "text": "const boot=readFileSync('assets/js/public-event-master-bootstrap.js','utf8');"
+        },
+        {
+          "line": 319,
+          "text": "const manifestBefore=readFileSync('assets/data/public-event-master-manifest.json','utf8');"
+        },
+        {
+          "line": 320,
+          "text": "const rawBefore=readFileSync('assets/data/public-event-master.json','utf8');"
+        },
+        {
+          "line": 331,
+          "text": "assert.equal(readFileSync('assets/data/public-event-master-manifest.json','utf8'),manifestBefore);"
+        },
+        {
+          "line": 332,
+          "text": "assert.equal(readFileSync('assets/data/public-event-master.json','utf8'),rawBefore);"
+        },
+        {
+          "line": 392,
+          "text": "assert.equal(readFileSync('assets/data/public-event-master.json','utf8'),rawBefore);"
+        },
+        {
+          "line": 393,
+          "text": "assert.equal(readFileSync('assets/data/public-event-master-manifest.json','utf8'),manifestBefore);"
+        },
+        {
+          "line": 450,
+          "text": "assert.equal(readFileSync('assets/data/public-event-master.json','utf8'),raw,'immutable master content');"
+        },
+        {
+          "line": 454,
+          "text": "await import('./g9r-public-event-refresh-lastgood-contract.mjs');"
+        }
+      ],
+      "imports": [
+        {
+          "line": 1,
+          "text": "import assert from 'node:assert/strict';"
+        },
+        {
+          "line": 2,
+          "text": "import {validateNovemberPublishedEvent} from './g9r-november-data-only-admission-contract.mjs';"
+        },
+        {
+          "line": 3,
+          "text": "import {discoverOfficialNoticeUrls,parseVerifiedGrowthNotice,discoverAndStage,verifyG9RDataOnlyRelease} from './g9r-official-event-source-refresh.mjs';"
+        },
+        {
+          "line": 4,
+          "text": "import {createHash} from 'node:crypto';"
+        },
+        {
+          "line": 5,
+          "text": "import {readFileSync} from 'node:fs';"
+        },
+        {
+          "line": 6,
+          "text": "import {canonicalPublicCampForProjection} from '../assets/js/public-camp-alias-authority.js';"
+        },
+        {
+          "line": 7,
+          "text": "import {resolveCampFavoriteBerries} from '../assets/js/public-camp-berry-master.js';"
+        },
+        {
+          "line": 8,
+          "text": "import {"
+        }
+      ]
+    },
+    {
+      "path": "scripts/g9r-november-official-notice-strict-contract.mjs",
+      "sha": "b54502e8fcc7d3c22b288e3052b4fd27f72831a2",
+      "chars": 36996,
+      "verified": true,
+      "exact_canonical_mentions": [],
+      "possible_indirect_readers": [],
+      "imports": [
+        {
+          "line": 1,
+          "text": "import assert from 'node:assert/strict';"
+        },
+        {
+          "line": 2,
+          "text": "import {assertOfficialArticleHeading} from './g9r-official-article-heading-guard.mjs';"
+        },
+        {
+          "line": 3,
+          "text": "import {"
+        },
+        {
+          "line": 8,
+          "text": "import {"
+        }
+      ]
+    },
+    {
+      "path": "scripts/g9r-official-live-source-provenance.mjs",
+      "sha": "ff9af65b30a66334e4dea5c0cf67b50d37882e82",
+      "chars": 12479,
+      "verified": true,
+      "exact_canonical_mentions": [],
+      "possible_indirect_readers": [],
+      "imports": [
+        {
+          "line": 4,
+          "text": "import assert from 'node:assert/strict';"
+        },
+        {
+          "line": 5,
+          "text": "import {createHash} from 'node:crypto';"
+        },
+        {
+          "line": 6,
+          "text": "import {pathToFileURL} from 'node:url';"
+        },
+        {
+          "line": 7,
+          "text": "import {assertOfficialArticleHeading,decodeOfficialVisibleEntities} from './g9r-official-article-heading-guard.mjs';"
+        },
+        {
+          "line": 8,
+          "text": "import {visibleOfficialHtml} from './g9r-official-event-source-refresh.mjs';"
+        }
+      ]
+    },
+    {
+      "path": "scripts/g9r-banquet-preview-source-contract.mjs",
+      "sha": "4faea110c16bbd188feebf408fdc52dd618fabdc",
+      "chars": 15223,
+      "verified": true,
+      "exact_canonical_mentions": [],
+      "possible_indirect_readers": [
+        {
+          "line": 229,
+          "text": "      const response=await fetch(BANQUET_PREVIEW_URL,{redirect:'error',signal:AbortSignal.timeout(12000)});"
+        }
+      ],
+      "imports": [
+        {
+          "line": 4,
+          "text": "import assert from 'node:assert/strict';"
+        },
+        {
+          "line": 5,
+          "text": "import {pathToFileURL} from 'node:url';"
+        },
+        {
+          "line": 6,
+          "text": "import {summarizeOfficialLiveResponse} from './g9r-official-live-source-provenance.mjs';"
+        },
+        {
+          "line": 7,
+          "text": "import {assertOfficialArticleHeading,decodeOfficialVisibleEntities} from './g9r-official-article-heading-guard.mjs';"
+        },
+        {
+          "line": 8,
+          "text": "import {visibleOfficialHtml} from './g9r-official-event-source-refresh.mjs';"
+        }
+      ]
+    },
+    {
+      "path": "scripts/g9r-banquet-detailed-source-contract.mjs",
+      "sha": "8f7d734aa233b58b06aea2e146bde463c8ab6f3e",
+      "chars": 20412,
+      "verified": true,
+      "exact_canonical_mentions": [],
+      "possible_indirect_readers": [
+        {
+          "line": 343,
+          "text": "    response=await fetch(BANQUET_DETAIL_URL,{redirect:'error',headers:{accept:'text/html'},"
+        }
+      ],
+      "imports": [
+        {
+          "line": 4,
+          "text": "import assert from 'node:assert/strict';"
+        },
+        {
+          "line": 5,
+          "text": "import {pathToFileURL} from 'node:url';"
+        },
+        {
+          "line": 6,
+          "text": "import {assertOfficialArticleHeading,decodeOfficialVisibleEntities} from './g9r-official-article-heading-guard.mjs';"
+        },
+        {
+          "line": 7,
+          "text": "import {summarizeOfficialLiveResponse} from './g9r-official-live-source-provenance.mjs';"
+        },
+        {
+          "line": 8,
+          "text": "import {visibleOfficialHtml} from './g9r-official-event-source-refresh.mjs';"
+        },
+        {
+          "line": 9,
+          "text": "import {auditBanquetPreview,BANQUET_PREVIEW_FIXTURE,BANQUET_PREVIEW_URL} from './g9r-banquet-preview-source-contract.mjs';"
+        }
+      ]
+    },
+    {
+      "path": "scripts/g9r-november-live-source-replay-contract.mjs",
+      "sha": "9a7e3fb7da57ca7284514c3f2ea7da849ee7772e",
+      "chars": 11882,
+      "verified": true,
+      "exact_canonical_mentions": [],
+      "possible_indirect_readers": [
+        {
+          "line": 6,
+          "text": "import {readFileSync} from 'node:fs';"
+        },
+        {
+          "line": 36,
+          "text": "  payloadText=readFileSync(PAYLOAD,'utf8'),"
+        },
+        {
+          "line": 37,
+          "text": "  manifestText=readFileSync(MANIFEST,'utf8'),"
+        },
+        {
+          "line": 121,
+          "text": "  const workflow=readFileSync(new URL('../.github/workflows/data-boundary-regression.yml',import.meta.url),'utf8');"
+        },
+        {
+          "line": 142,
+          "text": "  const originalPayload=readFileSync(PAYLOAD,'utf8');"
+        },
+        {
+          "line": 143,
+          "text": "  const originalManifest=readFileSync(MANIFEST,'utf8');"
+        },
+        {
+          "line": 196,
+          "text": "  assert.equal(readFileSync(PAYLOAD,'utf8'),originalPayload,'No Master mutation');"
+        },
+        {
+          "line": 197,
+          "text": "  assert.equal(readFileSync(MANIFEST,'utf8'),originalManifest,'No manifest mutation');"
+        }
+      ],
+      "imports": [
+        {
+          "line": 4,
+          "text": "import assert from 'node:assert/strict';"
+        },
+        {
+          "line": 5,
+          "text": "import {createHash} from 'node:crypto';"
+        },
+        {
+          "line": 6,
+          "text": "import {readFileSync} from 'node:fs';"
+        },
+        {
+          "line": 7,
+          "text": "import {pathToFileURL} from 'node:url';"
+        },
+        {
+          "line": 8,
+          "text": "import {"
+        },
+        {
+          "line": 11,
+          "text": "import {"
+        },
+        {
+          "line": 14,
+          "text": "import {validateNovemberPublishedEvent} from './g9r-november-data-only-admission-contract.mjs';"
+        },
+        {
+          "line": 15,
+          "text": "import {moonHtml,prepHtml} from './g9r-november-official-notice-strict-contract.mjs';"
+        },
+        {
+          "line": 16,
+          "text": "import {summarizeOfficialLiveResponse} from './g9r-official-live-source-provenance.mjs';"
+        }
+      ]
+    },
+    {
+      "path": "scripts/g9r-november-data-only-admission-contract.mjs",
+      "sha": "12c3a8da81ffbbd764d1b26c3abed58855639a43",
+      "chars": 10983,
+      "verified": true,
+      "exact_canonical_mentions": [],
+      "possible_indirect_readers": [
+        {
+          "line": 5,
+          "text": "import {readFileSync} from 'node:fs';"
+        },
+        {
+          "line": 118,
+          "text": "  const beforePayloadText=readFileSync('assets/data/public-event-master.json','utf8');"
+        },
+        {
+          "line": 119,
+          "text": "  const beforeManifestText=readFileSync('assets/data/public-event-master-manifest.json','utf8');"
+        }
+      ],
+      "imports": [
+        {
+          "line": 3,
+          "text": "import assert from 'node:assert/strict';"
+        },
+        {
+          "line": 4,
+          "text": "import {createHash} from 'node:crypto';"
+        },
+        {
+          "line": 5,
+          "text": "import {readFileSync} from 'node:fs';"
+        },
+        {
+          "line": 6,
+          "text": "import {validatePublicEventManifest,validatePublicEventPayload,resolvePublicEventProjection} from '../assets/js/public-event-master-contract.js';"
+        },
+        {
+          "line": 7,
+          "text": "import {parseVerifiedNovemberOfficialNotice,NOVEMBER_OFFICIAL_NOTICE_URLS} from './g9r-november-official-notice-strict-parser.mjs';"
+        },
+        {
+          "line": 8,
+          "text": "import {moonHtml,prepHtml} from './g9r-november-official-notice-strict-contract.mjs';"
+        }
+      ]
+    },
+    {
+      "path": "scripts/g9r-november-published-data-only-contract.mjs",
+      "sha": "ff56ec83f19c54c3324c17c1120e9f09cdf36b67",
+      "chars": 3752,
+      "verified": true,
+      "exact_canonical_mentions": [],
+      "possible_indirect_readers": [
+        {
+          "line": 4,
+          "text": "import {readFileSync} from 'node:fs';"
+        },
+        {
+          "line": 12,
+          "text": "const payloadText=readFileSync('assets/data/public-event-master.json','utf8');"
+        },
+        {
+          "line": 13,
+          "text": "const manifestText=readFileSync('assets/data/public-event-master-manifest.json','utf8');"
+        },
+        {
+          "line": 52,
+          "text": "await import('./g9r-november-live-source-replay-contract.mjs');"
+        }
+      ],
+      "imports": [
+        {
+          "line": 3,
+          "text": "import assert from 'node:assert/strict';"
+        },
+        {
+          "line": 4,
+          "text": "import {readFileSync} from 'node:fs';"
+        },
+        {
+          "line": 5,
+          "text": "import {createHash} from 'node:crypto';"
+        },
+        {
+          "line": 6,
+          "text": "import {validatePublicEventManifest,validatePublicEventPayload} from '../assets/js/public-event-master-contract.js';"
+        },
+        {
+          "line": 7,
+          "text": "import {parseVerifiedNovemberOfficialNotice,NOVEMBER_OFFICIAL_NOTICE_URLS} from './g9r-november-official-notice-strict-parser.mjs';"
+        },
+        {
+          "line": 8,
+          "text": "import {moonHtml,prepHtml} from './g9r-november-official-notice-strict-contract.mjs';"
+        },
+        {
+          "line": 9,
+          "text": "import {verifyNovemberDataOnlyRelease} from './g9r-november-data-only-admission-contract.mjs';"
+        }
+      ]
+    },
+    {
+      "path": "scripts/g9r-banquet-live-official-master-contract.mjs",
+      "sha": "db89069093c17c3b9a8453740d6529c53c836422",
+      "chars": 4524,
+      "verified": true,
+      "exact_canonical_mentions": [],
+      "possible_indirect_readers": [
+        {
+          "line": 4,
+          "text": "import {readFileSync} from 'node:fs';"
+        },
+        {
+          "line": 17,
+          "text": "const raw=readFileSync('assets/data/public-event-master.json','utf8');"
+        },
+        {
+          "line": 18,
+          "text": "const manifest=validatePublicEventManifest(JSON.parse(readFileSync('assets/data/public-event-master-manifest.json','utf8')));"
+        }
+      ],
+      "imports": [
+        {
+          "line": 3,
+          "text": "import assert from 'node:assert/strict';"
+        },
+        {
+          "line": 4,
+          "text": "import {readFileSync} from 'node:fs';"
+        },
+        {
+          "line": 5,
+          "text": "import {createHash} from 'node:crypto';"
+        },
+        {
+          "line": 6,
+          "text": "import {"
+        },
+        {
+          "line": 9,
+          "text": "import {PUBLIC_INGREDIENT_NAMES,MASTER_DATA_VERSION} from '../assets/js/shared-master-data.js';"
+        },
+        {
+          "line": 10,
+          "text": "import {inspectIngredientIdentity} from '../assets/js/public-ingredient-identity.js';"
+        },
+        {
+          "line": 11,
+          "text": "import {"
+        }
+      ]
+    },
+    {
+      "path": "scripts/g9r-official-event-source-refresh.mjs",
+      "sha": "ceffd3953169328fa2781b63a8aef9671c3dc114",
+      "chars": 17708,
+      "verified": true,
+      "exact_canonical_mentions": [],
+      "possible_indirect_readers": [
+        {
+          "line": 4,
+          "text": "import {readFileSync,writeFileSync} from 'node:fs';"
+        },
+        {
+          "line": 177,
+          "text": "  require(digest(beforePayloadText)===beforeManifest.payload_sha256,'BASE_SHA256_MISMATCH');"
+        },
+        {
+          "line": 178,
+          "text": "  require(digest(afterPayloadText)===afterManifest.payload_sha256,'CANDIDATE_SHA256_MISMATCH');"
+        },
+        {
+          "line": 179,
+          "text": "  require(beforeManifest.payload_path===afterManifest.payload_path,'PAYLOAD_PATH_CHANGED');"
+        },
+        {
+          "line": 180,
+          "text": "  require(beforeManifest.schema===afterManifest.schema&&beforeManifest.locale===afterManifest.locale"
+        },
+        {
+          "line": 183,
+          "text": "  require(afterManifest.master_version!==beforeManifest.master_version,'MASTER_VERSION_NOT_ROTATED');"
+        },
+        {
+          "line": 184,
+          "text": "  require(afterManifest.payload_sha256!==beforeManifest.payload_sha256,'PAYLOAD_SHA_NOT_CHANGED');"
+        },
+        {
+          "line": 188,
+          "text": "  require(before.schema===after.schema&&before.locale===after.locale&&before.region===after.region"
+        },
+        {
+          "line": 190,
+          "text": "  require(Array.isArray(expectedNewEvents)&&expectedNewEvents.length>0,'NO_NEW_VERIFIED_EVENTS');"
+        },
+        {
+          "line": 191,
+          "text": "  require(afterRaw.events.length===beforeRaw.events.length+expectedNewEvents.length,'APPEND_ONLY_COUNT');"
+        },
+        {
+          "line": 193,
+          "text": "    require(JSON.stringify(beforeRaw.events[i])===JSON.stringify(afterRaw.events[i]),'EXISTING_EVENT_MUTATED:'+i);"
+        },
+        {
+          "line": 197,
+          "text": "    require(JSON.stringify(event)===JSON.stringify(expectedNewEvents[i]),'EVENT_NOT_EXACT_SOURCE_PROJECTION:'+i);"
+        },
+        {
+          "line": 198,
+          "text": "    require(/^growth_week_vol[0-9]+_20[0-9]{2}_[0-9]{2}$/.test(event.event_id),'UNSUPPORTED_EVENT_FAMILY');"
+        },
+        {
+          "line": 199,
+          "text": "    require(event.authority_status==='VERIFIED'&&event.field_provenance?.event_effects?.verification_method"
+        },
+        {
+          "line": 201,
+          "text": "    require(/^https:\\/\\/www\\.pokemonsleep\\.net\\/zh\\/news\\/[0-9]+\\/$/.test(event.source?.source_ref||''),"
+        },
+        {
+          "line": 203,
+          "text": "    require(event.field_provenance?.event_effects?.not_candy_use_exp===true"
+        },
+        {
+          "line": 206,
+          "text": "    require(event.start_at.endsWith('T04:00:00+08:00')&&event.end_at.endsWith('T04:00:00+08:00')"
+        },
+        {
+          "line": 210,
+          "text": "  require(after.events.length===afterRaw.events.length,'NORMALIZED_EVENT_COUNT');"
+        },
+        {
+          "line": 220,
+          "text": "    const response=await fetch(url,{headers:{'Accept':'text/html','User-Agent':'PokemonSleepAIMgr-G9R-SourceVerification/1.0'},signal:controller.signal,redirect:'error'});"
+        },
+        {
+          "line": 226,
+          "text": "  const base=JSON.parse(readFileSync(PAYLOAD,'utf8'));"
+        },
+        {
+          "line": 227,
+          "text": "  const manifest=JSON.parse(readFileSync(MANIFEST,'utf8'));"
+        },
+        {
+          "line": 229,
+          "text": "  if(digest(readFileSync(PAYLOAD,'utf8'))!==manifest.payload_sha256)throw new Error('G9R_LOCAL_PAYLOAD_SHA_MISMATCH');"
+        },
+        {
+          "line": 263,
+          "text": "    beforePayloadText:readFileSync(PAYLOAD,'utf8'),"
+        },
+        {
+          "line": 264,
+          "text": "    beforeManifestText:readFileSync(MANIFEST,'utf8'),"
+        }
+      ],
+      "imports": [
+        {
+          "line": 3,
+          "text": "import {createHash} from 'node:crypto';"
+        },
+        {
+          "line": 4,
+          "text": "import {readFileSync,writeFileSync} from 'node:fs';"
+        },
+        {
+          "line": 5,
+          "text": "import {pathToFileURL} from 'node:url';"
+        },
+        {
+          "line": 6,
+          "text": "import {readOfficialArticleHeadings,assertOfficialArticleHeading} from './g9r-official-article-heading-guard.mjs';"
+        },
+        {
+          "line": 7,
+          "text": "import {validatePublicEventManifest,validatePublicEventPayload} from '../assets/js/public-event-master-contract.js';"
+        }
+      ]
+    },
+    {
+      "path": "scripts/g121d-evolution-recommendation-ui-contract.mjs",
+      "sha": "d4795e482915d5a33120ba06978f8f397df4ef2c",
+      "chars": 8155,
+      "verified": true,
+      "exact_canonical_mentions": [],
+      "possible_indirect_readers": [],
+      "imports": [
+        {
+          "line": 1,
+          "text": "import assert from 'node:assert/strict';"
+        },
+        {
+          "line": 2,
+          "text": "import {"
+        }
+      ]
+    },
+    {
+      "path": "scripts/g265-weekly-context-production-native-durable.mjs",
+      "sha": "87a72ce6ff250821bc7132b476167e376562c67d",
+      "chars": 34391,
+      "verified": true,
+      "exact_canonical_mentions": [],
+      "possible_indirect_readers": [
+        {
+          "line": 76,
+          "text": "      window.__db=await import('/assets/js/database.js');"
+        },
+        {
+          "line": 78,
+          "text": "      (await import('/assets/js/g3-planning.js')).setupG3Pages();"
+        },
+        {
+          "line": 91,
+          "text": "        const m=await import('/assets/js/public-event-master-bootstrap.js');"
+        },
+        {
+          "line": 334,
+          "text": "    const api=await import('/assets/js/weekly-manual-activity-bonuses.js');"
+        },
+        {
+          "line": 347,
+          "text": "    const api=await import('/assets/js/weekly-manual-activity-bonuses.js');"
+        },
+        {
+          "line": 365,
+          "text": "    const api=await import('/assets/js/weekly-manual-activity-bonuses.js');"
+        },
+        {
+          "line": 454,
+          "text": "    const api=await import('/assets/js/weekly-manual-activity-bonuses.js');"
+        },
+        {
+          "line": 512,
+          "text": "    const api=await import('/assets/js/weekly-manual-activity-bonuses.js');"
+        }
+      ],
+      "imports": [
+        {
+          "line": 4,
+          "text": "import assert from 'node:assert/strict';"
+        },
+        {
+          "line": 5,
+          "text": "import {chromium} from 'playwright';"
+        },
+        {
+          "line": 6,
+          "text": "import initSqlJs from 'sql.js';"
+        },
+        {
+          "line": 7,
+          "text": "import {observePendingOperation,requireOperationDeadline} from './lib/g265-pending-operation-probe.mjs';"
+        }
+      ]
+    },
+    {
+      "path": "scripts/g265-public-event-master-store-await-isolation.mjs",
+      "sha": "f1edb8729fa70dc66ca611c9d4f7408641316722",
+      "chars": 3941,
+      "verified": true,
+      "exact_canonical_mentions": [],
+      "possible_indirect_readers": [
+        {
+          "line": 2,
+          "text": "import { readFileSync } from 'node:fs';"
+        },
+        {
+          "line": 36,
+          "text": "const source=readFileSync(new URL('../assets/js/public-event-master-store.js',import.meta.url),'utf8');"
+        }
+      ],
+      "imports": [
+        {
+          "line": 2,
+          "text": "import { readFileSync } from 'node:fs';"
+        }
+      ]
+    }
+  ],
+  "previous_scanned": 14,
+  "scanned_total": 28,
+  "unscanned_count": 311,
+  "limitations": "Prior 14 scans pinned to earlier ref; changed files outside previous scan. Indirect references, dynamic dependencies, host/external readers, full closure scope and condensation compatibility remain unverified. Candidate denominator is lower bound, not full transitive graph. No authority switch."
+}
