@@ -1,3 +1,10 @@
+
+## 2026-12-04 G265 #861 — source-bound Public Event refresh await isolation (Draft #914)
+
+- Exact parent `ea83a6fa7624c2f7cc52e6d523f01b7a4364ff5e`: Frontend 47264998913 FAIL, 7/8 workflows success; native weekly loaded-inspect and seed-refresh deadline, causal root UNKNOWN. Existing Apply admission candidate retained; actual native Apply, persisted reload/reconciliation and Owner/merge HOLD.
+- OWNER_DIRECT executable `scripts/g265-public-event-master-store-await-isolation.mjs` blob `f1edb8729fa70dc66ca611c9d4f7408641316722`: exact source `70c7c3433be4ad9c7bf7062c44ea4dc96a391515` refresh function with synthetic dependencies; five pending/release and lock/ACK rejection cases 7/7 PASS twice in JS isolate including blob readback. Not Node/native CI evidence. Checkpoint [7411769302](https://github.com/easonliu714/pokemon-sleep-ai-manager/issues/861#issuecomment-7411769302).
+- Existing isolated native matrix executes the separate synthetic probe before original native fixture. Passive public-event network request/response/finished/failed markers in seed page; no route interception, retries, timeout changes, assertion removal or runtime/schema/player-data changes. Exact new-head CI pending; native root not established; no autonomous credit.
+
 ## 2026-12-04 G265 #914 — actual confirmation Apply primary admission (CANDIDATE)
 
 - Exact parent `f7d2951662da3af44c243c19ae167cf8ff876880` 8/8 SUCCESS; required job 144710078344 raw PASS_G265_MANUAL_SAVE_RECONCILIATION_GUARD and previous native War Room markers. 11:55 run 96217743-fe04-8323-9885-955796307b18 19.11s, reported 5 APIs, 3 source reads and truncated MultiCapture output, no new test/blob/commit. Executor root cause UNKNOWN. Persisted-reload listAnalysisRevisions production caller not verified; do not invent schema/classification. Higher actionable P0: actual UI applyConfirmed still lacks native primary admission before snapshot/SQL.

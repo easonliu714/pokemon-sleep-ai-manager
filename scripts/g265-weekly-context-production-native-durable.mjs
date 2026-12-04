@@ -48,6 +48,18 @@ try{
     page.on('dialog',dialog=>dialog.dismiss());
     // Forward browser-side IDB phases so a cancelled CI identifies the first unresolved await.
     page.on('console',message=>{if(/^(?:G265_WEEKLY_(?:IDB_PHASE_|SEED_REFRESH_|LOADED_PHASE_)|G265_BONUS_ACK_LOSS_)/.test(message.text()))console.log(message.text());});
+    // G265: passive network evidence for the actual public refresh; no route
+    // interception, retry, payload logging or change to production execution.
+    if(seedRefresh){
+      const publicEventPath=request=>{
+        const path=new URL(request.url()).pathname;
+        return path.startsWith('/assets/data/')&&/public.event/i.test(path)?path:null;
+      };
+      page.on('request',request=>{const path=publicEventPath(request);if(path)console.log('G265_WEEKLY_SEED_REFRESH_NETWORK_REQUEST',path);});
+      page.on('response',response=>{const path=publicEventPath(response.request());if(path)console.log('G265_WEEKLY_SEED_REFRESH_NETWORK_RESPONSE',path,response.status());});
+      page.on('requestfinished',request=>{const path=publicEventPath(request);if(path)console.log('G265_WEEKLY_SEED_REFRESH_NETWORK_FINISHED',path);});
+      page.on('requestfailed',request=>{const path=publicEventPath(request);if(path)console.log('G265_WEEKLY_SEED_REFRESH_NETWORK_FAILED',path,request.failure()?.errorText);});
+    }
     console.log('G265_WEEKLY_PHASE_TAB_GOTO_BEGIN');
     await page.goto(new URL('g265-weekly-context-production-disposable',base).href);
     console.log('G265_WEEKLY_PHASE_TAB_GOTO_ACK');
