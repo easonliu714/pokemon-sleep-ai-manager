@@ -246,7 +246,12 @@ for(const row of draft.subskills)run(`INSERT INTO pokemon_subskills(pokemon_id,u
       }
       if(result.mode!=='hold')globalThis.dispatchEvent(new CustomEvent('pokemon-sleep:analysis-confirmed-applied',{detail:{analysis_id:revision.analysis_id,pokemon_id:result.pokemonId,mode,group_id:groupId}}));
     }catch(error){try{trace('analysis_confirmation_post_ack_ui_failed',{group_id:groupId,analysis_id:revision.analysis_id,message:error?.message||String(error)});}catch{}}
-    dispatchConfirmationTerminal(result.mode==='hold'?'held':'applied',{group_id:groupId,analysis_id:revision.analysis_id||null,...(result.mode==='hold'?{}:{pokemon_id:result.pokemonId,mode})});
+    // G265: retain explicit terminal lifecycle paths after durable ACK.
+    if(result.mode==='hold'){
+      dispatchConfirmationTerminal('held',{group_id:groupId,analysis_id:revision.analysis_id||null});
+    }else{
+      dispatchConfirmationTerminal('applied',{group_id:groupId,analysis_id:revision.analysis_id||null,pokemon_id:result.pokemonId,mode});
+    }
   }catch(error){
     const message=rollbackUnverified||(committed&&!acknowledged)?'寫入結果未確認，請重新載入並核對資料；不要直接重試。':`寫入失敗：${error?.message||error}`;
     if(sameReview()){status.className='notice error';status.textContent=message;}

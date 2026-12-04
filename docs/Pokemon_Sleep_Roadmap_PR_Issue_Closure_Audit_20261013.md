@@ -1,4 +1,10 @@
 
+## 2026-12-04 G265 #861 — Native isolation green; confirmation terminal lifecycle contract repair (Draft #914)
+
+- Parent `ed6e1f2d86ebad1495acf291cb1cace9544d53ab` exact CI 7/8 success; Frontend 47336954462 native matrix jobs 145054665340 and 145054665671 both PASS, Node await probe 7/7 each; manifest/payload HTTP 200/finished, UPDATED then UNCHANGED, weekly exit 0. Prior intermittent renderer deadline cause remains UNKNOWN. First actual failure now required job 145055057716 step 82 `Verify confirmation lifecycle UX`: `missing terminal lifecycle: held`.
+- OWNER_DIRECT minimal `analysis-confirmation-workbench.js::applyConfirmed` terminal dispatch split into explicit held/applied after existing durable ACK. Frozen group/revision and event payload preserved; no test relaxation, lock/transaction/ACK ordering change, schema or player data change. Actual unchanged historical lifecycle contract old FAIL/new PASS in JS isolate (equivalent assertion adapters); hold/new/existing payload equivalence 3/3; source blob `afeeef17ab0960760e0fc997e586bba93b530563` readback equal. Native/Node exact new-head CI pending; actual Apply integration, persisted reconciliation, signature/Owner/merge remain HOLD. Checkpoint [7411948995](https://github.com/easonliu714/pokemon-sleep-ai-manager/issues/861#issuecomment-7411948995).
+
+
 ## 2026-12-04 G265 #861 — source-bound Public Event refresh await isolation (Draft #914)
 
 - Exact parent `ea83a6fa7624c2f7cc52e6d523f01b7a4364ff5e`: Frontend 47264998913 FAIL, 7/8 workflows success; native weekly loaded-inspect and seed-refresh deadline, causal root UNKNOWN. Existing Apply admission candidate retained; actual native Apply, persisted reload/reconciliation and Owner/merge HOLD.
