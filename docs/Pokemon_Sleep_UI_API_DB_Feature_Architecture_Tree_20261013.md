@@ -1,4 +1,11 @@
 
+## 2026-12-05 G265 #861 — native History rollback injection repair, Draft #914
+
+- Exact parent `64e703ea5d96b9abdaffec237c87c004e60adeaf` 7/8 workflows PASS; Frontend 47484054833 job 145561664469 confirms both public-default read-only probes and actual NEW/STALE/EXISTING/HOLD phases PASS. Line179 expected injected history failure but received successful create. ACK-loss and fresh reload not reached.
+- Candidate only changes disposable native fixture `scripts/g265-analysis-confirmation-production-native.mjs` blob `c99692c5dd9f89134dea9f7221b38bbca60e675a` (base 748def9d5d089e2816c13653fa1989ce74b8841a). Production snapshot exports SQL.js 1.13.0 image before SQL; TEMP trigger connection-loss is supported by upstream export behavior, native causal probe pending. Main-schema scoped trigger in disposable image, exact SQL.js preflight TEMP negative/main positive, before/after snapshot receipt, rollback rows/revision/hash unchanged, one prewrite snapshot and no fixture trigger in durable primary. V8 syntax/readback PASS; actual Node/Chromium NOT_RUN. No runtime/schema/player-data changes; existing assertions retained. Explicit evolution override writer, persisted Manual Save reconciliation, signatures/Owner/merge HOLD.
+- Scheduled 15:55 run 5a266e4e-df58-832d-9855-c03f0bea9609 reports no actual Automation/GitHub API invocation, no autonomous increment; do not attribute to denial without evidence.
+
+
 ## 2026-12-05 G265 #861 — Public-default evolution override read-only repair (Draft #914)
 
 - Exact parent `2b0fda6abd7d06e26dbc837639078d1aa232109f` 7/8 workflow success, Frontend 47454615532 job 145465116457 native Apply line136 `IN_FLIGHT` vs `READY`. Current Apply terminal listener calls `persistAppliedOverride`; `readOverrideRow` used `ensurePlayerOverrideTable` (lazy DDL plus unawaited bare persist), including default Public Master no-op. Both absent-table and existing-empty-table synthetic source-bound actual extracted functions + actual direct-write guard reproduce one DDL, one pending persist, IN_FLIGHT (bare=1) before; zero DDL/persist/snapshot and READY after. This proves a causal candidate, not native root closure.

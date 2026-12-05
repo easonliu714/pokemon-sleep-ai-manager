@@ -6,6 +6,31 @@ import initSqlJs from 'sql.js';
 const base=new URL(process.env.BASE_URL||'http://127.0.0.1:4173/');
 assert.equal(base.hostname,'127.0.0.1');
 const SQL=await initSqlJs();
+// Same SQL.js build as the production fixture. Prove export/reopen behavior
+// before testing the real handler: TEMP is connection-local; main survives.
+const triggerName='g265_fail_history';
+const triggerSQL="CREATE TRIGGER g265_fail_history BEFORE INSERT ON pokemon_history WHEN NEW.source_update_id='analysis:g265-apply-rollback' BEGIN SELECT RAISE(ABORT,'G265_INJECTED_HISTORY_FAILURE'); END";
+{
+  const control=new SQL.Database();
+  try{
+    control.run('CREATE TABLE pokemon_history(source_update_id TEXT)');
+    control.run(triggerSQL.replace('CREATE TRIGGER','CREATE TEMP TRIGGER'));
+    assert.equal(control.exec("SELECT name FROM sqlite_temp_master WHERE type='trigger' AND name='g265_fail_history'")[0]?.values?.length,1);
+    control.export();
+    assert.equal(control.exec("SELECT name FROM sqlite_temp_master WHERE type='trigger' AND name='g265_fail_history'").length,0,'G265_TEMP_TRIGGER_EXPORT_NEGATIVE');
+    control.run(triggerSQL);
+    const bytes=control.export();
+    const reopened=new SQL.Database(bytes);
+    try{
+      for(const image of [control,reopened]){
+        assert.equal(image.exec("SELECT name FROM sqlite_master WHERE type='trigger' AND name='g265_fail_history'")[0]?.values?.length,1);
+        image.run("INSERT INTO pokemon_history VALUES('unrelated')");
+        assert.throws(()=>image.run("INSERT INTO pokemon_history VALUES('analysis:g265-apply-rollback')"),/G265_INJECTED_HISTORY_FAILURE/);
+      }
+    }finally{reopened.close();}
+    console.log('PASS G265_HISTORY_TRIGGER_SQLJS_EXPORT_TEMP_NEGATIVE_MAIN_POSITIVE');
+  }finally{control.close();}
+}
 const browser=await chromium.launch({channel:'chromium',headless:true,args:['--no-sandbox']});
 const context=await browser.newContext({serviceWorkers:'block'});
 const endpoint=new URL('g265-confirmation-apply-disposable',base).href;
@@ -63,7 +88,8 @@ try{
     try{return {hash:data.hash,revision:data.revision,snapshots:data.snapshots,
       pokemon:read(db,'pokemon',"SELECT pokemon_id,nickname,level,source_update_id FROM pokemon WHERE source_update_id LIKE 'analysis:g265-apply-%' ORDER BY pokemon_id"),
       observations:read(db,'pokemon_analysis_observation',"SELECT analysis_id,pokemon_id,applied_at IS NOT NULL FROM pokemon_analysis_observation WHERE analysis_id LIKE 'g265-apply-%' ORDER BY analysis_id"),
-      history:read(db,'pokemon_history',"SELECT source_update_id,event_type,pokemon_id FROM pokemon_history WHERE source_update_id LIKE 'analysis:g265-apply-%' ORDER BY source_update_id")};}
+      history:read(db,'pokemon_history',"SELECT source_update_id,event_type,pokemon_id FROM pokemon_history WHERE source_update_id LIKE 'analysis:g265-apply-%' ORDER BY source_update_id"),
+      fixtureTriggers:db.exec("SELECT name FROM sqlite_master WHERE type='trigger' AND name='g265_fail_history'")[0]?.values||[]};}
     finally{db.close();}
   }
   async function loaded(page){
@@ -77,13 +103,16 @@ try{
   }
   async function apply(page,id,{mode='new',target='',dropAck=false,failHistory=false}={}){
     await page.bringToFront();
-    return page.evaluate(async({id,mode,target,dropAck,failHistory})=>{
+    return page.evaluate(async({id,mode,target,dropAck,failHistory,triggerSQL,triggerName})=>{
       const events=[],applied=[];
       const terminal=e=>events.push(e.detail);
       const appliedEvent=e=>applied.push(e.detail);
       window.addEventListener('pokemon-sleep:analysis-confirmation-terminal',terminal);
       window.addEventListener('pokemon-sleep:analysis-confirmed-applied',appliedEvent);
-      let nativeComplete=0;
+      let nativeComplete=0,triggerBeforeSnapshot=null,triggerAfterSnapshot=null;
+      const hasTrigger=()=>window.__db.rows("SELECT name FROM sqlite_master WHERE type='trigger' AND name=?",[triggerName]).length===1;
+      const snapshotReceipt=event=>{if(failHistory&&event.detail?.stage==='SQLITE_SNAPSHOT_COMPLETED')triggerAfterSnapshot=hasTrigger();};
+      window.addEventListener('pokemon-sleep:startup-progress',snapshotReceipt);
       const nativeTransaction=IDBDatabase.prototype.transaction;
       try{
         // Synthetic review input only. The real Workbench owns render, readDraft,
@@ -97,9 +126,15 @@ try{
         if(typeof button?.onclick!=='function')throw Error('G265_ACTUAL_APPLY_HANDLER_MISSING');
         root.querySelector('input[name="analysisTarget"][value="'+mode+'"]').checked=true;
         root.querySelector('#analysisExistingPokemon').value=target;
-        // Trigger is confined to this disposable loaded SQL image. Abort the
-        // final history insert after earlier SQL writes, without replacing run().
-        if(failHistory)window.__db.run("CREATE TEMP TRIGGER g265_fail_history BEFORE INSERT ON pokemon_history BEGIN SELECT RAISE(ABORT,'G265_INJECTED_HISTORY_FAILURE'); END");
+        // SQL.js snapshot exports/reopens the image, dropping TEMP objects.
+        // Main-schema trigger survives export but is confined to this synthetic
+        // loaded image; its WHEN condition targets only the rollback case.
+        // Never persist it to primary or install it in production source.
+        if(failHistory){
+          window.__db.run(triggerSQL);
+          triggerBeforeSnapshot=hasTrigger();
+          if(!triggerBeforeSnapshot)throw Error('G265_HISTORY_TRIGGER_INSTALL_MISSING');
+        }
         if(dropAck)IDBDatabase.prototype.transaction=function(...args){
           const tx=nativeTransaction.apply(this,args),stores=typeof args[0]==='string'?[args[0]]:Array.from(args[0]);
           if(args[1]==='readwrite'&&stores.includes('database')&&!nativeComplete){
@@ -115,16 +150,17 @@ try{
           return tx;
         };
         await button.onclick();
-        return {status:root.querySelector('#analysisConfirmationStatus').textContent,events,applied,nativeComplete,
+        return {status:root.querySelector('#analysisConfirmationStatus').textContent,events,applied,nativeComplete,triggerBeforeSnapshot,triggerAfterSnapshot,
           guard:window.__guard.getSqliteDirectWriteGuardStatus().status,
           observationCount:window.__db.rows('SELECT COUNT(*) AS n FROM pokemon_analysis_observation WHERE analysis_id=?',[id])[0].n,
           pokemonCount:window.__db.rows('SELECT COUNT(*) AS n FROM pokemon WHERE source_update_id=?',['analysis:'+id])[0].n};
       }finally{
         IDBDatabase.prototype.transaction=nativeTransaction;
+        window.removeEventListener('pokemon-sleep:startup-progress',snapshotReceipt);
         window.removeEventListener('pokemon-sleep:analysis-confirmation-terminal',terminal);
         window.removeEventListener('pokemon-sleep:analysis-confirmed-applied',appliedEvent);
       }
-    },{id,mode,target,dropAck,failHistory});
+    },{id,mode,target,dropAck,failHistory,triggerSQL,triggerName});
   }
   const initial=await durable(),staleBefore=await loaded(stale);
   const firstId='g265-apply-new';
@@ -176,6 +212,8 @@ try{
 
   const rollback=await tab();assert.equal(receipts.get(rollback).boot.boot_persist_skipped,true);
   const rolled=await apply(rollback,'g265-apply-rollback',{failHistory:true});
+  assert.equal(rolled.triggerBeforeSnapshot,true,'G265_HISTORY_TRIGGER_BEFORE_SNAPSHOT');
+  assert.equal(rolled.triggerAfterSnapshot,true,'G265_HISTORY_TRIGGER_AFTER_SNAPSHOT');
   assert.match(rolled.status,/G265_INJECTED_HISTORY_FAILURE/);
   assert.equal(rolled.pokemonCount,0);assert.equal(rolled.observationCount,0);
   assert.deepEqual(rolled.events,[]);assert.deepEqual(rolled.applied,[]);
@@ -185,6 +223,8 @@ try{
   assert.deepEqual(rollbackState.pokemon,holdState.pokemon);
   assert.deepEqual(rollbackState.observations,holdState.observations);
   assert.deepEqual(rollbackState.history,holdState.history);
+  assert.equal(rollbackState.snapshots,holdState.snapshots+1,'G265_ROLLBACK_ONE_PREWRITE_SNAPSHOT');
+  assert.deepEqual(rollbackState.fixtureTriggers,[],'G265_ROLLBACK_TRIGGER_NEVER_PRIMARY_DURABLE');
   await rollback.close();
   console.log('PASS G265_ACTUAL_CONFIRMATION_HISTORY_FAILURE_ROLLBACK');
 
