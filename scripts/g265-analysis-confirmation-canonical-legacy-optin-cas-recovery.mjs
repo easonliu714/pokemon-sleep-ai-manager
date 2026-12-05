@@ -1,3 +1,4 @@
+// Frozen pre-admission source at f7d2951662da3af44c243c19ae167cf8ff876880; historical negative/opt-in evidence, not live writer certification.
 // G265 Canonical Analysis Confirmation: isolated opt-in atomic durable CAS and recovery.
 // Source-bound unchanged production applyConfirmed(); all SQLite rows are synthetic.
 // The admission and Web Locks adapter are test-only; NEVER wire into player data.
@@ -8,7 +9,7 @@ import initSqlJs from 'sql.js';
 import {webcrypto} from 'node:crypto';
 import {createSqliteCrossTabWriteAdmission,sha256SqliteBytes} from '../assets/js/sqlite-cross-tab-write-admission.js';
 
-const source=fs.readFileSync(new URL('../assets/js/analysis-confirmation-workbench.js',import.meta.url),'utf8');
+const source=fs.readFileSync(new URL('./fixtures/g265-analysis-confirmation-pre-admission-source.txt',import.meta.url),'utf8');
 function exactSlice(start,end){
   assert.equal(source.split(start).length,2,'production start boundary changed: '+start);
   assert.equal(source.split(end).length,2,'production end boundary changed: '+end);
@@ -16,7 +17,7 @@ function exactSlice(start,end){
 }
 const writer=exactSlice('async function applyConfirmed(', '\nfunction activateGroup(');
 for(const marker of [/await snapshot\(/,/begin\(\)/,/UPDATE pokemon SET/,/pokemon_subskills/,/pokemon_ingredients/,/writeObservation\(/,/INSERT INTO pokemon_history/,/commit\(\);await persist\(\)/])
-  assert.match(writer,marker,'must execute unchanged production confirmation writer');
+  assert.match(writer,marker,'must execute exact frozen pre-admission confirmation writer');
 assert.doesNotMatch(writer,/runSqliteWriteSession|createSqliteCrossTabWriteAdmission|navigator\.locks/);
 const helpers=[
   exactSlice('const text=', 'const meaningful='),

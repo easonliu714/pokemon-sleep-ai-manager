@@ -73,7 +73,8 @@ function normalizeIngredients(value){
 }
 function normalizeRevision(revision){
   const raw=revision?.result?.analysis??revision?.result??{};
-  const targetContext=resolveRevisionAnalysisTarget(revision);
+  // Missing exact per-image assignment is not legacy target authority.
+  const targetContext=revision?.identity_binding_status==='UNBOUND_NO_EXACT_CONTEXT'?null:resolveRevisionAnalysisTarget(revision);
   if(revision?.analysis_type!=='ai'){
     const regions=Array.isArray(raw?.regions)?raw.regions:Array.isArray(raw)?raw:[];
     return {species:targetContext?.mode==='existing'?clean(targetContext.target_species_snapshot):'',nickname:'',level:null,sp:null,specialty:'',type:'',nature:'',nature_bonus:'',nature_penalty:'',main_skill:'',main_skill_level:null,main_skill_description:'',helper_seconds:null,carry_limit:null,favorite_berry:'',sleep_hours:null,sleep_time_text:'',registered_at:'',obtained_at:'',is_favorite:null,confidence:null,subskills:[],ingredients:[],source_text:regions.map(row=>`${row.name||row.region||'區域'}\n${row.text||row.ocr_text||''}`).join('\n\n'),source_refs:[revision?.source_image_ref].filter(Boolean),analysis_ids:[revision?.analysis_id].filter(Boolean),conflicts:[],conflicted_fields:[],identity_guard_warnings:[],analysis_target_context:targetContext,baseline_reference_status:null,baseline_hydrated_fields:[]};
@@ -241,7 +242,7 @@ function selectGroup(groupId,{reason='manual_select'}={}){
   const current=activeGroup();if(current&&current.id!==next.id)current.status='pending';
   next.status='active';next.updated_at=nowIso();activeGroupId=next.id;dispatchSelected(next,reason);publishNavigation(reason);setTimeout(renderGroupNotice,0);return next;
 }
-function replaceActiveDraft(draft,{reason='manual_navigation_snapshot'}={}){
+function replaceActiveDraft(draft,{reason='manual_navigation_snapshot',captureReceipt=false}={}){
   const current=activeGroup();if(!current||!draft)return null;
   const metadata={
     source_refs:[...(current.draft?.source_refs||[])],
@@ -255,8 +256,10 @@ function replaceActiveDraft(draft,{reason='manual_navigation_snapshot'}={}){
   };
   current.draft={...current.draft,...clone(draft),...metadata};
   current.updated_at=nowIso();
+  // Capture the exact written state before synchronous trace callbacks can reenter.
+  const receipt=captureReceipt?clone(current):null;
   trace('confirmation_group_manual_draft_saved',{group_id:current.id,reason,species:current.draft?.species||null,nickname:current.draft?.nickname||null,target_mode:current.identity_context?.mode||'legacy'});
-  return current;
+  return captureReceipt?receipt:current;
 }
 function navigateReviewGroup(offset,{reason=null,createIfEmpty=false}={}){
   const step=Number(offset)<0?-1:1;
@@ -293,6 +296,15 @@ function closeActiveGroup(reason='terminal'){
   dispatchSelected(null,`after_${reason}`);publishNavigation(`after_${reason}`);return null;
 }
 function findGroupForRevision(revision,incoming){
+  // Keep explicitly unbound raw receipts separate; never infer identity from species.
+  if(revision?.identity_binding_status==='UNBOUND_NO_EXACT_CONTEXT'){
+    const analysisId=clean(revision.analysis_id);
+    const replay=analysisId?[...groups.values()].find(row=>row.unbound_exact===true&&row.revisions.some(item=>item.analysis_id===analysisId)):null;
+    if(replay)return replay;
+    const isolated=createGroup({status:activeGroupId?'pending':'active'});
+    isolated.unbound_exact=true;
+    return isolated;
+  }
   const targetContext=resolveRevisionAnalysisTarget(revision)||incoming?.analysis_target_context||null;
   const targetKey=analysisTargetIdentityKey(targetContext);
   if(targetKey){
@@ -301,9 +313,9 @@ function findGroupForRevision(revision,incoming){
     return createGroup({status:activeGroupId?'pending':'active',identityContext:targetContext,identityKey:targetKey});
   }
   const current=activeGroup(),incomingSpecies=clean(incoming?.species);
-  if(current&&!current.identity_key&&!shouldStartNewGroupForRevision(current.draft,incoming))return current;
+  if(current&&!current.identity_key&&!current.unbound_exact&&!shouldStartNewGroupForRevision(current.draft,incoming))return current;
   if(incomingSpecies){
-    const matched=openGroups().find(row=>!row.identity_key&&clean(row.draft?.species)===incomingSpecies);if(matched)return matched;
+    const matched=openGroups().find(row=>!row.identity_key&&!row.unbound_exact&&clean(row.draft?.species)===incomingSpecies);if(matched)return matched;
   }
   return createGroup({status:current?'pending':'active'});
 }
@@ -313,8 +325,10 @@ function requestActiveDraftSnapshot(reason){
 }
 function upsertRevision(revision){
   const incoming=normalizeRevision(revision),target=findGroupForRevision(revision,incoming);
+  // A repeated isolated receipt must not duplicate evidence or reopen a closed group.
+  if(target.unbound_exact&&revision?.analysis_id&&target.revisions.some(item=>item.analysis_id===revision.analysis_id))return target;
   if(!target.identity_context&&incoming.analysis_target_context){target.identity_context=clone(incoming.analysis_target_context);target.identity_key=analysisTargetIdentityKey(target.identity_context);}
-  target.draft=mergeDraft(target.draft,incoming);target.latest_revision={...revision,identity_context:target.identity_context?clone(target.identity_context):revision.identity_context||null};target.revisions.push(target.latest_revision);target.updated_at=nowIso();
+  target.draft=mergeDraft(target.draft,incoming);target.latest_revision={...revision,identity_context:target.unbound_exact?null:target.identity_context?clone(target.identity_context):revision.identity_context||null};target.revisions.push(target.latest_revision);target.updated_at=nowIso();
   const hadActive=Boolean(activeGroupId),differentPlatformTarget=Boolean(target.identity_key&&hadActive&&target.id!==activeGroupId);
   if(differentPlatformTarget){
     target.status='pending';
@@ -335,12 +349,23 @@ function renderGroupNotice(){
   if(!panel){panel=document.createElement('section');panel.id='captureGroupStatus';panel.className='notice';root.querySelector('header')?.insertAdjacentElement('afterend',panel);}
   const current=activeGroup();if(!current){panel.remove();return;}
   const data=hydratedDraft(current),navigation=getNavigationState(),context=current.identity_context;
-  const targetLabel=context?.mode==='existing'?`既有成員：${esc(context.target_label_snapshot||context.target_species_snapshot||'已綁定個體')}`:context?.mode==='new'?'新增寶可夢：平台 Capture Group':'Legacy／未綁定模式';
+  const targetLabel=current.unbound_exact?'未綁定：缺少精確圖片目標，獨立待確認':context?.mode==='existing'?`既有成員：${esc(context.target_label_snapshot||context.target_species_snapshot||'已綁定個體')}`:context?.mode==='new'?'新增寶可夢：平台 Capture Group':'Legacy／未綁定模式';
   panel.innerHTML=`<b>同一寶可夢多截圖群組</b><br><b>Identity Authority：</b>${targetLabel}<br>目前：${navigation.position}/${navigation.total||1}；來源圖片：${current.draft.source_refs?.length||0}；分析 revision：${current.draft.analysis_ids?.length||0}；衝突：${current.draft.conflicts?.length||0}；待確認群組：${navigation.pending_count}<br><small>${(current.draft.source_refs||[]).map(esc).join('、')||'尚無來源'}</small>${data.baseline_reference_status==='REFERENCE_OVERLAY_ACTIVE'&&data.baseline_hydrated_fields?.length?`<div class="notice success"><b>Existing Baseline Reference</b><br>目前資料庫值已補入人工確認畫面：${data.baseline_hydrated_fields.map(esc).join('、')}。這些值只是 review default，不會因此成為新圖片 Evidence；維持不變即不更新。</div>`:''}${current.draft.identity_guard_warnings?.length?`<div class="notice pending"><b>Identity Guard</b><br>${current.draft.identity_guard_warnings.map(row=>esc(row.message)).join('<br>')}</div>`:''}${current.draft.conflicts?.length?`<details open><summary>欄位衝突：已 Fail-Closed，Baseline 只供參考，請人工選擇正確值</summary><pre>${esc(JSON.stringify(current.draft.conflicts,null,2))}</pre></details>`:''}`;
 }
 
 globalThis.addEventListener('pokemon-sleep:analysis-revision-saved',event=>upsertRevision(event.detail?.revision||event.detail||{}));
-globalThis.addEventListener('pokemon-sleep:analysis-confirmation-terminal',event=>closeActiveGroup(event?.detail?.reason||'confirmation_terminal'));
+// A durable ACK can arrive after the user has navigated. Close only the submitted group.
+function closeTerminalGroup(detail={}){
+  const id=detail.group_id,reason=detail.reason||'confirmation_terminal';
+  if(!id||id===activeGroupId)return closeActiveGroup(reason);
+  const submitted=groups.get(id);
+  if(!submitted||submitted.status==='closed')return null;
+  submitted.status='closed';submitted.closed_at=nowIso();submitted.close_reason=reason;
+  trace('confirmation_background_group_closed',{group_id:id,reason});
+  publishNavigation('background_terminal');
+  return submitted;
+}
+globalThis.addEventListener('pokemon-sleep:analysis-confirmation-terminal',event=>closeTerminalGroup(event?.detail||{}));
 
 globalThis.PokemonSleepMultiCaptureConsistency={
   normalizeRevision,mergeDraft,overlayExistingBaseline,shouldStartNewGroupForRevision,upsertRevision,selectGroup,replaceActiveDraft,navigateReviewGroup,advanceReviewGroup,closeActiveGroup,getNavigationState,publishNavigation,

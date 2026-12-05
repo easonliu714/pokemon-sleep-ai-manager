@@ -5,7 +5,7 @@
 import assert from 'node:assert/strict';
 import {chromium} from 'playwright';
 import initSqlJs from 'sql.js';
-import {observePendingOperation} from './lib/g265-pending-operation-probe.mjs';
+import {observePendingOperation,requireOperationDeadline,observeLoadedBeforeDurable} from './lib/g265-pending-operation-probe.mjs';
 
 const base=new URL(process.env.BASE_URL||'http://127.0.0.1:4173/');
 assert.equal(base.hostname,'127.0.0.1');
@@ -23,6 +23,7 @@ const tabs=[];
 const bootReceipts=new WeakMap();
 // Shared across try/finally: timeout cleanup must see the actual bootstrap outcome.
 let collectionBootstrapTimedOut=false;
+let collectionInspectionTimedOut=false;
 try{
   await context.route('**/g265-collection-production-disposable',route=>route.fulfill({
     status:200,contentType:'text/html',body:'<!doctype html><html><head><title>G265 disposable collection</title></head><body><nav><button data-view="guide">Guide</button></nav><main></main></body></html>'
@@ -82,7 +83,10 @@ try{
   let durableProbe=null;
   let inspectOrdinal=0;
   async function observeInspection(page,phase,action){
-    return observePendingOperation(action,{
+    // The observer deliberately does not settle the primary. Bound the
+    // required caller separately using the existing bootstrap phase limit;
+    // a stalled renderer must reject the fixture before the outer 120s kill.
+    return requireOperationDeadline(()=>observePendingOperation(action,{
       emit:(event,detail)=>console.log('G265_COLLECTION_INSPECT_DIAGNOSTIC',phase,event,JSON.stringify(detail)),
       probe:async()=>{
         const session=await context.newCDPSession(page);
@@ -92,7 +96,10 @@ try{
           return 2;
         }finally{await session.detach();}
       }
-    });
+    }),{phase:'collection-inspect:'+phase,limitMs:BOOTSTRAP_PHASE_LIMIT_MS,onDeadline:error=>{
+      collectionInspectionTimedOut=true;
+      console.log('G265_COLLECTION_INSPECT_REQUIRED_DEADLINE',phase,error.code);
+    }});
   }
   async function getDurableProbe(){
     if(durableProbe)return durableProbe;
@@ -106,7 +113,7 @@ try{
     durableProbe=probe;
     return probe;
   }
-  async function inspect(page){
+  async function inspectLoaded(page){
     const id=++inspectOrdinal;
     console.log('G265_COLLECTION_INSPECT_BEGIN',id);
     await page.bringToFront();
@@ -118,6 +125,9 @@ try{
       return loadedRows;
     }));
     console.log('G265_COLLECTION_INSPECT_LOADED_NODE_ACK',id);
+    return {id,loadedRows};
+  }
+  async function inspectDurable({id,loadedRows}){
     const probe=await getDurableProbe();
     const durable=await observeInspection(probe,id+':durable',()=>probe.evaluate(async()=>{
       console.log('G265_COLLECTION_INSPECT_IDB_ENTER');
@@ -152,6 +162,9 @@ try{
     console.log('G265_COLLECTION_INSPECT_DURABLE_NODE_ACK',id);
     assert.equal(durable.hash,durable.revision?.sha256,'G265_COLLECTION_ORACLE_ATOMIC_SHA');
     return {...durable,loadedRows};
+  }
+  async function inspect(page){
+    return inspectDurable(await inspectLoaded(page));
   }
   async function submit(page,species){
     return page.evaluate(async value=>{
@@ -221,9 +234,14 @@ try{
   // Diagnose the exact durable revision after each tab's boot, without assuming
   // that separate asynchronous initialization paths share one generation.
   // This is an observation-only probe: no synthetic write or retry is allowed.
-  const before=await inspect(writer);
-  const staleBefore=await inspect(stale);
-  const nativeBefore=await inspect(nativeProbe);
+  // Initial contenders are all booted and no fixture mutation has begun.
+  // The failure log repeatedly stopped on the second loaded read immediately
+  // after a durable oracle dispatch. Complete the original live loaded reads
+  // first, then one independent atomic IDB observation per receipt. No boot
+  // receipt, cached data, reload or retry may replace these live reads.
+  const [before,staleBefore,nativeBefore]=await observeLoadedBeforeDurable(
+    [writer,stale,nativeProbe],{readLoaded:inspectLoaded,readDurable:inspectDurable});
+
   const revisionEvidence={
     writer:{generation:before.revision?.generation,revisionSha:before.revision?.sha256,bytesSha:before.hash,loadedRows:before.loadedRows.length},
     stale:{generation:staleBefore.revision?.generation,revisionSha:staleBefore.revision?.sha256,bytesSha:staleBefore.hash,loadedRows:staleBefore.loadedRows.length},
@@ -292,6 +310,6 @@ try{
   // A timed-out Playwright command must not keep the job alive during cleanup.
   // Closing the owning Browser terminates all disposable tabs; on the normal
   // path retain the original per-tab cleanup for independent positive tests.
-  if(!collectionBootstrapTimedOut)await Promise.all(tabs.map(p=>p.close().catch(()=>{})));
+  if(!collectionBootstrapTimedOut&&!collectionInspectionTimedOut)await Promise.all(tabs.map(p=>p.close().catch(()=>{})));
   await browser.close();
 }

@@ -151,6 +151,7 @@ export function installPerImageRuntimeContext(scope=globalThis){
 
   function repairRevisionBinding(revision){
     if(!revision)return {status:'NO_REVISION'};
+    if(['BOUND_ATOMIC','UNBOUND_NO_CONTEXT','UNBOUND_NO_EXACT_CONTEXT'].includes(revision.identity_binding_status))return {status:'ATOMIC_RECEIPT_UNCHANGED'};
     const revisionItem=text(revision.image_sha256||revision.item_id);
     const id=assignmentSnapshot.has(revisionItem)?revisionItem:activeItemId;
     if(!id)return {status:'NO_MATCHED_ITEM'};

@@ -151,9 +151,27 @@ function escapeHtml(value){return String(value??'').replace(/[&<>"']/g,char=>({'
 function runtimeTrace(scope,event,detail={}){const payload={version:GROUP_BOUND_REVIEW_SESSION_VERSION,...detail};scope.UpdateCenterLiveDebug?.record?.(event,payload);scope.DebugTrace?.record?.('ai_review',event,{status:detail.status||'completed',details:payload});}
 function findGroupForRevision(consistency,revision){
   const state=consistency?.getState?.()||{},analysisId=text(revision?.analysis_id);
-  if(analysisId){const exact=(state.groups||[]).find(group=>text(group?.latest_revision?.analysis_id)===analysisId||(group?.revisions||[]).some(row=>text(row?.analysis_id)===analysisId));if(exact)return exact;}
+  // Missing-exact receipts have no identity authority. Only a unique, open,
+  // explicitly isolated core group containing this exact analysis may ingest.
+  // Never let a residual context or a historical bound group supply authority.
+  if(revision?.identity_binding_status==='UNBOUND_NO_EXACT_CONTEXT'){
+    if(!analysisId)return null;
+    const exact=(state.groups||[]).filter(group=>text(group?.latest_revision?.analysis_id)===analysisId||(group?.revisions||[]).some(row=>text(row?.analysis_id)===analysisId));
+    if(exact.length!==1)return null;
+    const group=exact[0];
+    return group.unbound_exact===true&&group.status!=='closed'&&!group.identity_key&&!group.identity_context&&!group.draft?.analysis_target_context?group:null;
+  }
+  if(analysisId){const exact=(state.groups||[]).find(group=>text(group?.latest_revision?.analysis_id)===analysisId||(group?.revisions||[]).some(row=>text(row?.analysis_id)===analysisId));if(exact)return exact.unbound_exact?null:exact;}
   const context=revision?.identity_context||null,key=context?globalThis.PokemonSleepAnalysisTargetIdentity?.analysisTargetIdentityKey?.(context):null;
   return key?(state.groups||[]).find(group=>text(group?.identity_key)===text(key))||null:null;
+}
+// Selected/merged events can arrive independently of the saved-revision listener.
+// Missing-exact receipts must use the same exact isolated membership contract.
+export function allowsMissingExactReviewEvent(consistency,detail={}){
+  const revision=detail?.revision;
+  if(revision?.identity_binding_status!=='UNBOUND_NO_EXACT_CONTEXT')return true;
+  const group=findGroupForRevision(consistency,revision);
+  return Boolean(group&&text(group.id)===text(detail.group_id)&&!detail.identity_context&&!detail.draft?.analysis_target_context);
 }
 function hideLegacyConflictJson(root){for(const detail of root?.querySelectorAll?.('#captureGroupStatus details')||[]){if(text(detail.querySelector('summary')?.textContent).includes('欄位衝突'))detail.hidden=true;}}
 function renderHumanConflictPanel(scope,model,groupId){
@@ -181,11 +199,12 @@ export function installGroupBoundReviewSessionCache(scope=globalThis,{coreWriter
   };
   const onSelected=event=>{
     const detail=event?.detail||{},id=text(detail.group_id);if(!id)return;
+    if(!allowsMissingExactReviewEvent(consistency,detail)){event?.stopImmediatePropagation?.();runtimeTrace(scope,'v042743_review_event_bind_blocked',{group_id:id,status:'blocked',reason:'MISSING_EXACT_GROUP_MISMATCH'});return;}
     if(detail.reason===GROUP_BOUND_REVIEW_SESSION_REASON){model.activate(id);renderHumanConflictPanel(scope,model,id);return;}
     if(MANUAL_SAVE_REASONS.has(text(detail.reason))){model.activate(id);model.manualReplace(id,detail.draft||{});renderHumanConflictPanel(scope,model,id);runtimeTrace(scope,'v042743_manual_save_promoted_to_session_cache',{group_id:id,status:'completed'});return;}
     model.activate(id,detail.draft||{});renderHumanConflictPanel(scope,model,id);scheduleReseed(id,`group_selected:${detail.reason||'unknown'}`);
   };
-  const onMerged=event=>{const detail=event?.detail||{},id=text(detail.group_id);if(!id)return;model.activate(id,detail.draft||{});renderHumanConflictPanel(scope,model,id);scheduleReseed(id,'active_group_merged');};
+  const onMerged=event=>{const detail=event?.detail||{},id=text(detail.group_id);if(!id)return;if(!allowsMissingExactReviewEvent(consistency,detail)){event?.stopImmediatePropagation?.();runtimeTrace(scope,'v042743_review_event_bind_blocked',{group_id:id,status:'blocked',reason:'MISSING_EXACT_GROUP_MISMATCH'});return;}model.activate(id,detail.draft||{});renderHumanConflictPanel(scope,model,id);scheduleReseed(id,'active_group_merged');};
   const onRevision=event=>{
     const revision=event?.detail?.revision||event?.detail||{};if(revision?.analysis_type!=='ai')return;
     const group=findGroupForRevision(consistency,revision);if(!group){runtimeTrace(scope,'v042743_revision_session_bind_blocked',{analysis_id:revision?.analysis_id||null,status:'blocked',reason:'GROUP_NOT_RESOLVED'});return;}

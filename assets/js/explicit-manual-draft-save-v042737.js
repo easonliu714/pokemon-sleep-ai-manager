@@ -195,8 +195,10 @@ export function rebindVisibleAuthorityForSave(consistency,expected={}){
 
 export function promoteExplicitManualSaveAuthority({scope=globalThis,consistency=scope?.PokemonSleepMultiCaptureConsistency,expected={},draft={},coreWriter=productionCoreDraftWriter,fallbackWriter=null}={}){
   if(!consistency||typeof consistency.getState!=='function')return {ok:false,status:'CONSISTENCY_NOT_READY'};
+  expected=clone(expected);
   const match=revisionAuthorityMatches(expected,consistency.getState());
   if(!match.ok)return match;
+  if(match.group.status==='closed')return {ok:false,status:'GROUP_CLOSED'};
   const sourceMatch=exactSourceAuthorityMatches(expected,match.group);
   if(!sourceMatch.ok)return sourceMatch;
   const formAuthority=scope?.PokemonSleepReviewGroupAuthorityV042718||null;
@@ -210,33 +212,81 @@ export function promoteExplicitManualSaveAuthority({scope=globalThis,consistency
   if(!formAuthority||typeof formAuthority.close!=='function'||typeof formAuthority.acceptCoreDraft!=='function')return {ok:false,status:'FORM_AUTHORITY_PROMOTION_UNAVAILABLE'};
 
   const groupId=text(expected.group_id),beforeDraft=clone(match.group.draft||{});
+  let writtenDraft=null;
+  // The core writer targets the active group. Never compensate into another
+  // group, newer revision or independently changed draft after reentrant callbacks.
+  const exactCurrent=()=>{
+    const current=revisionAuthorityMatches(expected,consistency.getState());
+    return current.ok&&exactSourceAuthorityMatches(expected,current.group).ok&&current.group.status!=='closed'?current.group:null;
+  };
   const rollback=()=>{
     try{
-      coreWriter(clone(beforeDraft),{reason:'v042742_manual_save_authority_promotion_rollback'});
+      const current=exactCurrent();
+      if(!current||!writtenDraft||!same(current.draft,writtenDraft))return false;
+      const restored=coreWriter(clone(beforeDraft),{reason:'v042742_manual_save_authority_promotion_rollback',captureReceipt:true});
+      const rollbackGroup=exactCurrent();
+      if(text(restored?.id)!==groupId||!rollbackGroup||!same(rollbackGroup.draft,beforeDraft))return false;
       formAuthority.close(groupId);
-      const rollbackGroup=(consistency.getState()?.groups||[]).find(row=>text(row?.id)===groupId);
-      formAuthority.acceptCoreDraft(groupId,clone(rollbackGroup?.draft||beforeDraft),{reason:'v042742_manual_save_authority_promotion_rollback'});
-      return true;
+      const afterClose=exactCurrent();
+      if(!afterClose||!same(afterClose.draft,beforeDraft))return false;
+      const record=formAuthority.acceptCoreDraft(groupId,clone(beforeDraft),{reason:'v042742_manual_save_authority_promotion_rollback'});
+      const finalGroup=exactCurrent();
+      return Boolean(finalGroup&&same(finalGroup.draft,beforeDraft)&&same(record?.draft,beforeDraft));
     }catch{return false;}
   };
 
   try{
-    const saved=coreWriter(clone(draft),{reason:MANUAL_SAVE_AUTHORITY_PROMOTION_REASON});
+    const saved=coreWriter(clone(draft),{reason:MANUAL_SAVE_AUTHORITY_PROMOTION_REASON,captureReceipt:true});
     if(text(saved?.id)!==groupId)throw new Error('CORE_DRAFT_TARGET_MISMATCH');
+    writtenDraft=clone(saved.draft||{});
     const postState=consistency.getState(),postMatch=revisionAuthorityMatches(expected,postState);
     if(!postMatch.ok)throw Object.assign(new Error(postMatch.status),{promotion_status:postMatch.status});
     const postSource=exactSourceAuthorityMatches(expected,postMatch.group);
     if(!postSource.ok)throw Object.assign(new Error(postSource.status),{promotion_status:postSource.status});
     const coreGroup=(postState?.groups||[]).find(row=>text(row?.id)===groupId);
     if(!coreGroup)throw new Error('GROUP_NOT_FOUND_AFTER_CORE_WRITE');
+    if(!same(coreGroup.draft,writtenDraft))throw new Error('CORE_DRAFT_CHANGED_AFTER_WRITE');
     formAuthority.close(groupId);
-    const record=formAuthority.acceptCoreDraft(groupId,clone(coreGroup.draft||{}),{reason:MANUAL_SAVE_AUTHORITY_PROMOTION_REASON});
-    if(!record?.draft||!same(record.draft,coreGroup.draft))throw new Error('IMMUTABLE_AUTHORITY_PROMOTION_MISMATCH');
+    const afterClose=exactCurrent();
+    if(!afterClose||!same(afterClose.draft,writtenDraft))throw new Error('MANUAL_SAVE_AUTHORITY_CHANGED_AFTER_CLOSE');
+    const record=formAuthority.acceptCoreDraft(groupId,clone(writtenDraft),{reason:MANUAL_SAVE_AUTHORITY_PROMOTION_REASON});
+    const finalGroup=exactCurrent();
+    if(!finalGroup||!same(finalGroup.draft,writtenDraft)||!record?.draft||!same(record.draft,writtenDraft))throw new Error('IMMUTABLE_AUTHORITY_PROMOTION_MISMATCH');
     return {ok:true,status:'AUTHORITY_PROMOTED',group_id:groupId,draft:clone(coreGroup.draft),record:clone(record)};
   }catch(error){
     const rollback_ok=rollback();
-    return {ok:false,status:error?.promotion_status||'AUTHORITY_PROMOTION_FAILED',error_code:error?.message||String(error),rollback_ok};
+    return {ok:false,status:error?.promotion_status||'AUTHORITY_PROMOTION_FAILED',error_code:error?.message||String(error),rollback_ok,reconciliation_required:!rollback_ok};
   }
+}
+
+// An uncertain promotion must not be cleared by a UI event or revision change.
+// Arm before invoking the writer to cover synchronous reentrant callbacks.
+// The hold is per original group and carries the exact attempted receipt.
+// No implicit clear API: persisted reload/reconciliation remains a separate Gate.
+export function createManualSaveReconciliationGuard(){
+  const holds=new Map();
+  const getHold=groupId=>{const record=holds.get(text(groupId));return record?clone(record):null;};
+  const run=(expected,operation)=>{
+    const receipt=clone(expected||{}),id=text(receipt.group_id);
+    if(!id)return {ok:false,status:'MISSING_GROUP_ID'};
+    if(holds.has(id))return {ok:false,status:'MANUAL_SAVE_RECONCILIATION_REQUIRED',reconciliation_required:true};
+    holds.set(id,{...receipt,status:'PROMOTION_IN_FLIGHT'});
+    try{
+      const result=operation(receipt);
+      if(!result||result.reconciliation_required===true){
+        holds.set(id,{...receipt,status:'MANUAL_SAVE_RECONCILIATION_REQUIRED'});
+        return result||{ok:false,status:'MANUAL_SAVE_RECONCILIATION_REQUIRED',reconciliation_required:true};
+      }
+      // The actual promotion reports either verified success, successful
+      // compensation or pre-write rejection without uncertainty.
+      holds.delete(id);
+      return result;
+    }catch(error){
+      holds.set(id,{...receipt,status:'MANUAL_SAVE_RECONCILIATION_REQUIRED'});
+      return {ok:false,status:'MANUAL_SAVE_RECONCILIATION_REQUIRED',reconciliation_required:true,error_code:error?.message||String(error)};
+    }
+  };
+  return {getHold,run};
 }
 
 export function installExplicitManualDraftSave(scope=globalThis){
@@ -251,7 +301,8 @@ export function installExplicitManualDraftSave(scope=globalThis){
     trace(scope,'v042738_implicit_draft_write_blocked',{reason,status:'blocked',active_group_id:consistency.getState()?.active_group_id||null});return null;
   };
 
-  const persistManualDraft=(draft,expected)=>promoteExplicitManualSaveAuthority({scope,consistency,expected,draft,coreWriter:productionCoreDraftWriter,fallbackWriter:originalReplace});
+  const reconciliation=createManualSaveReconciliationGuard();
+  const persistManualDraft=(draft,expected)=>reconciliation.run(expected,receipt=>promoteExplicitManualSaveAuthority({scope,consistency,expected:receipt,draft,coreWriter:productionCoreDraftWriter,fallbackWriter:originalReplace}));
   let authority=null,authoritativeDraft=null,lastStatus=null,lastDriftSignature='',projectionSequence=0;
   const touched=new Set();
   const root=()=>scope.document?.getElementById?.('analysisConfirmationWorkbench')||null;
@@ -269,22 +320,23 @@ export function installExplicitManualDraftSave(scope=globalThis){
   };
   const currentClassification=()=>{const currentRoot=root();if(!currentRoot||!authoritativeDraft)return {clean:true,manual_dirty:false,unauthorized_drift:false,manual_keys:[],unauthorized_keys:[]};const snapshots=snapshotForm(currentRoot,authoritativeDraft);return classifyFormSnapshot({...snapshots,touched_keys:[...touched]});};
   const traceSystemDrift=state=>{if(!state.unauthorized_drift)return;const signature=state.unauthorized_keys.join('|');if(signature===lastDriftSignature)return;lastDriftSignature=signature;trace(scope,'v042738_system_dom_drift_isolated',{group_id:authority?.group_id||null,fields:state.unauthorized_keys,status:'isolated',write_authority:false,navigation_blocked:false});};
-  const refreshDirtyStatus=()=>{const state=currentClassification();if(state.manual_dirty){setStatus('有尚未儲存的人工修改。請先儲存或還原，才能切換寶可夢或確認處置。','pending');return state;}traceSystemDrift(state);if(!lastStatus||['pending','error'].includes(lastStatus.kind))setStatus(state.unauthorized_drift?'目前沒有尚未儲存的人工修改；系統顯示差異不具寫入權，切換時會直接丟棄。':'目前沒有尚未儲存的人工修改。','');return state;};
+  const refreshDirtyStatus=()=>{const state=currentClassification();if(reconciliation.getHold(authority?.group_id)){setStatus('人工儲存結果未確認：本群組暫停儲存及確認處置；重新選取或還原表單不會解除。','error');return state;}if(state.manual_dirty){setStatus('有尚未儲存的人工修改。請先儲存或還原，才能切換寶可夢或確認處置。','pending');return state;}traceSystemDrift(state);if(!lastStatus||['pending','error'].includes(lastStatus.kind))setStatus(state.unauthorized_drift?'目前沒有尚未儲存的人工修改；系統顯示差異不具寫入權，切換時會直接丟棄。':'目前沒有尚未儲存的人工修改。','');return state;};
   const mount=()=>{const area=confirmation();if(!area)return false;let panel=area.querySelector('#manualDraftAuthorityV042738');if(!panel){panel=scope.document.createElement('section');panel.id='manualDraftAuthorityV042738';panel.className='notice';panel.innerHTML='<strong>人工修改 Authority</strong><br><span>切換寶可夢不會自動保存表單。只有按「儲存人工修改」才會永久覆寫目前草稿。</span><div class="buttons"><button type="button" id="saveManualAnalysisDraftV042738">儲存人工修改</button><button type="button" id="revertManualAnalysisDraftV042738" class="secondary">還原目前草稿</button></div><div id="manualDraftStatusV042738" class="notice"></div>';const nav=area.querySelector('.analysis-review-navigation');(nav||area.querySelector('header'))?.insertAdjacentElement('afterend',panel);panel.querySelector('#saveManualAnalysisDraftV042738').onclick=saveManual;panel.querySelector('#revertManualAnalysisDraftV042738').onclick=()=>revertManual('user_revert');}if(lastStatus)setStatus(lastStatus.message,lastStatus.kind);else refreshDirtyStatus();return true;};
   const acceptDetail=(detail={},reason='selected')=>{if(isLegacyCorrectedConfirmationEvent(detail))return false;authority=revisionAuthorityFromDetail(detail);authoritativeDraft=repairDraft(detail);touched.clear();lastStatus=null;lastDriftSignature='';mount();refreshDirtyStatus();trace(scope,'v042738_manual_authority_refreshed',{reason,group_id:authority.group_id,analysis_id:authority.analysis_id,revision_no:authority.revision_no,status:'completed',partial_merge:true});return true;};
   const scheduleAuthoritativeRender=(detail={},reason='core_event')=>{const expected=revisionAuthorityFromDetail(detail),token=++projectionSequence;if(!expected.group_id||!expected.analysis_id||expected.revision_no==null)return token;queueMicrotask(()=>{if(token!==projectionSequence)return;const match=revisionAuthorityMatches(expected,consistency.getState());if(!match.ok||text(authority?.group_id)!==text(expected.group_id)){trace(scope,'v042739_authoritative_render_skipped',{reason,status:'blocked',match_status:match.status||null,expected_group_id:expected.group_id,active_group_id:consistency.getState()?.active_group_id||null});return;}const projected=projectAuthoritativeForm(root(),authoritativeDraft||{});trace(scope,'v042739_authoritative_render_committed',{reason,status:'completed',group_id:expected.group_id,analysis_id:expected.analysis_id,revision_no:expected.revision_no,field_count:projected.length,fields:projected,legacy_dom_writer_count:0,single_confirmation_authority:true});refreshDirtyStatus();});return token;};
   function revertManual(reason='manual_revert'){if(!authority?.group_id)return false;touched.clear();lastDriftSignature='';lastStatus={message:'已還原為目前群組的已儲存草稿。',kind:'success'};consistency.selectGroup?.(authority.group_id,{reason:`${reason}_v042738`});trace(scope,'v042738_manual_draft_reverted',{group_id:authority.group_id,reason,status:'completed'});return true;}
   function saveManual(){
     const currentRoot=root();if(!currentRoot||!authority)return {ok:false,status:'NO_ACTIVE_CONFIRMATION'};
+    const expected=clone(authority);if(reconciliation.getHold(expected.group_id)){refreshDirtyStatus();return {ok:false,status:'MANUAL_SAVE_RECONCILIATION_REQUIRED',reconciliation_required:true};}
     const classification=currentClassification();if(!classification.manual_dirty){traceSystemDrift(classification);setStatus(classification.unauthorized_drift?'沒有需要儲存的人工修改；系統顯示差異不會寫回草稿。':'沒有需要儲存的人工修改。','');return {ok:true,status:'NO_MANUAL_CHANGES',discarded_system_drift:classification.unauthorized_keys};}
-    let match=revisionAuthorityMatches(authority,consistency.getState());if(!match.ok&&match.status==='GROUP_MISMATCH')match=rebindVisibleAuthorityForSave(consistency,authority);
+    let match=revisionAuthorityMatches(expected,consistency.getState());if(!match.ok&&match.status==='GROUP_MISMATCH')match=rebindVisibleAuthorityForSave(consistency,expected);
     if(!match.ok){setStatus(`儲存已阻擋：${match.status}。分析 revision 已改變，請重新覆核。`,'error');trace(scope,'v042738_manual_draft_save_blocked',{...match,status:'blocked'});return match;}
-    const patched=applyManualPatch(match.group.draft,currentRoot,classification.manual_keys),persisted=persistManualDraft(patched,authority);
-    if(!persisted.ok){setStatus(`儲存已阻擋：${persisted.status}。Authority Promotion 未完成，請重新覆核。`,'error');trace(scope,'v042742_manual_save_authority_promotion_blocked',{...persisted,group_id:authority.group_id,analysis_id:authority.analysis_id,revision_no:authority.revision_no,status:'blocked'});return persisted;}
+    const patched=applyManualPatch(match.group.draft,currentRoot,classification.manual_keys),persisted=persistManualDraft(patched,expected);
+    if(!persisted.ok){if(text(authority?.group_id)===text(expected.group_id))setStatus(persisted.reconciliation_required?`儲存未完成：${persisted.status}。原群組可能已部分變更，請重新覆核，不要直接重試。`:`儲存已阻擋：${persisted.status}。Authority Promotion 未完成，請重新覆核。`,'error');trace(scope,'v042742_manual_save_authority_promotion_blocked',{...persisted,group_id:expected.group_id,analysis_id:expected.analysis_id,revision_no:expected.revision_no,status:'blocked'});return persisted;}
     authoritativeDraft=clone(persisted.draft||patched);touched.clear();lastDriftSignature='';lastStatus={message:'人工修改已儲存到目前寶可夢草稿。',kind:'success'};consistency.selectGroup?.(authority.group_id,{reason:EXPLICIT_MANUAL_DRAFT_SAVE_REASON});trace(scope,'v042742_manual_save_authority_promoted',{group_id:authority.group_id,analysis_id:authority.analysis_id,revision_no:authority.revision_no,promotion_status:persisted.status,status:'completed'});trace(scope,'v042738_manual_draft_saved',{group_id:authority.group_id,analysis_id:authority.analysis_id,revision_no:authority.revision_no,field_count:classification.manual_keys.length,fields:classification.manual_keys,discarded_system_drift:classification.unauthorized_keys,status:'completed'});return {ok:true,status:'SAVED',promotion_status:persisted.status,manual_keys:classification.manual_keys,discarded_system_drift:classification.unauthorized_keys};
   }
 
-  const guardAction=event=>{const id=event?.target?.id;if(!['previousAnalysisGroup','nextAnalysisGroup','applyConfirmedAnalysis'].includes(id))return;const classification=currentClassification(),policy=confirmationActionPolicy({action:id,classification});if(!policy.allowed){event.preventDefault?.();event.stopImmediatePropagation?.();event.stopPropagation?.();setStatus('操作已阻擋：請先「儲存人工修改」或「還原目前草稿」。','pending');trace(scope,'v042738_confirmation_action_blocked',{action:id,group_id:authority?.group_id||null,manual_dirty:true,system_drift:classification.unauthorized_drift,status:'blocked'});return;}if(policy.discard_system_drift){traceSystemDrift(classification);if(policy.prepare_authoritative_apply){const projected=projectAuthoritativeForm(root(),authoritativeDraft||{});trace(scope,'v042738_authoritative_apply_projection',{group_id:authority?.group_id||null,field_count:projected.length,fields:projected,status:'completed'});}else trace(scope,'v042738_navigation_system_drift_discarded',{action:id,group_id:authority?.group_id||null,fields:classification.unauthorized_keys,status:'completed'});}};
+  const guardAction=event=>{const id=event?.target?.id;if(!['previousAnalysisGroup','nextAnalysisGroup','applyConfirmedAnalysis'].includes(id))return;if(id==='applyConfirmedAnalysis'&&reconciliation.getHold(authority?.group_id)){event.preventDefault?.();event.stopImmediatePropagation?.();event.stopPropagation?.();refreshDirtyStatus();return;}const classification=currentClassification(),policy=confirmationActionPolicy({action:id,classification});if(!policy.allowed){event.preventDefault?.();event.stopImmediatePropagation?.();event.stopPropagation?.();setStatus('操作已阻擋：請先「儲存人工修改」或「還原目前草稿」。','pending');trace(scope,'v042738_confirmation_action_blocked',{action:id,group_id:authority?.group_id||null,manual_dirty:true,system_drift:classification.unauthorized_drift,status:'blocked'});return;}if(policy.discard_system_drift){traceSystemDrift(classification);if(policy.prepare_authoritative_apply){const projected=projectAuthoritativeForm(root(),authoritativeDraft||{});trace(scope,'v042738_authoritative_apply_projection',{group_id:authority?.group_id||null,field_count:projected.length,fields:projected,status:'completed'});}else trace(scope,'v042738_navigation_system_drift_discarded',{action:id,group_id:authority?.group_id||null,fields:classification.unauthorized_keys,status:'completed'});}};
   const markTouched=event=>{const currentRoot=root();if(!currentRoot||!currentRoot.contains?.(event.target))return;if(event.isTrusted===false)return;const key=nodeKey(event.target);if(!key)return;touched.add(key);refreshDirtyStatus();};
   const suppressLegacyCorrectedEvent=event=>{if(!isLegacyCorrectedConfirmationEvent(event?.detail||{}))return;event.preventDefault?.();event.stopImmediatePropagation?.();event.stopPropagation?.();trace(scope,'v042739_legacy_corrected_event_suppressed',{status:'blocked',group_id:event?.detail?.group_id||null,event_type:event?.type||null,legacy_source:'v042718_form_authority_corrected',single_confirmation_authority:true});};
   const preserveReviewFocusOnRevision=()=>{const before=consistency.getState()?.active_group_id||null;if(!before)return;queueMicrotask(()=>{const state=consistency.getState(),after=state?.active_group_id||null;if(!shouldRestoreReviewFocus(before,after,state))return;consistency.selectGroup?.(before,{reason:'v042740_background_revision_preserve_review_focus'});trace(scope,'v042740_background_revision_focus_restored',{status:'completed',preserved_group_id:before,background_group_id:after});});};
@@ -298,9 +350,9 @@ export function installExplicitManualDraftSave(scope=globalThis){
     scope.document.addEventListener('input',markTouched,true);scope.document.addEventListener('change',markTouched,true);scope.document.addEventListener('click',guardAction,true);setTimeout(mount,0);
   }
 
-  const api={version:EXPLICIT_MANUAL_DRAFT_SAVE_VERSION,single_confirmation_authority_version:SINGLE_CONFIRMATION_AUTHORITY_VERSION,review_session_authority_version:REVIEW_SESSION_AUTHORITY_VERSION,date_control_projection_version:DATE_CONTROL_PROJECTION_VERSION,manual_save_authority_promotion_version:MANUAL_SAVE_AUTHORITY_PROMOTION_VERSION,
-    saveManualDraft:(draft,expected)=>{const match=revisionAuthorityMatches(expected,consistency.getState());if(!match.ok){trace(scope,'v042738_manual_api_save_blocked',{...match,status:'blocked'});return match;}const persisted=persistManualDraft(clone(draft),expected);if(!persisted.ok){trace(scope,'v042742_manual_api_save_promotion_blocked',{...persisted,status:'blocked'});return persisted;}trace(scope,'v042742_manual_api_save_promoted',{group_id:expected.group_id,promotion_status:persisted.status,status:'completed'});return {ok:true,status:'SAVED',promotion_status:persisted.status,group_id:expected.group_id};},
-    getState:()=>({authority:clone(authority),touched_keys:[...touched],classification:currentClassification(),last_status:clone(lastStatus),projection_sequence:projectionSequence,core_writer_ready:typeof productionCoreDraftWriter==='function',core_writer_load_error:productionCoreWriterLoadError}),refresh:()=>{mount();return refreshDirtyStatus();},legacy_replace_reference:legacyReplace};
+  const api={getReconciliationHold:groupId=>reconciliation.getHold(groupId),version:EXPLICIT_MANUAL_DRAFT_SAVE_VERSION,single_confirmation_authority_version:SINGLE_CONFIRMATION_AUTHORITY_VERSION,review_session_authority_version:REVIEW_SESSION_AUTHORITY_VERSION,date_control_projection_version:DATE_CONTROL_PROJECTION_VERSION,manual_save_authority_promotion_version:MANUAL_SAVE_AUTHORITY_PROMOTION_VERSION,
+    saveManualDraft:(draft,expected)=>{if(reconciliation.getHold(expected?.group_id))return {ok:false,status:'MANUAL_SAVE_RECONCILIATION_REQUIRED',reconciliation_required:true};const match=revisionAuthorityMatches(expected,consistency.getState());if(!match.ok){trace(scope,'v042738_manual_api_save_blocked',{...match,status:'blocked'});return match;}const persisted=persistManualDraft(clone(draft),expected);if(!persisted.ok){trace(scope,'v042742_manual_api_save_promotion_blocked',{...persisted,status:'blocked'});return persisted;}trace(scope,'v042742_manual_api_save_promoted',{group_id:expected.group_id,promotion_status:persisted.status,status:'completed'});return {ok:true,status:'SAVED',promotion_status:persisted.status,group_id:expected.group_id};},
+    getState:()=>({reconciliation_hold:reconciliation.getHold(authority?.group_id),authority:clone(authority),touched_keys:[...touched],classification:currentClassification(),last_status:clone(lastStatus),projection_sequence:projectionSequence,core_writer_ready:typeof productionCoreDraftWriter==='function',core_writer_load_error:productionCoreWriterLoadError}),refresh:()=>{mount();return refreshDirtyStatus();},legacy_replace_reference:legacyReplace};
   scope.PokemonSleepExplicitManualDraftSaveV042737=api;scope.PokemonSleepExplicitManualDraftSaveV042738=api;scope.PokemonSleepSingleConfirmationAuthorityV042739=api;scope.PokemonSleepReviewSessionAuthorityV042740=api;scope.PokemonSleepManualSaveAuthorityPromotionV042742=api;
   trace(scope,'v042742_manual_save_authority_promotion_ready',{status:'completed',core_writer_async_binding:true,strict_source_revision_authority:true,core_and_immutable_promotion:true,rollback_on_promotion_failure:true});trace(scope,'v042740_review_session_authority_ready',{status:'completed',implicit_navigation_write_disabled:true,explicit_save_only:true,revision_cas:true,visible_authority_rebind:true,background_revision_focus_preserved:true,partial_collection_merge:true,system_drift_navigation_blocked:false,authoritative_apply_projection:true,legacy_corrected_event_suppressed:true,legacy_manual_overlay_shadow_only:true,first_render_projector_shadow_only:true,single_confirmation_authority:true,date_control_projection:'ISO_DISPLAY_ONLY',manual_save_authority_promotion:true});return true;
 }

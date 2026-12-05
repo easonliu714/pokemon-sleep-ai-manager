@@ -177,7 +177,7 @@ console.log('PASS G265_NATIVE_BOOT_RECEIPT_NO_DUPLICATE_RENDERER_DISPATCH');
 // renderers after both real boots completed; bind the actual original ACK.
 const warroomFixture=fs.readFileSync('scripts/g265-warroom-production-native-durable.mjs','utf8');
 assert.match(warroomFixture,/const bootReceipts=new WeakMap\(\)/);
-assert.match(warroomFixture,/const receipt=await observePendingOperation\(\(\)=>page\.evaluate\(async\(\)=>\{/);
+assert.match(warroomFixture,/const receipt=await requiredWarroomPhase\('BOOT',\(\)=>observePendingOperation\(\(\)=>page\.evaluate\(async\(\)=>\{/);
 assert.match(warroomFixture,/window\.__g265Boot=await window\.__db\.initializeDatabase\(\);/);
 assert.match(warroomFixture,/return window\.__g265Boot;/);
 assert.match(warroomFixture,/bootReceipts\.set\(page,Object\.freeze\(receipt\)\)/);
@@ -187,6 +187,14 @@ assert.doesNotMatch(warroomFixture,/evaluate\(\(\)=>window\.__g265Boot\)/);
 assert.match(warroomFixture,/assert\.ok\(contenderBoots\.every\(b=>b\.boot_persist_skipped\)/);
 assert.match(warroomFixture,/G265_WARROOM_EXACT_IDB_BYTES_UNCHANGED/);
 console.log('PASS G265_WARROOM_ORIGINAL_BOOT_RECEIPT_NO_DUPLICATE_DISPATCH');
+assert.match(warroomFixture,/const WARROOM_REQUIRED_PHASE_LIMIT_MS=45000/);
+assert.match(warroomFixture,/phase:'warroom:'\+phase,limitMs:WARROOM_REQUIRED_PHASE_LIMIT_MS/);
+assert.match(warroomFixture,/return requiredWarroomPhase\('INSPECT_'\+ordinal,\(\)=>inspectOriginalPage\(page\)\)/);
+assert.match(warroomFixture,/return requiredWarroomPhase\('SUBMIT',\(\)=>page\.evaluate/);
+assert.match(warroomFixture,/const refresh=await requiredWarroomPhase\('SEED_REFRESH_'\+bootIndex,\(\)=>seed\.evaluate/);
+assert.match(warroomFixture,/if\(warroomRequiredPhaseTimedOut\)\{\s*try\{\s*await requireOperationDeadline\(\(\)=>browser\.close\(\),\{/);
+assert.match(requiredJob,/run: timeout --signal=TERM --kill-after=10s 120s node scripts\/g265-warroom-production-native-durable\.mjs/);
+console.log('PASS G265_WARROOM_REQUIRED_PHASE_AND_PROCESS_DEADLINE');
 
 
 // Seed refresh must complete in the original real production boot invocation;
@@ -221,6 +229,12 @@ assert.match(weeklySeedFixture,/const loaded=window\.__db\.rows\('SELECT context
 assert.match(weeklySeedFixture,/const publicEvents=window\.__db\.rows\('SELECT COUNT\(\*\) AS n FROM public_event_master'\)/);
 assert.match(nativeJob,/timeout --signal=TERM --kill-after=10s 120s node/);
 replayTopologyContract('scripts/g265-pending-operation-probe-contract.mjs');
+// Required Weekly phases must reject a hang, never turn it into a pass.
+assert.match(weeklySeedFixture,/const WEEKLY_REQUIRED_PHASE_LIMIT_MS=45000/);
+assert.match(weeklySeedFixture,/phase:'weekly:'\+phase,limitMs:WEEKLY_REQUIRED_PHASE_LIMIT_MS/);
+for(const phase of ['SEED_BOOT_REFRESH','LOADED_INSPECT','DURABLE_INSPECT','WEEKLY_SUBMIT','BONUS_READ_FOREGROUND','BONUS_LOADED_READ','BONUS_ACK_LOSS','BONUS_STICKY_DENIAL'])assert.ok(weeklySeedFixture.includes("'"+phase+"'"));
+assert.match(weeklySeedFixture,/if\(!weeklyRequiredPhaseTimedOut\)await Promise\.all\(pages\.map/);
+
 
 // Collection observations must keep live loaded rows separate from a native
 // readonly durable oracle; neither can substitute for the other.
@@ -239,6 +253,12 @@ assert.match(collectionFixture,/G265_STALE_MUST_NOT_OVERWRITE_IDB_PRIMARY/);
 assert.match(collectionFixture,/G265_REAL_STORAGE_NATIVE_STALE_REVISION_MUST_REFUSE_LEASE/);
 for(const phase of ['LOADED_ENTER','LOADED_RETURN','LOADED_NODE_ACK','IDB_ENTER','IDB_OPEN_ACK','IDB_TX_ACK','DIGEST_ACK','IDB_RETURN','DURABLE_NODE_ACK'])
   assert.ok(collectionFixture.includes('G265_COLLECTION_INSPECT_'+phase));
+
+assert.match(collectionFixture,/async function inspectLoaded\(page\)/);
+assert.match(collectionFixture,/async function inspectDurable\(\{id,loadedRows\}\)/);
+assert.match(collectionFixture,/return inspectDurable\(await inspectLoaded\(page\)\)/);
+assert.match(collectionFixture,/const \[before,staleBefore,nativeBefore\]=await observeLoadedBeforeDurable\(\s*\[writer,stale,nativeProbe\],\{readLoaded:inspectLoaded,readDurable:inspectDurable\}\)/);
+
 console.log('PASS G265_COLLECTION_INDEPENDENT_DURABLE_ORACLE_NO_SUBSTITUTION');
 
 

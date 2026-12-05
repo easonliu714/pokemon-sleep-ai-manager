@@ -81,8 +81,14 @@ assert.doesNotMatch(successorSource,/activeItemId/,'v0.4.27.34 must not use muta
 
 // Lock the two predecessor hazards proven by the Android recording.
 assert.match(v33Source,/assignmentSnapshot\.has\(revisionItem\)\?revisionItem:activeItemId/,'v0.4.27.33 mutable fallback is the physical predecessor defect being superseded');
-assert.match(predecessorSource,/const context=clone\(activeContext\)/);
-assert.match(predecessorSource,/revision\.identity_context=context/,'legacy listener can overwrite revision identity from mutable global context unless v0.4.27.34 rebinds first');
+const historical=fs.readFileSync('tests/fixtures/g265-analysis-target-identity-legacy-source-6999f663.txt','utf8');
+assert.match(historical,/const context=clone\(activeContext\)/);
+assert.match(historical,/revision\.identity_context=context/,'historical mutable listener hazard preserved');
+assert.match(predecessorSource,/captureRevisionTargetContext/);
+assert.doesNotMatch(predecessorSource,/INSERT OR REPLACE INTO image_analysis_target_binding/);
+const atomicReceipt={image_sha256:'img-clodsire',identity_binding_status:'BOUND_ATOMIC',identity_context:structuredClone(contexts['img-tinkatink'])};
+assert.equal(enforceRevisionBoundTargetContext(scope,atomicReceipt).status,'ATOMIC_RECEIPT_UNCHANGED');
+assert.equal(atomicReceipt.identity_context.capture_group_id,'capture-tinkatink');
 
 console.log(JSON.stringify({
   status:'PASS',
