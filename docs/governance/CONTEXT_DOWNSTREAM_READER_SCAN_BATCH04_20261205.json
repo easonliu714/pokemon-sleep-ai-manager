@@ -1,0 +1,197 @@
+{
+  "schema": "pokemon-sleep-gov02-downstream-reader-scan/v1",
+  "status": "NON_AUTHORITATIVE_PARTIAL",
+  "ref": "64e703ea5d96b9abdaffec237c87c004e60adeaf",
+  "inventory_blob": "29f41a8eff5800f977fa9658d577411ed79d0264",
+  "prior_scan_blob": "29d7d81efb51cf697f96d0af0562227e9a5a0937",
+  "governance_parent": "538d5dbed8030328af40a22fe1cf05699b06627c",
+  "scope": "4 next unchanged unscanned scripts plus new default evolution read-only contract; smaller batch after tool-call budget exhaustion.",
+  "inventory_delta": {
+    "added": [
+      {
+        "path": "scripts/g265-evolution-public-noop-readonly-contract.mjs",
+        "blob": "0f06c0823edddce1b8f5dd7ee00185665cffcbae",
+        "workflow": ".github/workflows/regression-gate.yml",
+        "reason": "new required default evolution no-op contract"
+      }
+    ],
+    "previous_total": 340,
+    "candidate_total": 341
+  },
+  "results": [
+    {
+      "path": "scripts/v0428-g75e3c6c-multislot-first-party-observation-contract.mjs",
+      "sha": "f3b471c27ef4581746044d06a5064f096acb94c9",
+      "chars": 8781,
+      "verified": true,
+      "exact_canonical_mentions": [],
+      "possible_indirect_readers": [
+        {
+          "line": 121,
+          "text": "const source=fs.readFileSync('assets/js/ingredient-probability-first-party-observation-contract.js','utf8');"
+        },
+        {
+          "line": 122,
+          "text": "for(const forbidden of ['fetch(', 'XMLHttpRequest', 'localStorage', 'sessionStorage', 'indexedDB', 'INSERT INTO', 'UPDATE ingredient_inventory', 'DELETE FROM', 'applyPayload(', 'dryRun('])assert.equal(source.includes(forbidden),false,`E3C-6C contract owns forbidden path: ${forbidden}`);"
+        },
+        {
+          "line": 130,
+          "text": "const ui=fs.readFileSync('assets/js/ingredient-probability-first-party-observation-ui.js','utf8');"
+        }
+      ],
+      "imports": [
+        {
+          "line": 1,
+          "text": "import assert from 'node:assert/strict';"
+        },
+        {
+          "line": 2,
+          "text": "import fs from 'node:fs';"
+        },
+        {
+          "line": 3,
+          "text": "import {"
+        },
+        {
+          "line": 11,
+          "text": "import {currentProductionAuthorityRegistry} from '../assets/js/production-authority-registry.js';"
+        }
+      ]
+    },
+    {
+      "path": "scripts/v0428-g75e3c6c-legacy-single-slot-compat-contract.mjs",
+      "sha": "bc11bb79100b6f737ed0ee44ff09deeacdf6a9b8",
+      "chars": 4481,
+      "verified": true,
+      "exact_canonical_mentions": [],
+      "possible_indirect_readers": [],
+      "imports": [
+        {
+          "line": 1,
+          "text": "import assert from 'node:assert/strict';"
+        },
+        {
+          "line": 2,
+          "text": "import {"
+        },
+        {
+          "line": 9,
+          "text": "import {"
+        }
+      ]
+    },
+    {
+      "path": "scripts/v0428-g75e3c6d-multislot-first-party-observation-ui-contract.mjs",
+      "sha": "a0b6d971bab0f41bb2e540ab124c14eb48e799bb",
+      "chars": 10007,
+      "verified": true,
+      "exact_canonical_mentions": [],
+      "possible_indirect_readers": [
+        {
+          "line": 140,
+          "text": "const ui=fs.readFileSync('assets/js/ingredient-probability-first-party-observation-ui.js','utf8');"
+        },
+        {
+          "line": 141,
+          "text": "const eligibilitySource=fs.readFileSync('assets/js/ingredient-probability-first-party-observation-ui-eligibility.js','utf8');"
+        },
+        {
+          "line": 154,
+          "text": "for(const forbidden of ['fetch(', 'XMLHttpRequest', 'localStorage', 'sessionStorage', 'indexedDB', 'INSERT INTO', 'UPDATE ', 'DELETE FROM', 'applyPayload(', 'dryRun('])assert.equal(eligibilitySource.includes(forbidden),false,`E3C-6D/6F eligibility resolver contains forbidden authority/write path: ${forbidden}`);"
+        }
+      ],
+      "imports": [
+        {
+          "line": 1,
+          "text": "import assert from 'node:assert/strict';"
+        },
+        {
+          "line": 2,
+          "text": "import fs from 'node:fs';"
+        },
+        {
+          "line": 3,
+          "text": "import {"
+        },
+        {
+          "line": 7,
+          "text": "import {"
+        },
+        {
+          "line": 11,
+          "text": "import {buildFirstPartyIngredientObservationUpdatePackage} from '../assets/js/ingredient-probability-first-party-observation-update.js';"
+        },
+        {
+          "line": 12,
+          "text": "import {currentProductionAuthorityRegistry} from '../assets/js/production-authority-registry.js';"
+        }
+      ]
+    },
+    {
+      "path": "scripts/ci-production-workflow-consolidation-contract.mjs",
+      "sha": "f823fd55698bbccc99b74c1d3aa9d008faa3a622",
+      "chars": 5610,
+      "verified": true,
+      "exact_canonical_mentions": [],
+      "possible_indirect_readers": [
+        {
+          "line": 66,
+          "text": "const runner=fs.readFileSync(runnerPath,'utf8');"
+        },
+        {
+          "line": 67,
+          "text": "const workflow=fs.readFileSync(replacement,'utf8');"
+        },
+        {
+          "line": 68,
+          "text": "const recipeWorkflow=fs.readFileSync(recipeAuthority,'utf8');"
+        }
+      ],
+      "imports": [
+        {
+          "line": 1,
+          "text": "import assert from 'node:assert/strict';"
+        },
+        {
+          "line": 2,
+          "text": "import fs from 'node:fs';"
+        }
+      ]
+    },
+    {
+      "path": "scripts/g265-evolution-public-noop-readonly-contract.mjs",
+      "sha": "0f06c0823edddce1b8f5dd7ee00185665cffcbae",
+      "chars": 2641,
+      "verified": true,
+      "exact_canonical_mentions": [],
+      "possible_indirect_readers": [
+        {
+          "line": 3,
+          "text": "import {readFileSync} from 'node:fs';"
+        },
+        {
+          "line": 18,
+          "text": "const guard=readFileSync(new URL('../assets/js/sqlite-direct-write-window-guard.js',import.meta.url),'utf8');"
+        },
+        {
+          "line": 19,
+          "text": "const source=readFileSync(new URL('../assets/js/analysis-confirmation-evolution-authority.js',import.meta.url),'utf8');"
+        }
+      ],
+      "imports": [
+        {
+          "line": 2,
+          "text": "import assert from 'node:assert/strict';"
+        },
+        {
+          "line": 3,
+          "text": "import {readFileSync} from 'node:fs';"
+        }
+      ]
+    }
+  ],
+  "previous_scanned": 43,
+  "scanned_total": 48,
+  "unscanned_count": 293,
+  "limitations": "Literal and potential indirect reader scan only; full transitive graph, historical closure scope and compatibility not verified. Prior scans pinned to earlier refs. No authority switch."
+}
