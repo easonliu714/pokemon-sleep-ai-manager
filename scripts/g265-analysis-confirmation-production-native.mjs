@@ -89,6 +89,8 @@ try{
       pokemon:read(db,'pokemon',"SELECT pokemon_id,nickname,level,source_update_id FROM pokemon WHERE source_update_id LIKE 'analysis:g265-apply-%' ORDER BY pokemon_id"),
       observations:read(db,'pokemon_analysis_observation',"SELECT analysis_id,pokemon_id,applied_at IS NOT NULL FROM pokemon_analysis_observation WHERE analysis_id LIKE 'g265-apply-%' ORDER BY analysis_id"),
       history:read(db,'pokemon_history',"SELECT source_update_id,event_type,pokemon_id FROM pokemon_history WHERE source_update_id LIKE 'analysis:g265-apply-%' ORDER BY source_update_id"),
+      overrides:read(db,'pokemon_evolution_override',"SELECT pokemon_id,override_status,required_level FROM pokemon_evolution_override ORDER BY pokemon_id"),
+      overrideHistory:read(db,'pokemon_history',"SELECT pokemon_id,event_type,source_update_id FROM pokemon_history WHERE source_update_id LIKE 'evolution-override%g265-apply-%' ORDER BY source_update_id"),
       fixtureTriggers:db.exec("SELECT name FROM sqlite_master WHERE type='trigger' AND name='g265_fail_history'")[0]?.values||[]};}
     finally{db.close();}
   }
@@ -101,9 +103,9 @@ try{
         guard:window.__guard.getSqliteDirectWriteGuardStatus().status};
     });
   }
-  async function apply(page,id,{mode='new',target='',dropAck=false,failHistory=false}={}){
+  async function apply(page,id,{mode='new',target='',dropAck=false,failHistory=false,evolutionOverride=null}={}){
     await page.bringToFront();
-    return page.evaluate(async({id,mode,target,dropAck,failHistory,triggerSQL,triggerName})=>{
+    return page.evaluate(async({id,mode,target,dropAck,failHistory,triggerSQL,triggerName,evolutionOverride})=>{
       const events=[],applied=[];
       const terminal=e=>events.push(e.detail);
       const appliedEvent=e=>applied.push(e.detail);
@@ -119,9 +121,15 @@ try{
         // onclick, snapshot, transaction, lease, persist and terminal events.
         window.dispatchEvent(new CustomEvent('pokemon-sleep:analysis-confirmation-group-selected',{detail:{
           group_id:id,revision:{analysis_id:id,revision_no:1,source_image_ref:'synthetic:'+id,analysis_type:'g265-test',provider:'local'},
-          draft:{species:'皮卡丘',nickname:id,level:10,ingredients:[],subskills:[],field_evidence:{},source_refs:['synthetic:'+id],conflicts:[]}
+          draft:{species:'皮卡丘',nickname:id,level:10,ingredients:[],subskills:[],field_evidence:{},source_refs:['synthetic:'+id],conflicts:[],...(evolutionOverride?{evolution_authority_mode:evolutionOverride==='CLEAR'?'PUBLIC_MASTER':'PLAYER_OVERRIDE',evolution_override_status:'CUSTOM_REQUIREMENTS',evolution_level_required:23}:{})}
         }}));
         const root=document.getElementById('analysisConfirmationWorkbench');
+        if(evolutionOverride){
+          // Wait for the real group-bound UI enhancement scheduled on selection.
+          await new Promise(resolve=>setTimeout(resolve,0));
+          const modeNode=root.querySelector('#evolutionAuthorityMode');
+          if(!modeNode||modeNode.value!==(evolutionOverride==='CLEAR'?'PUBLIC_MASTER':'PLAYER_OVERRIDE'))throw Error('G265_OVERRIDE_INTENT_UI_NOT_READY');
+        }
         const button=root.querySelector('#applyConfirmedAnalysis');
         if(typeof button?.onclick!=='function')throw Error('G265_ACTUAL_APPLY_HANDLER_MISSING');
         root.querySelector('input[name="analysisTarget"][value="'+mode+'"]').checked=true;
@@ -160,7 +168,7 @@ try{
         window.removeEventListener('pokemon-sleep:analysis-confirmation-terminal',terminal);
         window.removeEventListener('pokemon-sleep:analysis-confirmed-applied',appliedEvent);
       }
-    },{id,mode,target,dropAck,failHistory,triggerSQL,triggerName});
+    },{id,mode,target,dropAck,failHistory,triggerSQL,triggerName,evolutionOverride});
   }
   const initial=await durable(),staleBefore=await loaded(stale);
   const firstId='g265-apply-new';
@@ -251,4 +259,24 @@ try{
   assert.deepEqual(reread,[{pokemon_id:lostTarget}]);
   assert.deepEqual(await durable(),committed);
   console.log('PASS G265_ACTUAL_CONFIRMATION_NATIVE_LOST_ACK_STICKY_FRESH_RELOAD');
+  // Actual explicit override and clear must share one generation/snapshot each.
+  const overrideId='g265-apply-override';
+  const override=await apply(reader,overrideId,{evolutionOverride:'CUSTOM'});
+  assert.equal(override.events[0]?.reason,'applied',JSON.stringify(override));
+  assert.equal(override.guard,'READY');
+  const overrideTarget=override.events[0].pokemon_id;
+  const overridden=await durable();
+  assert.equal(overridden.revision.generation,committed.revision.generation+1);
+  assert.equal(overridden.snapshots,committed.snapshots+1);
+  assert.deepEqual(overridden.overrides,[[overrideTarget,'CUSTOM_REQUIREMENTS',23]]);
+  assert.deepEqual(overridden.overrideHistory,[[overrideTarget,'player_evolution_override_applied','evolution-override:'+overrideId]]);
+  const clearId='g265-apply-override-clear';
+  const cleared=await apply(reader,clearId,{mode:'existing',target:overrideTarget,evolutionOverride:'CLEAR'});
+  assert.equal(cleared.events[0]?.reason,'applied',JSON.stringify(cleared));
+  const clearedState=await durable();
+  assert.equal(clearedState.revision.generation,overridden.revision.generation+1);
+  assert.equal(clearedState.snapshots,overridden.snapshots+1);
+  assert.deepEqual(clearedState.overrides,[]);
+  assert.ok(clearedState.overrideHistory.some(x=>x[0]===overrideTarget&&x[1]==='player_evolution_override_cleared'&&x[2]==='evolution-override-clear:'+clearId));
+  console.log('PASS G265_ACTUAL_CONFIRMATION_EVOLUTION_OVERRIDE_ONE_ACK_AND_CLEAR');
 }finally{await browser.close();}

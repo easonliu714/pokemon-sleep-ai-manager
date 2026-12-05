@@ -1,7 +1,7 @@
 import {rows,run,begin,commit,persist,snapshot} from './database.js';
 import {withPrimarySqliteMutationLock} from './storage.js';
 import {beginSqliteExclusiveWriteWindow,withSqliteCoordinatedMutation} from './sqlite-direct-write-window-guard.js';
-import {resolveEvolutionAuthority,hydrateEvolutionDraft,evolutionAuthorityLabel} from './analysis-confirmation-evolution-authority.js';
+import {resolveEvolutionAuthority,hydrateEvolutionDraft,evolutionAuthorityLabel,captureAppliedEvolutionOverride,writeAppliedEvolutionOverride} from './analysis-confirmation-evolution-authority.js';
 import {normalizeGameDateForInput} from './player-profile-consistency-v042723.js';
 import {buildPokemonScreenshotRatingPreview,renderPokemonScreenshotRatingPreviewHtml} from './pokemon-provisional-review-preview.js';
 
@@ -198,6 +198,8 @@ async function applyConfirmed(){
     assertCurrent();
     const draft=JSON.parse(JSON.stringify(readDraft(root))),mode=root.querySelector('input[name="analysisTarget"]:checked')?.value||'new',existingId=root.querySelector('#analysisExistingPokemon').value;
     if(mode==='existing'&&!existingId)throw new Error('請選擇要更新的既有個體');
+    // Freeze before native admission/snapshot; HOLD must remain observation-only.
+    const evolutionIntent=mode==='hold'?null:captureAppliedEvolutionOverride(groupId,draft);
     assertCurrent();
     close=beginSqliteExclusiveWriteWindow();
     let result;
@@ -216,8 +218,9 @@ async function applyConfirmed(){
             }
             const pokemonId=mode==='existing'?existingId:makeId(),now=new Date().toISOString();const before=mode==='existing'?rows('SELECT * FROM pokemon WHERE pokemon_id=?',[pokemonId])[0]||null:null;const columns=['species','nickname','level','sp','specialty','type','nature','nature_bonus','nature_penalty','main_skill','main_skill_level','main_skill_description','helper_seconds','carry_limit','favorite_berry','sleep_hours','sleep_time_text','evolution_level_required','evolution_sleep_hours_required','evolution_candy_required','evolution_item_required','evolution_other_requirement','registered_at','obtained_at'];const merged={};for(const column of columns)merged[column]=patchValue(draft[column],before?.[column]);merged.current_species=merged.species;merged.original_species=before?.original_species||merged.species;if(!before)merged.original_label=meaningful(draft.original_label)?draft.original_label:merged.species;merged.identity_confidence=patchValue(draft.confidence,before?.identity_confidence);merged.last_updated_at=now;merged.source_update_id=`analysis:${revision.analysis_id}`;merged.field_evidence_json=JSON.stringify({...JSON.parse(before?.field_evidence_json||'{}'),...(draft.field_evidence||{})});const refs=new Set(JSON.parse(before?.source_image_refs_json||'[]'));for(const ref of draft.source_refs||[])if(ref)refs.add(ref);if(revision.source_image_ref)refs.add(revision.source_image_ref);merged.source_image_refs_json=JSON.stringify([...refs]);if(before){run(`UPDATE pokemon SET ${Object.keys(merged).map(k=>`"${k}"=?`).join(',')} WHERE pokemon_id=?`,[...Object.values(merged),pokemonId]);}else{const record={pokemon_id:pokemonId,pokemon_instance_id:makeId(),...merged,status:'active',identity_review_required:0};run(`INSERT INTO pokemon(${Object.keys(record).map(k=>`"${k}"`).join(',')}) VALUES(${Object.keys(record).map(()=>'?').join(',')})`,Object.values(record));}
 for(const row of draft.subskills)run(`INSERT INTO pokemon_subskills(pokemon_id,unlock_level,subskill_name,is_unlocked) VALUES(?,?,?,?) ON CONFLICT(pokemon_id,unlock_level) DO UPDATE SET subskill_name=excluded.subskill_name,is_unlocked=MAX(pokemon_subskills.is_unlocked,excluded.is_unlocked)`,[pokemonId,row.unlock_level,row.subskill_name,row.is_unlocked?1:0]);for(const row of draft.ingredients)run(`INSERT INTO pokemon_ingredients(pokemon_id,unlock_level,ingredient_name,quantity) VALUES(?,?,?,?) ON CONFLICT(pokemon_id,unlock_level) DO UPDATE SET ingredient_name=excluded.ingredient_name,quantity=COALESCE(excluded.quantity,pokemon_ingredients.quantity)`,[pokemonId,row.unlock_level,row.ingredient_name,row.quantity]);writeObservation({revision,pokemonId,draft,mode,conflicts:draft.conflicts||[]});run('INSERT INTO pokemon_history(pokemon_id,event_at,event_type,before_json,after_json,reason,source_update_id) VALUES(?,?,?,?,?,?,?)',[pokemonId,now,mode==='existing'?'analysis_sparse_patch_update':'analysis_confirmed_create',before?JSON.stringify(before):null,JSON.stringify(merged),'使用者確認既有 Baseline Sparse-Diff／多圖 AI-OCR 分析結果',merged.source_update_id]);
+            const evolutionOutcome=writeAppliedEvolutionOverride({intent:evolutionIntent,pokemonId,analysisId:revision.analysis_id});
             commit();committed=true;
-            return {mode,pokemonId};
+            return {mode,pokemonId,evolutionOutcome};
           });
         }catch(error){
           if(begun&&!committed){
@@ -242,6 +245,9 @@ for(const row of draft.subskills)run(`INSERT INTO pokemon_subskills(pokemon_id,u
       if(sameReview()){
         status.className='notice success';
         status.textContent=result.mode==='hold'?'已保留本次 Observation，尚未寫入正式寶可夢。':`已${mode==='existing'?'疊加更新':'建立'}：${draft.species}`;
+        if(result.evolutionOutcome==='CANNOT_EVOLVE')status.textContent+='；玩家進化覆寫已保存：此特殊個體無法進化。';
+        if(result.evolutionOutcome==='CUSTOM_REQUIREMENTS')status.textContent+='；玩家自訂進化條件已保存。';
+        if(result.evolutionOutcome==='CLEARED')status.textContent+='；已恢復公版進化條件 Authority。';
         sealConfirmation(root);
       }
       if(result.mode!=='hold')globalThis.dispatchEvent(new CustomEvent('pokemon-sleep:analysis-confirmed-applied',{detail:{analysis_id:revision.analysis_id,pokemon_id:result.pokemonId,mode,group_id:groupId}}));
