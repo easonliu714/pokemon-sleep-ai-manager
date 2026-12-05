@@ -1,0 +1,524 @@
+{
+  "schema": "pokemon-sleep-gov02-downstream-reader-scan/v1",
+  "status": "NON_AUTHORITATIVE_PARTIAL",
+  "ref": "2b0fda6abd7d06e26dbc837639078d1aa232109f",
+  "prior_inventory_ref": "ea83a6fa7624c2f7cc52e6d523f01b7a4364ff5e",
+  "inventory_blob": "29f41a8eff5800f977fa9658d577411ed79d0264",
+  "prior_scan_blob": "fce7c35f41304f3ed2dab1c4b539234a7766a894",
+  "governance_parent": "4df723459fafda2ccc438aafd3d2d31dbbce3089",
+  "scope": "14 next previously unscanned unchanged inventory scripts, plus newly required production confirmation native test; no repeated verified blobs.",
+  "inventory_delta": {
+    "added": [
+      {
+        "path": "scripts/g265-analysis-confirmation-production-native.mjs",
+        "blob": "748def9d5d089e2816c13653fa1989ce74b8841a",
+        "workflow": ".github/workflows/regression-gate.yml",
+        "reason": "new required live Apply native CI invocation"
+      }
+    ],
+    "previous_total": 339,
+    "candidate_total": 340
+  },
+  "results": [
+    {
+      "path": "scripts/g121d-warroom-recommendation-slot-contract.mjs",
+      "sha": "ca8ea41d78f86c86abb79b5fe82e5bb070e40f2c",
+      "chars": 3331,
+      "verified": true,
+      "exact_canonical_mentions": [],
+      "possible_indirect_readers": [
+        {
+          "line": 72,
+          "text": "const bindingSource=fs.readFileSync(new URL('../assets/js/g121d-warroom-recommendation-binding.js',import.meta.url),'utf8');"
+        }
+      ],
+      "imports": [
+        {
+          "line": 1,
+          "text": "import assert from 'node:assert/strict';"
+        },
+        {
+          "line": 2,
+          "text": "import fs from 'node:fs';"
+        },
+        {
+          "line": 3,
+          "text": "import {"
+        }
+      ]
+    },
+    {
+      "path": "scripts/g121d-variant-route-authority-contract.mjs",
+      "sha": "9038acc383a59bd6e6a5d5bdb134c55bea538dbf",
+      "chars": 2128,
+      "verified": true,
+      "exact_canonical_mentions": [],
+      "possible_indirect_readers": [],
+      "imports": [
+        {
+          "line": 1,
+          "text": "import assert from 'node:assert/strict';"
+        },
+        {
+          "line": 2,
+          "text": "import {evaluateG121DEvolutionVariantRouteAuthority} from '../assets/js/g121d-evolution-variant-authority.js';"
+        }
+      ]
+    },
+    {
+      "path": "scripts/g121d-candy-read-authority-contract.mjs",
+      "sha": "7e173bc7a0667c4d1c88eb3a3082b2a1116916ef",
+      "chars": 6223,
+      "verified": true,
+      "exact_canonical_mentions": [],
+      "possible_indirect_readers": [
+        {
+          "line": 98,
+          "text": "const providerSource=fs.readFileSync(new URL('../assets/js/g121d-warroom-recommendation-provider.js',import.meta.url),'utf8');"
+        }
+      ],
+      "imports": [
+        {
+          "line": 1,
+          "text": "import assert from 'node:assert/strict';"
+        },
+        {
+          "line": 2,
+          "text": "import fs from 'node:fs';"
+        },
+        {
+          "line": 3,
+          "text": "import {resolveCandyFamilyStorageForSpecies} from '../assets/js/candy-family-storage-authority.js';"
+        },
+        {
+          "line": 4,
+          "text": "import {resolvePublicCandyFamilyForSpecies} from '../assets/js/public-candy-family-authority.js';"
+        },
+        {
+          "line": 5,
+          "text": "import {resolveG121DCanonicalCandyRead} from '../assets/js/g121d-candy-read-authority.js';"
+        }
+      ]
+    },
+    {
+      "path": "scripts/g121d-warroom-recommendation-provider-contract.mjs",
+      "sha": "e803de2a4b367e1c955631eab454e324cf31f364",
+      "chars": 4335,
+      "verified": true,
+      "exact_canonical_mentions": [],
+      "possible_indirect_readers": [
+        {
+          "line": 4,
+          "text": "const provider=fs.readFileSync(new URL('../assets/js/g121d-warroom-recommendation-provider.js',import.meta.url),'utf8');"
+        },
+        {
+          "line": 5,
+          "text": "const candyRead=fs.readFileSync(new URL('../assets/js/g121d-candy-read-authority.js',import.meta.url),'utf8');"
+        },
+        {
+          "line": 6,
+          "text": "const binding=fs.readFileSync(new URL('../assets/js/g121d-warroom-recommendation-binding.js',import.meta.url),'utf8');"
+        },
+        {
+          "line": 7,
+          "text": "const ui=fs.readFileSync(new URL('../assets/js/g121d-evolution-recommendation-ui.js',import.meta.url),'utf8');"
+        }
+      ],
+      "imports": [
+        {
+          "line": 1,
+          "text": "import assert from 'node:assert/strict';"
+        },
+        {
+          "line": 2,
+          "text": "import fs from 'node:fs';"
+        }
+      ]
+    },
+    {
+      "path": "scripts/g121e-evolution-ui-mobile-render-smoke.mjs",
+      "sha": "37bc4a3e9f1584434c161768543138fc359af468",
+      "chars": 6482,
+      "verified": true,
+      "exact_canonical_mentions": [],
+      "possible_indirect_readers": [],
+      "imports": [
+        {
+          "line": 1,
+          "text": "import assert from 'node:assert/strict';"
+        },
+        {
+          "line": 2,
+          "text": "import {"
+        }
+      ]
+    },
+    {
+      "path": "scripts/g14-training-derived-state-regression.mjs",
+      "sha": "c3f2d9dfc1888fe12ed20c24faa75be6649bf8d9",
+      "chars": 21886,
+      "verified": true,
+      "exact_canonical_mentions": [],
+      "possible_indirect_readers": [
+        {
+          "line": 2,
+          "text": "import {readFileSync} from 'node:fs';"
+        },
+        {
+          "line": 47,
+          "text": "const versionSource=readFileSync(new URL('../assets/js/version-authority.js',import.meta.url),'utf8');"
+        }
+      ],
+      "imports": [
+        {
+          "line": 1,
+          "text": "import assert from 'node:assert/strict';"
+        },
+        {
+          "line": 2,
+          "text": "import {readFileSync} from 'node:fs';"
+        },
+        {
+          "line": 3,
+          "text": "import {"
+        }
+      ]
+    },
+    {
+      "path": "scripts/pokemon-roster-filter-regression.mjs",
+      "sha": "018f0130b5f0058b7fba5b3b5ca8296b64f09b96",
+      "chars": 7638,
+      "verified": true,
+      "exact_canonical_mentions": [],
+      "possible_indirect_readers": [],
+      "imports": [
+        {
+          "line": 1,
+          "text": "import assert from 'node:assert/strict';"
+        },
+        {
+          "line": 2,
+          "text": "import {"
+        }
+      ]
+    },
+    {
+      "path": "tests/test_g14_backup_truth_restore.py",
+      "sha": "474d0f53caac57e2dfdc242ca49ddf890ac0a1f9",
+      "chars": 2990,
+      "verified": true,
+      "exact_canonical_mentions": [],
+      "possible_indirect_readers": [
+        {
+          "line": 3,
+          "text": "import subprocess"
+        },
+        {
+          "line": 5,
+          "text": "ROOT = Path(__file__).resolve().parents[1]"
+        },
+        {
+          "line": 6,
+          "text": "module = (ROOT / 'assets/js/backup-truth-restore.js').read_text(encoding='utf-8')"
+        },
+        {
+          "line": 7,
+          "text": "index = (ROOT / 'index.html').read_text(encoding='utf-8')"
+        },
+        {
+          "line": 8,
+          "text": "bootstrap = (ROOT / 'assets/js/bootstrap.js').read_text(encoding='utf-8')"
+        },
+        {
+          "line": 9,
+          "text": "sw = (ROOT / 'service-worker.js').read_text(encoding='utf-8')"
+        },
+        {
+          "line": 10,
+          "text": "authority = (ROOT / 'assets/js/version-authority.js').read_text(encoding='utf-8')"
+        },
+        {
+          "line": 67,
+          "text": "subprocess.run(['node', 'scripts/g141-cross-device-restore-evidence-contract.mjs'], cwd=ROOT, check=True)"
+        }
+      ],
+      "imports": [
+        {
+          "line": 1,
+          "text": "from pathlib import Path"
+        },
+        {
+          "line": 2,
+          "text": "import re"
+        },
+        {
+          "line": 3,
+          "text": "import subprocess"
+        }
+      ]
+    },
+    {
+      "path": "tests/test_g14_public_catalog_renderer_authority.py",
+      "sha": "cd9bb4f89de965c470617f54f8b3cc6459e068ec",
+      "chars": 10244,
+      "verified": true,
+      "exact_canonical_mentions": [],
+      "possible_indirect_readers": [
+        {
+          "line": 3,
+          "text": "root = Path(__file__).resolve().parents[1]"
+        },
+        {
+          "line": 4,
+          "text": "module = (root / 'assets/js/public-catalog-workbench.js').read_text(encoding='utf-8')"
+        },
+        {
+          "line": 6,
+          "text": "recipe_workbench = recipe_workbench_path.read_text(encoding='utf-8') if recipe_workbench_path.exists() else ''"
+        },
+        {
+          "line": 7,
+          "text": "app = (root / 'assets/js/app.js').read_text(encoding='utf-8')"
+        },
+        {
+          "line": 8,
+          "text": "version = (root / 'assets/js/version-authority.js').read_text(encoding='utf-8')"
+        },
+        {
+          "line": 9,
+          "text": "migrations = (root / 'assets/js/migrations.js').read_text(encoding='utf-8')"
+        },
+        {
+          "line": 10,
+          "text": "database = (root / 'assets/js/database.js').read_text(encoding='utf-8')"
+        },
+        {
+          "line": 11,
+          "text": "item_master = (root / 'assets/js/public-item-master.js').read_text(encoding='utf-8')"
+        },
+        {
+          "line": 12,
+          "text": "item_seed = (root / 'assets/js/public-empty-profile-master.js').read_text(encoding='utf-8')"
+        },
+        {
+          "line": 13,
+          "text": "recipe_master = (root / 'assets/js/public-recipe-master.js').read_text(encoding='utf-8')"
+        },
+        {
+          "line": 14,
+          "text": "recipe_canonical = (root / 'assets/js/public-recipe-canonical-authority.js').read_text(encoding='utf-8')"
+        },
+        {
+          "line": 15,
+          "text": "recipe_current = (root / 'assets/js/public-recipe-current-authority.js').read_text(encoding='utf-8')"
+        },
+        {
+          "line": 16,
+          "text": "legacy_recipe = (root / 'assets/js/v0383-catalog-ocr-review-contract.js').read_text(encoding='utf-8')"
+        },
+        {
+          "line": 17,
+          "text": "shared_master = (root / 'assets/js/shared-master-data.js').read_text(encoding='utf-8')"
+        },
+        {
+          "line": 18,
+          "text": "rescue = (root / 'assets/js/v0389-rescue-catalog-import.js').read_text(encoding='utf-8')"
+        },
+        {
+          "line": 19,
+          "text": "shared_ui = (root / 'assets/js/shared-knowledge-ui.js').read_text(encoding='utf-8')"
+        },
+        {
+          "line": 20,
+          "text": "contract = root / 'docs/PUBLIC_MASTER_DATABASE_VERSION_CONTRACT.md'"
+        },
+        {
+          "line": 72,
+          "text": "text = contract.read_text(encoding='utf-8')"
+        }
+      ],
+      "imports": [
+        {
+          "line": 1,
+          "text": "from pathlib import Path"
+        }
+      ]
+    },
+    {
+      "path": "scripts/ci-workflow-consolidation-contract.mjs",
+      "sha": "e438e42f36bcf1fc675a0570e41003424e844930",
+      "chars": 3339,
+      "verified": true,
+      "exact_canonical_mentions": [],
+      "possible_indirect_readers": [
+        {
+          "line": 38,
+          "text": "const runner=fs.readFileSync('scripts/ci-historical-release-regression.mjs','utf8');"
+        },
+        {
+          "line": 39,
+          "text": "const workflow=fs.readFileSync('.github/workflows/historical-release-regression.yml','utf8');"
+        }
+      ],
+      "imports": [
+        {
+          "line": 1,
+          "text": "import assert from 'node:assert/strict';"
+        },
+        {
+          "line": 2,
+          "text": "import fs from 'node:fs';"
+        }
+      ]
+    },
+    {
+      "path": "scripts/ci-historical-release-regression.mjs",
+      "sha": "d3247bef78ef7bdf5cbe70d4cd889a3651093702",
+      "chars": 2193,
+      "verified": true,
+      "exact_canonical_mentions": [],
+      "possible_indirect_readers": [
+        {
+          "line": 1,
+          "text": "import {spawnSync} from 'node:child_process';"
+        },
+        {
+          "line": 33,
+          "text": "  const result=spawnSync(process.execPath,[path],{stdio:'inherit',env:process.env});"
+        }
+      ],
+      "imports": [
+        {
+          "line": 1,
+          "text": "import {spawnSync} from 'node:child_process';"
+        }
+      ]
+    },
+    {
+      "path": "scripts/ci-legacy-runtime-regression.mjs",
+      "sha": "b3fcb7c92b0d8feaac2f35ac68a4610e23e2724e",
+      "chars": 9311,
+      "verified": true,
+      "exact_canonical_mentions": [],
+      "possible_indirect_readers": [
+        {
+          "line": 4,
+          "text": "import {spawnSync} from 'node:child_process';"
+        },
+        {
+          "line": 22,
+          "text": "  const result=spawnSync(command,args,{encoding:'utf8'});"
+        },
+        {
+          "line": 32,
+          "text": "const read=path=>fs.readFileSync(path,'utf8');"
+        }
+      ],
+      "imports": [
+        {
+          "line": 1,
+          "text": "import assert from 'node:assert/strict';"
+        },
+        {
+          "line": 2,
+          "text": "import fs from 'node:fs';"
+        },
+        {
+          "line": 3,
+          "text": "import vm from 'node:vm';"
+        },
+        {
+          "line": 4,
+          "text": "import {spawnSync} from 'node:child_process';"
+        }
+      ]
+    },
+    {
+      "path": "scripts/ci-legacy-runtime-workflow-consolidation-contract.mjs",
+      "sha": "cff5b70db7c8d741744bdd0d3007305d73b88de2",
+      "chars": 8218,
+      "verified": true,
+      "exact_canonical_mentions": [],
+      "possible_indirect_readers": [
+        {
+          "line": 96,
+          "text": "const replacement=fs.readFileSync(replacementPath,'utf8');"
+        },
+        {
+          "line": 97,
+          "text": "const runner=fs.readFileSync('scripts/ci-legacy-runtime-regression.mjs','utf8');"
+        },
+        {
+          "line": 98,
+          "text": "const coreSuccessor=fs.readFileSync('.github/workflows/regression-gate.yml','utf8');"
+        },
+        {
+          "line": 99,
+          "text": "const g14Successor=fs.readFileSync('.github/workflows/g14-safety-regression.yml','utf8');"
+        },
+        {
+          "line": 100,
+          "text": "const dataSuccessor=fs.readFileSync('.github/workflows/data-boundary-regression.yml','utf8');"
+        },
+        {
+          "line": 101,
+          "text": "const historicalSuccessor=fs.readFileSync('.github/workflows/historical-release-regression.yml','utf8');"
+        }
+      ],
+      "imports": [
+        {
+          "line": 1,
+          "text": "import assert from 'node:assert/strict';"
+        },
+        {
+          "line": 2,
+          "text": "import fs from 'node:fs';"
+        }
+      ]
+    },
+    {
+      "path": "scripts/v03981-confirmation-dryrun-browser.mjs",
+      "sha": "07d17ae520e0b0fa52cd671a00081fe7313785b6",
+      "chars": 7973,
+      "verified": true,
+      "exact_canonical_mentions": [],
+      "possible_indirect_readers": [],
+      "imports": [
+        {
+          "line": 1,
+          "text": "import assert from 'node:assert/strict';"
+        },
+        {
+          "line": 2,
+          "text": "import { chromium } from 'playwright';"
+        }
+      ]
+    },
+    {
+      "path": "scripts/g265-analysis-confirmation-production-native.mjs",
+      "sha": "748def9d5d089e2816c13653fa1989ce74b8841a",
+      "chars": 14029,
+      "verified": true,
+      "exact_canonical_mentions": [],
+      "possible_indirect_readers": [],
+      "imports": [
+        {
+          "line": 3,
+          "text": "import assert from 'node:assert/strict';"
+        },
+        {
+          "line": 4,
+          "text": "import {chromium} from 'playwright';"
+        },
+        {
+          "line": 5,
+          "text": "import initSqlJs from 'sql.js';"
+        }
+      ]
+    }
+  ],
+  "previous_scanned": 28,
+  "scanned_total": 43,
+  "unscanned_count": 297,
+  "limitations": "Literal and potential indirect reader scan; not full transitive or compatibility proof. Prior scans pinned to earlier refs. No authority switch."
+}
