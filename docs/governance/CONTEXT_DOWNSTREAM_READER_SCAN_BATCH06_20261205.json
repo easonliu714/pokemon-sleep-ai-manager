@@ -1,0 +1,306 @@
+{
+  "schema": "pokemon-sleep-gov02-downstream-reader-scan/v1",
+  "status": "NON_AUTHORITATIVE_PARTIAL",
+  "ref": "3e6381333c38b78e0747da709e27802185d2e16a",
+  "inventory_blob": "29f41a8eff5800f977fa9658d577411ed79d0264",
+  "prior_scan_blob": "7fd3cceb51981f486fd8a4afc3fec1a72256a2da",
+  "governance_parent": "87e480cae27be15965115236ac510be910972316",
+  "scope": "Eight previously unscanned scripts from pinned workflow invocation inventory; no repeated coverage.",
+  "inventory_delta": {
+    "added": [],
+    "updated": [],
+    "previous_total": 341,
+    "candidate_total": 341
+  },
+  "results": [
+    {
+      "path": "scripts/v042-war-room-recipe-ui-contract.mjs",
+      "sha": "331b1be79e81eedc533703093709ca7c8eda8771",
+      "chars": 3440,
+      "verified": true,
+      "scan_kind": "FIRST_SCAN",
+      "exact_canonical_mentions": [],
+      "possible_indirect_readers": [
+        {
+          "line": 43,
+          "text": "const g3=fs.readFileSync('assets/js/g3-planning.js','utf8');"
+        },
+        {
+          "line": 44,
+          "text": "const local=fs.readFileSync('assets/js/recipe-strategy-local.js','utf8');"
+        },
+        {
+          "line": 45,
+          "text": "const serviceWorker=fs.readFileSync('service-worker.js','utf8');"
+        }
+      ],
+      "imports": [
+        {
+          "line": 1,
+          "text": "import fs from 'node:fs';"
+        },
+        {
+          "line": 2,
+          "text": "import {"
+        },
+        {
+          "line": 5,
+          "text": "import {"
+        },
+        {
+          "line": 9,
+          "text": "import {"
+        }
+      ]
+    },
+    {
+      "path": "scripts/v042-pokemon-candidate-feature-contract.mjs",
+      "sha": "d8d964a41fba7d3033659c4f9e7ced5839f0b3be",
+      "chars": 9383,
+      "verified": true,
+      "scan_kind": "FIRST_SCAN",
+      "exact_canonical_mentions": [],
+      "possible_indirect_readers": [],
+      "imports": [
+        {
+          "line": 1,
+          "text": "import {"
+        },
+        {
+          "line": 4,
+          "text": "import {"
+        },
+        {
+          "line": 7,
+          "text": "import {normalizeStrategyGoalProfile} from '../assets/js/strategy-goal-contract.js';"
+        }
+      ]
+    },
+    {
+      "path": "scripts/v042-pokemon-scoring-engine-contract.mjs",
+      "sha": "ce6aad5da8761f99457c1763e29d8ea48137a337",
+      "chars": 4942,
+      "verified": true,
+      "scan_kind": "FIRST_SCAN",
+      "exact_canonical_mentions": [],
+      "possible_indirect_readers": [],
+      "imports": [
+        {
+          "line": 1,
+          "text": "import {scorePokemonCandidateFeatures,POKEMON_SCORING_ENGINE_VERSION} from '../assets/js/pokemon-scoring-engine.js';"
+        },
+        {
+          "line": 2,
+          "text": "import {POKEMON_SCORING_RULES,scoringRuleCoverage} from '../assets/js/pokemon-scoring-rule-registry.js';"
+        }
+      ]
+    },
+    {
+      "path": "scripts/v042-strategy-context-package-contract.mjs",
+      "sha": "7659940620126fc80de3162e30fcdd809b021ad8",
+      "chars": 8662,
+      "verified": true,
+      "scan_kind": "FIRST_SCAN",
+      "exact_canonical_mentions": [],
+      "possible_indirect_readers": [
+        {
+          "line": 56,
+          "text": "const ui=fs.readFileSync('assets/js/war-room-strategy-context-ui.js','utf8');"
+        },
+        {
+          "line": 57,
+          "text": "const local=fs.readFileSync('assets/js/strategy-context-local.js','utf8');"
+        },
+        {
+          "line": 58,
+          "text": "const bootstrap=fs.readFileSync('assets/js/war-room-strategy-context-bootstrap.js','utf8');"
+        }
+      ],
+      "imports": [
+        {
+          "line": 1,
+          "text": "import fs from 'node:fs';"
+        },
+        {
+          "line": 2,
+          "text": "import {buildStrategyContextPackage,STRATEGY_CONTEXT_PACKAGE_VERSION} from '../assets/js/strategy-context-package.js';"
+        },
+        {
+          "line": 3,
+          "text": "import {normalizeGeminiStrategyResponse,STRATEGY_GEMINI_CONTRACT_VERSION,STRATEGY_GEMINI_RESPONSE_SCHEMA} from '../assets/js/strategy-gemini-contract.js';"
+        }
+      ]
+    },
+    {
+      "path": "scripts/v042-war-room-goal-evaluation-contract.mjs",
+      "sha": "37a067ed82be551da2efb3acab908d235300f0f5",
+      "chars": 9381,
+      "verified": true,
+      "scan_kind": "FIRST_SCAN",
+      "exact_canonical_mentions": [],
+      "possible_indirect_readers": [
+        {
+          "line": 69,
+          "text": "const store=fs.readFileSync('assets/js/pokemon-evaluation-store.js','utf8');"
+        },
+        {
+          "line": 70,
+          "text": "const goalStore=fs.readFileSync('assets/js/strategy-goal-store.js','utf8');"
+        },
+        {
+          "line": 71,
+          "text": "const localRecipe=fs.readFileSync('assets/js/recipe-strategy-local.js','utf8');"
+        }
+      ],
+      "imports": [
+        {
+          "line": 1,
+          "text": "import fs from 'node:fs';"
+        },
+        {
+          "line": 2,
+          "text": "import path from 'node:path';"
+        },
+        {
+          "line": 3,
+          "text": "import initSqlJs from 'sql.js';"
+        },
+        {
+          "line": 4,
+          "text": "import {DDL,SEED_SQL} from '../assets/js/schema.js';"
+        },
+        {
+          "line": 5,
+          "text": "import {applyWarRoomStrategySnapshotMigration} from '../assets/js/migrations.js';"
+        },
+        {
+          "line": 6,
+          "text": "import {"
+        },
+        {
+          "line": 9,
+          "text": "import {"
+        }
+      ]
+    },
+    {
+      "path": "scripts/v042-recipe-sync-preservation-contract.mjs",
+      "sha": "f8a3e4eadbeb5689d56cb85ed89d3dc31be71a5f",
+      "chars": 8299,
+      "verified": true,
+      "scan_kind": "FIRST_SCAN",
+      "exact_canonical_mentions": [],
+      "possible_indirect_readers": [],
+      "imports": [
+        {
+          "line": 1,
+          "text": "import path from 'node:path';"
+        },
+        {
+          "line": 2,
+          "text": "import initSqlJs from 'sql.js';"
+        },
+        {
+          "line": 3,
+          "text": "import {DDL,SEED_SQL} from '../assets/js/schema.js';"
+        },
+        {
+          "line": 4,
+          "text": "import {applySharedMasterSchema} from '../assets/js/shared-master-schema.js';"
+        },
+        {
+          "line": 5,
+          "text": "import {syncPublicRecipeMaster} from '../assets/js/public-recipe-master-sync.js';"
+        },
+        {
+          "line": 6,
+          "text": "import {PUBLIC_RECIPE_MASTER_VERSION} from '../assets/js/public-recipe-current-authority.js';"
+        }
+      ]
+    },
+    {
+      "path": "scripts/g51-canonical-recipe-state-authority-contract.mjs",
+      "sha": "9bd9066cb545b2a027340b3421ce867fe66290a2",
+      "chars": 3028,
+      "verified": true,
+      "scan_kind": "FIRST_SCAN",
+      "exact_canonical_mentions": [],
+      "possible_indirect_readers": [
+        {
+          "line": 11,
+          "text": "const importer=fs.readFileSync('assets/js/importer.js','utf8');"
+        },
+        {
+          "line": 17,
+          "text": "const sync=fs.readFileSync('assets/js/public-recipe-master-sync.js','utf8');"
+        },
+        {
+          "line": 21,
+          "text": "const bootstrap=fs.readFileSync('assets/js/bootstrap.js','utf8');"
+        },
+        {
+          "line": 22,
+          "text": "const serviceWorker=fs.readFileSync('service-worker.js','utf8');"
+        },
+        {
+          "line": 25,
+          "text": "const retiredService=fs.readFileSync('assets/js/personal-recipe-service.js','utf8');"
+        }
+      ],
+      "imports": [
+        {
+          "line": 1,
+          "text": "import assert from 'node:assert/strict';"
+        },
+        {
+          "line": 2,
+          "text": "import fs from 'node:fs';"
+        },
+        {
+          "line": 3,
+          "text": "import {buildUpdatePackageJsonSchema} from '../assets/js/update-package-contract.js';"
+        }
+      ]
+    },
+    {
+      "path": "scripts/g52-canonical-recipe-state-import-hardening-contract.mjs",
+      "sha": "7e405983b80b7666450f0739bfa554a60472a616",
+      "chars": 8795,
+      "verified": true,
+      "scan_kind": "FIRST_SCAN",
+      "exact_canonical_mentions": [],
+      "possible_indirect_readers": [
+        {
+          "line": 5,
+          "text": "globalThis.indexedDB=indexedDB;"
+        },
+        {
+          "line": 6,
+          "text": "globalThis.IDBKeyRange=IDBKeyRange;"
+        },
+        {
+          "line": 7,
+          "text": "globalThis.initSqlJs=async()=>initSqlJs();"
+        }
+      ],
+      "imports": [
+        {
+          "line": 1,
+          "text": "import assert from 'node:assert/strict';"
+        },
+        {
+          "line": 2,
+          "text": "import initSqlJs from 'sql.js';"
+        },
+        {
+          "line": 3,
+          "text": "import {indexedDB,IDBKeyRange} from 'fake-indexeddb';"
+        }
+      ]
+    }
+  ],
+  "previous_scanned": 52,
+  "scanned_total": 60,
+  "unscanned_count": 281,
+  "limitations": "Literal and possible indirect reader scan only, previous scans pinned to earlier refs. Full transitive graph, external readers, and authority condensation compatibility not verified. No authority switch."
+}
