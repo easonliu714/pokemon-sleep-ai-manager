@@ -1,0 +1,214 @@
+// G265: live confirmation Workbench handler, native production SQLite + Web Locks/IndexedDB.
+// Disposable localhost only; no player database or opt-in writer.
+import assert from 'node:assert/strict';
+import {chromium} from 'playwright';
+import initSqlJs from 'sql.js';
+const base=new URL(process.env.BASE_URL||'http://127.0.0.1:4173/');
+assert.equal(base.hostname,'127.0.0.1');
+const SQL=await initSqlJs();
+const browser=await chromium.launch({channel:'chromium',headless:true,args:['--no-sandbox']});
+const context=await browser.newContext({serviceWorkers:'block'});
+const endpoint=new URL('g265-confirmation-apply-disposable',base).href;
+const receipts=new WeakMap();
+try{
+  await context.route('**/g265-confirmation-apply-disposable',r=>r.fulfill({status:200,contentType:'text/html',body:'<!doctype html><title>Disposable confirmation apply</title><section id="analysisConfirmationWorkbench"></section>'}));
+  async function tab(seed=false){
+    const page=await context.newPage();await page.goto(endpoint);
+    page.on('console',m=>{if(m.text().startsWith('G265_APPLY_NATIVE_'))console.log(m.text());});
+    await page.addScriptTag({url:new URL('node_modules/sql.js/dist/sql-wasm.js',base).href});
+    const receipt=await page.evaluate(async seed=>{
+      const boot=window.initSqlJs;window.initSqlJs=()=>boot({locateFile:f=>'/node_modules/sql.js/dist/'+f});
+      window.__db=await import('/assets/js/database.js');
+      const bootReceipt=await window.__db.initializeDatabase();
+      await import('/assets/js/analysis-confirmation-workbench.js');
+      window.__guard=await import('/assets/js/sqlite-direct-write-window-guard.js');
+      let refreshed=null;
+      if(seed)refreshed=await (await import('/assets/js/public-event-master-bootstrap.js')).refreshPublicEventMasterForCurrentWeek();
+      return {boot:bootReceipt,refreshed};
+    },seed);
+    assert.equal(typeof receipt.boot?.boot_persist_skipped,'boolean');
+    if(seed)assert.ok(['UPDATED','UNCHANGED'].includes(receipt.refreshed?.status));
+    receipts.set(page,receipt);
+    return page;
+  }
+  let stable=false;
+  for(let i=0;i<3;i++){const seed=await tab(true);stable=receipts.get(seed).boot.boot_persist_skipped;await seed.close();if(stable)break;}
+  assert.equal(stable,true,'G265_APPLY_NATIVE_SEED_CONVERGENCE');
+  const writer=await tab(),stale=await tab();
+  assert.ok([writer,stale].every(p=>receipts.get(p).boot.boot_persist_skipped));
+  const probe=await context.newPage();await probe.goto(endpoint);
+  assert.deepEqual(await probe.evaluate(()=>({origin:location.origin,booted:typeof window.__db!=='undefined'})),{origin:base.origin,booted:false});
+  function read(db,table,query){
+    return db.exec("SELECT name FROM sqlite_master WHERE type='table' AND name='"+table+"'").length
+      ?db.exec(query)?.[0]?.values||[]:[];
+  }
+  async function durable(){
+    await probe.bringToFront();
+    const data=await probe.evaluate(async()=>{
+      const db=await new Promise((resolve,reject)=>{const r=indexedDB.open('pokemon_sleep_ai_manager');r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error);});
+      try{
+        const v=await new Promise((resolve,reject)=>{
+          const tx=db.transaction(['database','metadata','snapshots'],'readonly');
+          const raw=tx.objectStore('database').get('primary'),rev=tx.objectStore('metadata').get('revision:primary'),count=tx.objectStore('snapshots').count();
+          tx.oncomplete=()=>resolve({bytes:raw.result,revision:rev.result,snapshots:count.result});tx.onerror=()=>reject(tx.error);tx.onabort=()=>reject(tx.error);
+        });
+        if(!(v.bytes instanceof ArrayBuffer))throw Error('G265_APPLY_NATIVE_PRIMARY_MISSING');
+        const bytes=new Uint8Array(v.bytes),digest=await crypto.subtle.digest('SHA-256',bytes);
+        const chunks=[];for(let i=0;i<bytes.length;i+=32768)chunks.push(btoa(String.fromCharCode(...bytes.subarray(i,i+32768))));
+        return {hash:Array.from(new Uint8Array(digest),b=>b.toString(16).padStart(2,'0')).join(''),revision:v.revision,snapshots:v.snapshots,chunks};
+      }finally{db.close();}
+    });
+    assert.equal(data.hash,data.revision?.sha256);
+    const db=new SQL.Database(Uint8Array.from(data.chunks.flatMap(x=>Array.from(Buffer.from(x,'base64')))));
+    try{return {hash:data.hash,revision:data.revision,snapshots:data.snapshots,
+      pokemon:read(db,'pokemon',"SELECT pokemon_id,nickname,level,source_update_id FROM pokemon WHERE source_update_id LIKE 'analysis:g265-apply-%' ORDER BY pokemon_id"),
+      observations:read(db,'pokemon_analysis_observation',"SELECT analysis_id,pokemon_id,applied_at IS NOT NULL FROM pokemon_analysis_observation WHERE analysis_id LIKE 'g265-apply-%' ORDER BY analysis_id"),
+      history:read(db,'pokemon_history',"SELECT source_update_id,event_type,pokemon_id FROM pokemon_history WHERE source_update_id LIKE 'analysis:g265-apply-%' ORDER BY source_update_id")};}
+    finally{db.close();}
+  }
+  async function loaded(page){
+    await page.bringToFront();
+    return page.evaluate(async()=>{
+      const bytes=window.__db.exportBytes();
+      const digest=await crypto.subtle.digest('SHA-256',bytes);
+      return {hash:Array.from(new Uint8Array(digest),b=>b.toString(16).padStart(2,'0')).join(''),
+        guard:window.__guard.getSqliteDirectWriteGuardStatus().status};
+    });
+  }
+  async function apply(page,id,{mode='new',target='',dropAck=false,failHistory=false}={}){
+    await page.bringToFront();
+    return page.evaluate(async({id,mode,target,dropAck,failHistory})=>{
+      const events=[],applied=[];
+      const terminal=e=>events.push(e.detail);
+      const appliedEvent=e=>applied.push(e.detail);
+      window.addEventListener('pokemon-sleep:analysis-confirmation-terminal',terminal);
+      window.addEventListener('pokemon-sleep:analysis-confirmed-applied',appliedEvent);
+      let nativeComplete=0;
+      const nativeTransaction=IDBDatabase.prototype.transaction;
+      try{
+        // Synthetic review input only. The real Workbench owns render, readDraft,
+        // onclick, snapshot, transaction, lease, persist and terminal events.
+        window.dispatchEvent(new CustomEvent('pokemon-sleep:analysis-confirmation-group-selected',{detail:{
+          group_id:id,revision:{analysis_id:id,revision_no:1,source_image_ref:'synthetic:'+id,analysis_type:'g265-test',provider:'local'},
+          draft:{species:'皮卡丘',nickname:id,level:10,ingredients:[],subskills:[],field_evidence:{},source_refs:['synthetic:'+id],conflicts:[]}
+        }}));
+        const root=document.getElementById('analysisConfirmationWorkbench');
+        const button=root.querySelector('#applyConfirmedAnalysis');
+        if(typeof button?.onclick!=='function')throw Error('G265_ACTUAL_APPLY_HANDLER_MISSING');
+        root.querySelector('input[name="analysisTarget"][value="'+mode+'"]').checked=true;
+        root.querySelector('#analysisExistingPokemon').value=target;
+        // Trigger is confined to this disposable loaded SQL image. Abort the
+        // final history insert after earlier SQL writes, without replacing run().
+        if(failHistory)window.__db.run("CREATE TEMP TRIGGER g265_fail_history BEFORE INSERT ON pokemon_history BEGIN SELECT RAISE(ABORT,'G265_INJECTED_HISTORY_FAILURE'); END");
+        if(dropAck)IDBDatabase.prototype.transaction=function(...args){
+          const tx=nativeTransaction.apply(this,args),stores=typeof args[0]==='string'?[args[0]]:Array.from(args[0]);
+          if(args[1]==='readwrite'&&stores.includes('database')&&!nativeComplete){
+            Object.defineProperty(tx,'oncomplete',{configurable:true,get(){return null;},set(callback){
+              if(typeof callback!=='function')throw Error('G265_APPLY_NATIVE_ACK_CALLBACK_MISSING');
+              tx.addEventListener('complete',()=>{
+                nativeComplete++;
+                Object.defineProperty(tx,'error',{configurable:true,value:null});
+                queueMicrotask(()=>tx.dispatchEvent(new Event('error')));
+              },{once:true});
+            }});
+          }
+          return tx;
+        };
+        await button.onclick();
+        return {status:root.querySelector('#analysisConfirmationStatus').textContent,events,applied,nativeComplete,
+          guard:window.__guard.getSqliteDirectWriteGuardStatus().status,
+          observationCount:window.__db.rows('SELECT COUNT(*) AS n FROM pokemon_analysis_observation WHERE analysis_id=?',[id])[0].n,
+          pokemonCount:window.__db.rows('SELECT COUNT(*) AS n FROM pokemon WHERE source_update_id=?',['analysis:'+id])[0].n};
+      }finally{
+        IDBDatabase.prototype.transaction=nativeTransaction;
+        window.removeEventListener('pokemon-sleep:analysis-confirmation-terminal',terminal);
+        window.removeEventListener('pokemon-sleep:analysis-confirmed-applied',appliedEvent);
+      }
+    },{id,mode,target,dropAck,failHistory});
+  }
+  const initial=await durable(),staleBefore=await loaded(stale);
+  const firstId='g265-apply-new';
+  const first=await apply(writer,firstId);
+  assert.equal(first.events.length,1,JSON.stringify(first));
+  assert.equal(first.events[0].reason,'applied');
+  assert.equal(first.events[0].group_id,firstId);
+  assert.equal(first.applied.length,1);
+  assert.equal(first.guard,'READY');
+  const target=first.events[0].pokemon_id;assert.ok(target);
+  const after=await durable();
+  assert.equal(after.revision.generation,initial.revision.generation+1);
+  assert.equal(after.snapshots,initial.snapshots+1);
+  assert.deepEqual(after.pokemon,[[target,firstId,10,'analysis:'+firstId]]);
+  assert.deepEqual(after.observations,[[firstId,target,1]]);
+  assert.deepEqual(after.history,[['analysis:'+firstId,'analysis_confirmed_create',target]]);
+  const denied=await apply(stale,'g265-apply-stale');
+  assert.match(denied.status,/SQLITE_PRIMARY_STALE_REVISION_RELOAD_REQUIRED/);
+  assert.deepEqual(denied.events,[]);assert.deepEqual(denied.applied,[]);
+  assert.equal(denied.observationCount,0);assert.equal(denied.pokemonCount,0);
+  assert.equal((await loaded(stale)).hash,staleBefore.hash);
+  assert.deepEqual(await durable(),after);
+  await writer.close();await stale.close();
+  console.log('PASS G265_ACTUAL_CONFIRMATION_NEW_ACK_STALE_ZERO_SQL_SNAPSHOT');
+
+  const fresh=await tab();assert.equal(receipts.get(fresh).boot.boot_persist_skipped,true);
+  const existingId='g265-apply-existing';
+  const updated=await apply(fresh,existingId,{mode:'existing',target});
+  assert.equal(updated.events[0]?.reason,'applied',JSON.stringify(updated));
+  assert.equal(updated.events[0]?.pokemon_id,target);
+  const updatedState=await durable();
+  assert.equal(updatedState.revision.generation,after.revision.generation+1);
+  assert.equal(updatedState.snapshots,after.snapshots+1);
+  assert.deepEqual(updatedState.pokemon,[[target,existingId,10,'analysis:'+existingId]]);
+  assert.equal(updatedState.history.length,2);
+  assert.ok(updatedState.history.some(x=>x[0]==='analysis:'+existingId&&x[1]==='analysis_sparse_patch_update'&&x[2]===target));
+  const holdId='g265-apply-hold';
+  const held=await apply(fresh,holdId,{mode:'hold'});
+  assert.equal(held.events[0]?.reason,'held',JSON.stringify(held));
+  assert.equal(held.applied.length,0);
+  const holdState=await durable();
+  assert.equal(holdState.revision.generation,updatedState.revision.generation+1);
+  assert.equal(holdState.snapshots,updatedState.snapshots+1);
+  assert.deepEqual(holdState.pokemon,updatedState.pokemon);
+  assert.deepEqual(holdState.history,updatedState.history);
+  assert.ok(holdState.observations.some(x=>x[0]===holdId&&x[1]===null&&x[2]===0));
+  await fresh.close();
+  console.log('PASS G265_ACTUAL_CONFIRMATION_EXISTING_AND_OBSERVATION_ONLY_HOLD');
+
+  const rollback=await tab();assert.equal(receipts.get(rollback).boot.boot_persist_skipped,true);
+  const rolled=await apply(rollback,'g265-apply-rollback',{failHistory:true});
+  assert.match(rolled.status,/G265_INJECTED_HISTORY_FAILURE/);
+  assert.equal(rolled.pokemonCount,0);assert.equal(rolled.observationCount,0);
+  assert.deepEqual(rolled.events,[]);assert.deepEqual(rolled.applied,[]);
+  const rollbackState=await durable();
+  assert.equal(rollbackState.hash,holdState.hash);
+  assert.deepEqual(rollbackState.revision,holdState.revision);
+  assert.deepEqual(rollbackState.pokemon,holdState.pokemon);
+  assert.deepEqual(rollbackState.observations,holdState.observations);
+  assert.deepEqual(rollbackState.history,holdState.history);
+  await rollback.close();
+  console.log('PASS G265_ACTUAL_CONFIRMATION_HISTORY_FAILURE_ROLLBACK');
+
+  const lostPage=await tab();assert.equal(receipts.get(lostPage).boot.boot_persist_skipped,true);
+  const lostId='g265-apply-lost-ack';
+  const lost=await apply(lostPage,lostId,{dropAck:true});
+  assert.equal(lost.nativeComplete,1,JSON.stringify(lost));
+  assert.match(lost.status,/寫入結果未確認/);
+  assert.equal(lost.guard,'UNVERIFIED_RELOAD_REQUIRED');
+  assert.deepEqual(lost.events,[]);assert.deepEqual(lost.applied,[]);
+  const committed=await durable();
+  assert.equal(committed.revision.generation,rollbackState.revision.generation+1);
+  assert.equal(committed.snapshots,rollbackState.snapshots+1);
+  const lostTarget=committed.pokemon.find(x=>x[3]==='analysis:'+lostId)?.[0];assert.ok(lostTarget);
+  assert.ok(committed.observations.some(x=>x[0]===lostId&&x[1]===lostTarget&&x[2]===1));
+  assert.ok(committed.history.some(x=>x[0]==='analysis:'+lostId&&x[2]===lostTarget));
+  const retry=await apply(lostPage,lostId);
+  assert.deepEqual(retry.events,[]);assert.deepEqual(retry.applied,[]);
+  assert.deepEqual(await durable(),committed);
+  await lostPage.close();
+  const reader=await tab();assert.equal(receipts.get(reader).boot.boot_persist_skipped,true);
+  await reader.bringToFront();
+  const reread=await reader.evaluate(id=>window.__db.rows('SELECT pokemon_id FROM pokemon_analysis_observation WHERE analysis_id=?',[id]),lostId);
+  assert.deepEqual(reread,[{pokemon_id:lostTarget}]);
+  assert.deepEqual(await durable(),committed);
+  console.log('PASS G265_ACTUAL_CONFIRMATION_NATIVE_LOST_ACK_STICKY_FRESH_RELOAD');
+}finally{await browser.close();}

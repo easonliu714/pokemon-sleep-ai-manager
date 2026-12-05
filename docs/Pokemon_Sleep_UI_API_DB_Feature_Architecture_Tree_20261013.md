@@ -1,4 +1,11 @@
 
+## 2026-12-05 G265 #861 — current Workbench native Apply candidate, Draft #914
+
+- Parent `7359aaf1c13e5ed02c3b520daae72896b34423e9` exact 8/8 workflow SUCCESS; Frontend 47337796276 required job 145057937956 Step82 PASS, native isolation jobs 145057526380/145057526935 PASS. Existing Step234 tests frozen pre-admission source + opt-in adapter, not the current production Apply. Intermittent prior renderer cause remains UNKNOWN.
+- OWNER_DIRECT adds `scripts/g265-analysis-confirmation-production-native.mjs` Blob `748def9d5d089e2816c13653fa1989ce74b8841a`, actual module/rendered onclick, disposable production SQLite/native IDB/locks, independent atomic durable oracle; new/existing/hold, stale loaded bytes, history trigger rollback, native ACK loss and fresh reload. V8 syntax parse and Blob equality PASS; Node/Chromium NOT_RUN. Existing regression workflow adds required candidate step without changing previous gates or timeouts. No runtime, schema, player data changes; no native PASS claim until new exact-head CI. Manual Save persisted reconciliation and broader #861/Owner/merge remain HOLD.
+- Latest scheduled 07:55 reports two pre-invocation Automation Action 404s; dialogue peek succeeds, no admission bypass, no autonomous credit. Checkpoint 7428260175.
+
+
 ## 2026-12-04 G265 #861 — Native isolation green; confirmation terminal lifecycle contract repair (Draft #914)
 
 - Parent `ed6e1f2d86ebad1495acf291cb1cace9544d53ab` exact CI 7/8 success; Frontend 47336954462 native matrix jobs 145054665340 and 145054665671 both PASS, Node await probe 7/7 each; manifest/payload HTTP 200/finished, UPDATED then UNCHANGED, weekly exit 0. Prior intermittent renderer deadline cause remains UNKNOWN. First actual failure now required job 145055057716 step 82 `Verify confirmation lifecycle UX`: `missing terminal lifecycle: held`.
