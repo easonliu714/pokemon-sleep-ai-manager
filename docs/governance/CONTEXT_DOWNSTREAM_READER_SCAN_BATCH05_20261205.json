@@ -1,0 +1,168 @@
+{
+  "schema": "pokemon-sleep-gov02-downstream-reader-scan/v1",
+  "status": "NON_AUTHORITATIVE_PARTIAL",
+  "ref": "3e6381333c38b78e0747da709e27802185d2e16a",
+  "inventory_blob": "29f41a8eff5800f977fa9658d577411ed79d0264",
+  "prior_scan_blob": "4c93408a425a6dd605d52188a77e965a4fe50220",
+  "governance_parent": "7ffeb7cce711607e465188ce867926d702300b3a",
+  "scope": "Four next unchanged unscanned scripts; revalidate changed Apply native fixture blob, no duplicate coverage credit.",
+  "inventory_delta": {
+    "added": [],
+    "updated": [
+      {
+        "path": "scripts/g265-analysis-confirmation-production-native.mjs",
+        "previous_blob": "748def9d5d089e2816c13653fa1989ce74b8841a",
+        "blob": "c99692c5dd9f89134dea9f7221b38bbca60e675a"
+      }
+    ],
+    "previous_total": 341,
+    "candidate_total": 341
+  },
+  "results": [
+    {
+      "path": "scripts/v042-release-integration-contract.mjs",
+      "sha": "4049d3ff3acc96da1c589809d4498cf8f4915f76",
+      "chars": 7129,
+      "verified": true,
+      "scan_kind": "FIRST_SCAN",
+      "exact_canonical_mentions": [],
+      "possible_indirect_readers": [
+        {
+          "line": 8,
+          "text": "const read=path=>fs.readFileSync(path,'utf8');"
+        }
+      ],
+      "imports": [
+        {
+          "line": 1,
+          "text": "import fs from 'node:fs';"
+        },
+        {
+          "line": 2,
+          "text": "import vm from 'node:vm';"
+        },
+        {
+          "line": 3,
+          "text": "import {PUBLIC_RECIPE_MASTER as HISTORICAL_BASE_RECIPE_MASTER} from '../assets/js/public-recipe-master.js';"
+        },
+        {
+          "line": 4,
+          "text": "import {PUBLIC_RECIPE_MASTER as CURRENT_RECIPE_MASTER} from '../assets/js/public-recipe-canonical-authority.js';"
+        },
+        {
+          "line": 5,
+          "text": "import {PUBLIC_RECIPE_PROVENANCE,PUBLIC_RECIPE_UPCOMING_EVIDENCE} from '../assets/js/public-recipe-provenance.js';"
+        }
+      ]
+    },
+    {
+      "path": "scripts/v042-public-recipe-authority-contract.mjs",
+      "sha": "5671c9c1ef86e5b9ff0a9aeeeb5b897640288f99",
+      "chars": 9310,
+      "verified": true,
+      "scan_kind": "FIRST_SCAN",
+      "exact_canonical_mentions": [],
+      "possible_indirect_readers": [
+        {
+          "line": 6,
+          "text": "const __filename=fileURLToPath(import.meta.url);"
+        },
+        {
+          "line": 18,
+          "text": "function read(relative){return fs.readFileSync(path.join(root,relative),'utf8');}"
+        }
+      ],
+      "imports": [
+        {
+          "line": 1,
+          "text": "import fs from 'node:fs';"
+        },
+        {
+          "line": 2,
+          "text": "import path from 'node:path';"
+        },
+        {
+          "line": 3,
+          "text": "import vm from 'node:vm';"
+        },
+        {
+          "line": 4,
+          "text": "import { fileURLToPath, pathToFileURL } from 'node:url';"
+        }
+      ]
+    },
+    {
+      "path": "scripts/v042-recipe-provenance-audit.mjs",
+      "sha": "c3959fc91f855d1edf6ed7fab974087d1a032904",
+      "chars": 10268,
+      "verified": true,
+      "scan_kind": "FIRST_SCAN",
+      "exact_canonical_mentions": [],
+      "possible_indirect_readers": [],
+      "imports": [
+        {
+          "line": 1,
+          "text": "import {"
+        },
+        {
+          "line": 5,
+          "text": "import {"
+        }
+      ]
+    },
+    {
+      "path": "scripts/v042-recipe-strategy-projection-contract.mjs",
+      "sha": "d9d4870fbd78795ac21d0b0e64cbbfe1fc65a6cb",
+      "chars": 30990,
+      "verified": true,
+      "scan_kind": "FIRST_SCAN",
+      "exact_canonical_mentions": [],
+      "possible_indirect_readers": [],
+      "imports": [
+        {
+          "line": 1,
+          "text": "import {"
+        },
+        {
+          "line": 5,
+          "text": "import {"
+        },
+        {
+          "line": 9,
+          "text": "import {PUBLIC_RECIPE_MASTER as CURRENT_PUBLIC_RECIPE_MASTER} from '../assets/js/public-recipe-current-authority.js';"
+        },
+        {
+          "line": 10,
+          "text": "import {"
+        }
+      ]
+    },
+    {
+      "path": "scripts/g265-analysis-confirmation-production-native.mjs",
+      "sha": "c99692c5dd9f89134dea9f7221b38bbca60e675a",
+      "chars": 16894,
+      "verified": true,
+      "scan_kind": "CHANGED_BLOB_REVALIDATION",
+      "exact_canonical_mentions": [],
+      "possible_indirect_readers": [],
+      "imports": [
+        {
+          "line": 3,
+          "text": "import assert from 'node:assert/strict';"
+        },
+        {
+          "line": 4,
+          "text": "import {chromium} from 'playwright';"
+        },
+        {
+          "line": 5,
+          "text": "import initSqlJs from 'sql.js';"
+        }
+      ]
+    }
+  ],
+  "previous_scanned": 48,
+  "scanned_total": 52,
+  "unscanned_count": 289,
+  "limitations": "Literal and potential indirect reader scan only. Prior scans pinned to earlier refs. Full transitive graph and authority condensation compatibility not verified. No authority switch."
+}
