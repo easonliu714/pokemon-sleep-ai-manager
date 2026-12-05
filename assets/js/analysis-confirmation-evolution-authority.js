@@ -107,8 +107,12 @@ function ensurePlayerOverrideTable(){
   }catch{return false;}
 }
 function readOverrideRow(pokemonId){
-  if(!text(pokemonId)||!ensurePlayerOverrideTable())return null;
-  try{return dbRows('SELECT * FROM pokemon_evolution_override WHERE pokemon_id=?',[pokemonId])[0]||null;}catch{return null;}
+  // G265: reading an absent optional legacy table must never create or persist it.
+  if(!text(pokemonId))return null;
+  try{
+    if(!dbRows("SELECT name FROM sqlite_master WHERE type='table' AND name=?",['pokemon_evolution_override']).length)return null;
+    return dbRows('SELECT * FROM pokemon_evolution_override WHERE pokemon_id=?',[pokemonId])[0]||null;
+  }catch{return null;}
 }
 function requirementFieldsFrom(source={}){
   return {
@@ -315,11 +319,14 @@ function captureOverrideInteraction(event){
 async function persistAppliedOverride(event){
   const detail=event?.detail||{},groupId=text(detail.group_id),pokemonId=text(detail.pokemon_id);if(!groupId||!pokemonId)return;const state=groupOverrideState.get(groupId);if(!state)return;const statusNode=globalThis.document?.querySelector?.('#analysisConfirmationStatus');
   try{
-    ensurePlayerOverrideTable();const before=readOverrideRow(pokemonId);
+    // G265: default Public Master with no persisted override is a true no-op.
+    // Do not launch a second unawaited DDL/persist from an applied event.
+    const before=readOverrideRow(pokemonId);
     if(state.evolution_authority_mode!==PLAYER_OVERRIDE){
       if(before){await snapshot(`before_player_evolution_override_clear_${pokemonId}`);begin();try{run('DELETE FROM pokemon_evolution_override WHERE pokemon_id=?',[pokemonId]);const now=nowIso(),source=`evolution-override-clear:${detail.analysis_id||now}`;run('INSERT INTO pokemon_history(pokemon_id,event_at,event_type,before_json,after_json,reason,source_update_id) VALUES(?,?,?,?,?,?,?)',[pokemonId,now,'player_evolution_override_cleared',JSON.stringify(before),null,'使用者恢復以公版進化 Master 為此個體 Authority',source]);commit();await persist();}catch(error){rollback();throw error;}}
       return;
     }
+    if(!ensurePlayerOverrideTable())throw new Error('PLAYER_EVOLUTION_OVERRIDE_TABLE_UNAVAILABLE');
     const normalized=normalizePlayerEvolutionOverride({evolution_authority_mode:PLAYER_OVERRIDE,evolution_override_status:state.evolution_override_status,evolution_target_override:state.evolution_target_override,evolution_override_reason:state.evolution_override_reason,...(state.evolution_override_status===CANNOT_EVOLVE?{}:(state.custom_requirements||{}))});
     await snapshot(`before_player_evolution_override_${pokemonId}`);begin();
     try{

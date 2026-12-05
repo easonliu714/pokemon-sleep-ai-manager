@@ -894,6 +894,9 @@ jobs:
       - name: Verify G265 canonical Analysis Confirmation native Chromium CAS rollback ACK-loss
         run: node scripts/g265-native-chromium-canonical-analysis-confirmation-cas.mjs
 
+      - name: G265 Evolution Override Public Default Read-only No-op Contract
+        run: node scripts/g265-evolution-public-noop-readonly-contract.mjs
+
       - name: G265 Actual Production Confirmation Apply Native CAS and Recovery Gate
         env:
           BASE_URL: http://127.0.0.1:4173/

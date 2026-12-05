@@ -1,4 +1,11 @@
 
+## 2026-12-05 G265 #861 — Public-default evolution override read-only repair (Draft #914)
+
+- Exact parent `2b0fda6abd7d06e26dbc837639078d1aa232109f` 7/8 workflow success, Frontend 47454615532 job 145465116457 native Apply line136 `IN_FLIGHT` vs `READY`. Current Apply terminal listener calls `persistAppliedOverride`; `readOverrideRow` used `ensurePlayerOverrideTable` (lazy DDL plus unawaited bare persist), including default Public Master no-op. Both absent-table and existing-empty-table synthetic source-bound actual extracted functions + actual direct-write guard reproduce one DDL, one pending persist, IN_FLIGHT (bare=1) before; zero DDL/persist/snapshot and READY after. This proves a causal candidate, not native root closure.
+- OWNER_DIRECT `assets/js/analysis-confirmation-evolution-authority.js` blob `b27819528a63352e3707ab959ec18193a6960a0e`: optional-table read is read-only; default no existing override is no-op; explicit override creation remains legacy, separately HOLD. New `scripts/g265-evolution-public-noop-readonly-contract.mjs` blob `0f06c0823edddce1b8f5dd7ee00185665cffcbae`, required step before existing unchanged live native Apply. No schema migration or real player data; no weakening assertions/timeouts; native exact-head result pending. Explicit evolution override event writer, persisted Manual Save reconciliation, signature/Owner/merge remain HOLD.
+- Scheduled 12:55 run reports STOP/Writer peek 2/2 PASS, Repository API NOT_RUN, no autonomous increment. No new denial; next resume actual engineering action rather than repeated schema exploration.
+
+
 ## 2026-12-05 G265 #861 — current Workbench native Apply candidate, Draft #914
 
 - Parent `7359aaf1c13e5ed02c3b520daae72896b34423e9` exact 8/8 workflow SUCCESS; Frontend 47337796276 required job 145057937956 Step82 PASS, native isolation jobs 145057526380/145057526935 PASS. Existing Step234 tests frozen pre-admission source + opt-in adapter, not the current production Apply. Intermittent prior renderer cause remains UNKNOWN.
