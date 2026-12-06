@@ -168,7 +168,8 @@ try {
     });
   }
   async function inspect(page){
-    return inspectDurable(await inspectLoaded(page));
+    // Preserve the original aggregate 45s limit for a single observation.
+    return requiredWarroomPhase('INSPECT_SINGLE',async()=>inspectDurable(await inspectLoaded(page)));
   }
   async function submit(page,summary){
     return requiredWarroomPhase('SUBMIT',()=>page.evaluate(async summary=>{
@@ -223,9 +224,13 @@ try {
   console.log('G265_WARROOM_PHASE_WRITER_INSPECT_BEGIN');
   console.log('G265_WARROOM_PHASE_STALE_INSPECT_BEGIN');
   // Both live reads precede any durable serialization during initial contention.
-  const [before,staleBefore]=await observeLoadedBeforeDurable([writer,stale],{
+  // Preserve the original combined two-observation maximum (2 x 45s).
+  const [before,staleBefore]=await requireOperationDeadline(()=>observeLoadedBeforeDurable([writer,stale],{
     readLoaded:inspectLoaded,readDurable:inspectDurable
-  });
+  }),{phase:'warroom:INITIAL_PAIR',limitMs:2*WARROOM_REQUIRED_PHASE_LIMIT_MS,onDeadline:error=>{
+    warroomRequiredPhaseTimedOut=true;
+    console.log('G265_WARROOM_REQUIRED_PHASE_DEADLINE','INITIAL_PAIR',error.code);
+  }});
   console.log('G265_WARROOM_PHASE_WRITER_INSPECT_ACK',before.hash,before.revision?.generation);
   console.log('G265_WARROOM_PHASE_STALE_INSPECT_ACK',staleBefore.hash,staleBefore.revision?.generation);
   assert.equal(before.hash,before.revision.sha256,'G265_WARROOM_INITIAL_SHA_PARITY');

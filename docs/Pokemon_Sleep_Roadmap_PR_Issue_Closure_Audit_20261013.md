@@ -1,5 +1,12 @@
 ## 2026-12-06 G265 #861 — first exact-head atomic Apply fixture repair (OWNER_DIRECT)
 
+## 2026-12-06 G265 — topology compatibility repair (OWNER_DIRECT)
+
+- Candidate ef00a998abe2b7c42ce021cc1d10460b2d15186b CI 47648303758 native matrix 2/2 SUCCESS, workflows 7/8 SUCCESS, first failure job146078520724 step6: obsolete inspectOriginalPage regex in ci-topology-policy-contract.mjs line192. Steps156/236/238 skipped on this head. This was an omitted dependent contract in the preceding owner-direct patch, not a new production failure.
+- Fixture Blob 2c1c733c7dcd89982465a2d5c549376e9c33a3a3 restores original aggregate 45s single observation and 90s initial pair budget, in addition to each 45s stage and existing 120s process limit. Topology Blob baf301ea5983e3e506555688f27489cb27e26f34 replaces stale call shape with 13 assertions covering original contender rows, independent same-origin no-writer readonly IDB, atomic SHA, exact bytes and deadlines. Actual extracted assertion block 1 positive/5 negative mutation cases PASS; fixture syntax PASS; full Node/native pending. No product runtime change or acceptance weakening. Prior exact parent step236 and native Evolution markers PASS; do not transfer to new head.
+- GOV02 Batch09 commit 5e33e1781621b920ea16ddd8e4cfec50df4ff56e, 86/341 bounded paths (9 new), 255 unscanned, 18 possible indirect locations. War Room new Blob requires revalidation without new credit. No GOV03 switch. Signature/Owner/merge HOLD.
+
+
 ## 2026-12-06 20:13 G265 #861 — War Room bounded oracle isolation (OWNER_DIRECT)
 
 - Parent `b6c93193126f3cddcf25063defae88af31031e99` exact CI 47616357063: 7/8 workflows SUCCESS, native isolation matrix 2/2 SUCCESS, required job145977444446 step156 and step236 SUCCESS. Raw markers PASS_G265_CONFIRMATION_EVOLUTION_SHARED_TRANSACTION_FROZEN_AND_FAILURE, PASS G265_ACTUAL_CONFIRMATION_EVOLUTION_OVERRIDE_ONE_ACK_AND_CLEAR, PASS G265_ACTUAL_CONFIRMATION_EVOLUTION_HISTORY_FAILURE_ATOMIC_ROLLBACK, PASS G265_ACTUAL_CONFIRMATION_EVOLUTION_ACK_LOSS_STICKY_FRESH_RELOAD verified. Preserve these bounded parent results; no reimplementation.
