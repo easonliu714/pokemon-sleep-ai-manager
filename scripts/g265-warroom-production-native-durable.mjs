@@ -3,7 +3,7 @@
 import assert from 'node:assert/strict';
 import {chromium} from 'playwright';
 import initSqlJs from 'sql.js';
-import {observePendingOperation,requireOperationDeadline} from './lib/g265-pending-operation-probe.mjs';
+import {observePendingOperation,requireOperationDeadline,observeLoadedBeforeDurable} from './lib/g265-pending-operation-probe.mjs';
 const base=new URL(process.env.BASE_URL||'http://127.0.0.1:4173/');
 assert.equal(base.hostname,'127.0.0.1');
 const SQL=await initSqlJs();
@@ -73,19 +73,63 @@ try {
     console.log('G265_WARROOM_PHASE_PRODUCTION_BOOT_ACK');
     return page;
   }
-  async function inspect(page){
-    const ordinal=++inspectSequence;
-    return requiredWarroomPhase('INSPECT_'+ordinal,()=>inspectOriginalPage(page));
+  // G265 INSPECT_4 failed before renderer entry immediately after INSPECT_3
+  // returned a large durable image. Separate live loaded SQL from the durable
+  // oracle; retain each original contender, exact bytes and atomic IDB receipt.
+  // This is a bounded orchestration candidate, not a proved Chromium root cause.
+  let durableProbe=null;
+  async function observeInspection(page,phase,operation){
+    return observePendingOperation(operation,{
+      emit:(event,detail)=>console.log('G265_WARROOM_INSPECT_DIAGNOSTIC_'+event,phase,JSON.stringify(detail)),
+      probe:async()=>{
+        const mark=(stage,detail={})=>console.log('G265_WARROOM_INSPECT_CONTROL',phase,stage,JSON.stringify(detail));
+        void (async()=>{
+          let control;
+          try{
+            mark('BROWSER_ATTACH_BEGIN');control=await browser.newBrowserCDPSession();mark('BROWSER_ATTACH_ACK');
+            const version=await control.send('Browser.getVersion');mark('BROWSER_COMMAND_ACK',{protocolVersion:version.protocolVersion});
+          }catch(error){mark('BROWSER_CONTROL_ERROR',{message:String(error?.message||error)});}
+          finally{if(control)try{await control.detach();mark('BROWSER_DETACH_ACK');}catch(error){mark('BROWSER_DETACH_ERROR',{message:String(error?.message||error)});}}
+        })();
+        mark('PAGE_ATTACH_BEGIN');const session=await context.newCDPSession(page);mark('PAGE_ATTACH_ACK');
+        try{
+          mark('PAGE_EVALUATE_BEGIN');
+          const response=await session.send('Runtime.evaluate',{expression:'1+1',returnByValue:true,silent:true});
+          if(response.exceptionDetails||response.result?.value!==2)throw Error('G265_WARROOM_INSPECT_CDP_CONTROL_INVALID');
+          mark('PAGE_EVALUATE_ACK');return 2;
+        }finally{mark('PAGE_DETACH_BEGIN');await session.detach();mark('PAGE_DETACH_ACK');}
+      }
+    });
   }
-  async function inspectOriginalPage(page){
-    // Keep the real contender and its loaded SQL image; foreground activation
-    // is test orchestration only. Observe the original operation without retry
-    // or substituting a successful probe for the native IDB/SQL result.
-    console.log('G265_WARROOM_INSPECT_FOREGROUND_BEGIN');
-    await page.bringToFront();
-    console.log('G265_WARROOM_INSPECT_FOREGROUND_ACK');
-    const result=await observePendingOperation(()=>page.evaluate(async()=>{
-      console.log('G265_WARROOM_INSPECT_RENDERER_ENTER');
+  async function getDurableProbe(){
+    if(durableProbe)return durableProbe;
+    const probe=await context.newPage();
+    probe.on('console',message=>{if(/^G265_WARROOM_INSPECT_/.test(message.text()))console.log(message.text());});
+    await probe.goto(new URL('g265-warroom-production-disposable',base).href);
+    const identity=await probe.evaluate(()=>({origin:location.origin,booted:typeof window.__db!=='undefined',indexedDB:typeof indexedDB!=='undefined'}));
+    assert.deepEqual(identity,{origin:base.origin,booted:false,indexedDB:true},'G265_WARROOM_ORACLE_READ_ONLY_ORIGIN');
+    durableProbe=probe;return probe;
+  }
+  async function inspectLoaded(page){
+    const ordinal=++inspectSequence;
+    const rows=await requiredWarroomPhase('INSPECT_'+ordinal+':loaded',async()=>{
+      await page.bringToFront();
+      console.log('G265_WARROOM_INSPECT_FOREGROUND_ACK',ordinal);
+      return observeInspection(page,ordinal+':loaded',()=>page.evaluate(()=>{
+        console.log('G265_WARROOM_INSPECT_LOADED_SQL_BEGIN');
+        const rows=window.__db.rows('SELECT strategy_id,team_summary FROM weekly_strategy ORDER BY strategy_id');
+        console.log('G265_WARROOM_INSPECT_LOADED_SQL_ACK');return rows;
+      }));
+    });
+    return {ordinal,rows};
+  }
+  async function inspectDurable({ordinal,rows}){
+    // Keep the original phase limit; no retry or cached result on failure.
+    return requiredWarroomPhase('INSPECT_'+ordinal+':durable',async()=>{
+      const probe=await getDurableProbe();
+      await probe.bringToFront();
+      const result=await observeInspection(probe,ordinal+':durable',()=>probe.evaluate(async()=>{
+        console.log('G265_WARROOM_INSPECT_RENDERER_ENTER');
       const idb=await new Promise((resolve,reject)=>{
         const r=indexedDB.open('pokemon_sleep_ai_manager');
         r.onsuccess=()=>{console.log('G265_WARROOM_INSPECT_IDB_OPEN_ACK');resolve(r.result);};
@@ -115,24 +159,16 @@ try {
         for(let offset=0;offset<bytes.length;offset+=32768){
           chunks.push(btoa(String.fromCharCode(...bytes.subarray(offset,offset+32768))));
         }
-        console.log('G265_WARROOM_INSPECT_LOADED_SQL_BEGIN');
-        const rows=window.__db.rows('SELECT strategy_id,team_summary FROM weekly_strategy ORDER BY strategy_id');
-        console.log('G265_WARROOM_INSPECT_LOADED_SQL_ACK');
-        return {hash,revision:data.revision,snapshots:data.snapshots,rawChunks:chunks,rows};
+        return {hash,revision:data.revision,snapshots:data.snapshots,rawChunks:chunks};
       } finally {idb.close();}
-    }),{
-      emit:(event,detail)=>console.log('G265_WARROOM_INSPECT_DIAGNOSTIC_'+event,JSON.stringify(detail)),
-      probe:async()=>{
-        const session=await context.newCDPSession(page);
-        try{
-          const response=await session.send('Runtime.evaluate',{expression:'1+1',returnByValue:true,silent:true});
-          if(response.exceptionDetails||response.result?.value!==2)throw Error('G265_WARROOM_INSPECT_CDP_CONTROL_INVALID');
-          return 2;
-        }finally{await session.detach();}
-      }
+      }));
+      assert.equal(result.hash,result.revision?.sha256,'G265_WARROOM_ORACLE_ATOMIC_SHA');
+      console.log('G265_WARROOM_INSPECT_NODE_ACK',ordinal);
+      return {...result,rows};
     });
-    console.log('G265_WARROOM_INSPECT_NODE_ACK');
-    return result;
+  }
+  async function inspect(page){
+    return inspectDurable(await inspectLoaded(page));
   }
   async function submit(page,summary){
     return requiredWarroomPhase('SUBMIT',()=>page.evaluate(async summary=>{
@@ -185,10 +221,12 @@ try {
   assert.ok(contenderBoots.every(b=>b.boot_persist_skipped),
     'G265_COMPETING_BOOT_UNEXPECTED_PERSIST:'+JSON.stringify(contenderBoots));
   console.log('G265_WARROOM_PHASE_WRITER_INSPECT_BEGIN');
-  const before=await inspect(writer);
-  console.log('G265_WARROOM_PHASE_WRITER_INSPECT_ACK',before.hash,before.revision?.generation);
   console.log('G265_WARROOM_PHASE_STALE_INSPECT_BEGIN');
-  const staleBefore=await inspect(stale);
+  // Both live reads precede any durable serialization during initial contention.
+  const [before,staleBefore]=await observeLoadedBeforeDurable([writer,stale],{
+    readLoaded:inspectLoaded,readDurable:inspectDurable
+  });
+  console.log('G265_WARROOM_PHASE_WRITER_INSPECT_ACK',before.hash,before.revision?.generation);
   console.log('G265_WARROOM_PHASE_STALE_INSPECT_ACK',staleBefore.hash,staleBefore.revision?.generation);
   assert.equal(before.hash,before.revision.sha256,'G265_WARROOM_INITIAL_SHA_PARITY');
   // G265: preserve the native pre-SQL CAS assertion while exposing a single
