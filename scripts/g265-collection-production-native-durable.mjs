@@ -89,12 +89,30 @@ try{
     return requireOperationDeadline(()=>observePendingOperation(action,{
       emit:(event,detail)=>console.log('G265_COLLECTION_INSPECT_DIAGNOSTIC',phase,event,JSON.stringify(detail)),
       probe:async()=>{
+        // Independent browser control distinguishes protocol-wide silence from
+        // page-session attach/evaluate/detach stalls; never settles primary.
+        const mark=(stage,detail={})=>console.log('G265_COLLECTION_INSPECT_CONTROL',phase,stage,JSON.stringify(detail));
+        void (async()=>{
+          let control;
+          try{
+            mark('BROWSER_ATTACH_BEGIN');
+            control=await browser.newBrowserCDPSession();
+            mark('BROWSER_ATTACH_ACK');
+            const version=await control.send('Browser.getVersion');
+            mark('BROWSER_COMMAND_ACK',{protocolVersion:version.protocolVersion});
+          }catch(error){mark('BROWSER_CONTROL_ERROR',{message:String(error?.message||error)});}
+          finally{if(control)try{await control.detach();mark('BROWSER_DETACH_ACK');}catch(error){mark('BROWSER_DETACH_ERROR',{message:String(error?.message||error)});}}
+        })();
+        mark('PAGE_ATTACH_BEGIN');
         const session=await context.newCDPSession(page);
+        mark('PAGE_ATTACH_ACK');
         try{
+          mark('PAGE_EVALUATE_BEGIN');
           const result=await session.send('Runtime.evaluate',{expression:'1+1',returnByValue:true,silent:true});
           if(result.exceptionDetails||result.result?.value!==2)throw Error('G265_COLLECTION_CDP_CONTROL_INVALID');
+          mark('PAGE_EVALUATE_ACK');
           return 2;
-        }finally{await session.detach();}
+        }finally{mark('PAGE_DETACH_BEGIN');await session.detach();mark('PAGE_DETACH_ACK');}
       }
     }),{phase:'collection-inspect:'+phase,limitMs:BOOTSTRAP_PHASE_LIMIT_MS,onDeadline:error=>{
       collectionInspectionTimedOut=true;

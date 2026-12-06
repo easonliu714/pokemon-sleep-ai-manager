@@ -9,7 +9,7 @@ const SQL=await initSqlJs();
 // Same SQL.js build as the production fixture. Prove export/reopen behavior
 // before testing the real handler: TEMP is connection-local; main survives.
 const triggerName='g265_fail_history';
-const triggerSQL="CREATE TRIGGER g265_fail_history BEFORE INSERT ON pokemon_history WHEN NEW.source_update_id='analysis:g265-apply-rollback' BEGIN SELECT RAISE(ABORT,'G265_INJECTED_HISTORY_FAILURE'); END";
+const triggerSQL="CREATE TRIGGER g265_fail_history BEFORE INSERT ON pokemon_history WHEN NEW.source_update_id IN ('analysis:g265-apply-rollback','evolution-override:g265-apply-override-rollback') BEGIN SELECT RAISE(ABORT,'G265_INJECTED_HISTORY_FAILURE'); END";
 {
   const control=new SQL.Database();
   try{
@@ -26,6 +26,7 @@ const triggerSQL="CREATE TRIGGER g265_fail_history BEFORE INSERT ON pokemon_hist
         assert.equal(image.exec("SELECT name FROM sqlite_master WHERE type='trigger' AND name='g265_fail_history'")[0]?.values?.length,1);
         image.run("INSERT INTO pokemon_history VALUES('unrelated')");
         assert.throws(()=>image.run("INSERT INTO pokemon_history VALUES('analysis:g265-apply-rollback')"),/G265_INJECTED_HISTORY_FAILURE/);
+        assert.throws(()=>image.run("INSERT INTO pokemon_history VALUES('evolution-override:g265-apply-override-rollback')"),/G265_INJECTED_HISTORY_FAILURE/);
       }
     }finally{reopened.close();}
     console.log('PASS G265_HISTORY_TRIGGER_SQLJS_EXPORT_TEMP_NEGATIVE_MAIN_POSITIVE');
@@ -161,7 +162,10 @@ try{
         return {status:root.querySelector('#analysisConfirmationStatus').textContent,events,applied,nativeComplete,triggerBeforeSnapshot,triggerAfterSnapshot,
           guard:window.__guard.getSqliteDirectWriteGuardStatus().status,
           observationCount:window.__db.rows('SELECT COUNT(*) AS n FROM pokemon_analysis_observation WHERE analysis_id=?',[id])[0].n,
-          pokemonCount:window.__db.rows('SELECT COUNT(*) AS n FROM pokemon WHERE source_update_id=?',['analysis:'+id])[0].n};
+          pokemonCount:window.__db.rows('SELECT COUNT(*) AS n FROM pokemon WHERE source_update_id=?',['analysis:'+id])[0].n,
+          overrideCount:window.__db.rows("SELECT name FROM sqlite_master WHERE type='table' AND name='pokemon_evolution_override'").length
+            ?window.__db.rows('SELECT COUNT(*) AS n FROM pokemon_evolution_override WHERE source_analysis_id=?',[id])[0].n:0,
+          overrideHistoryCount:window.__db.rows('SELECT COUNT(*) AS n FROM pokemon_history WHERE source_update_id=?',['evolution-override:'+id])[0].n};
       }finally{
         IDBDatabase.prototype.transaction=nativeTransaction;
         window.removeEventListener('pokemon-sleep:startup-progress',snapshotReceipt);
@@ -279,4 +283,55 @@ try{
   assert.deepEqual(clearedState.overrides,[]);
   assert.ok(clearedState.overrideHistory.some(x=>x[0]===overrideTarget&&x[1]==='player_evolution_override_cleared'&&x[2]==='evolution-override-clear:'+clearId));
   console.log('PASS G265_ACTUAL_CONFIRMATION_EVOLUTION_OVERRIDE_ONE_ACK_AND_CLEAR');
+  await reader.close();
+
+  // Inject failure after real override upsert, at the History insert.
+  // All loaded and durable rows must roll back together; fixture-only trigger.
+  const overrideRollbackPage=await tab();
+  assert.equal(receipts.get(overrideRollbackPage).boot.boot_persist_skipped,true);
+  const overrideRollbackId='g265-apply-override-rollback';
+  const overrideRolled=await apply(overrideRollbackPage,overrideRollbackId,{evolutionOverride:'CUSTOM',failHistory:true});
+  assert.equal(overrideRolled.triggerBeforeSnapshot,true);
+  assert.equal(overrideRolled.triggerAfterSnapshot,true);
+  assert.match(overrideRolled.status,/G265_INJECTED_HISTORY_FAILURE/);
+  assert.equal(overrideRolled.pokemonCount,0);assert.equal(overrideRolled.observationCount,0);
+  assert.equal(overrideRolled.overrideCount,0);assert.equal(overrideRolled.overrideHistoryCount,0);
+  assert.equal(overrideRolled.guard,'READY');
+  assert.deepEqual(overrideRolled.events,[]);assert.deepEqual(overrideRolled.applied,[]);
+  const overrideRollbackState=await durable();
+  assert.deepEqual(overrideRollbackState,{...clearedState,snapshots:clearedState.snapshots+1});
+  await overrideRollbackPage.close();
+  console.log('PASS G265_ACTUAL_CONFIRMATION_EVOLUTION_HISTORY_FAILURE_ATOMIC_ROLLBACK');
+
+  // Native IDB commits but the app loses ACK: one durable generation,
+  // sticky guard forbids replay and fresh reload observes exact override.
+  const overrideLostPage=await tab();
+  assert.equal(receipts.get(overrideLostPage).boot.boot_persist_skipped,true);
+  const overrideLostId='g265-apply-override-lost-ack';
+  const overrideLost=await apply(overrideLostPage,overrideLostId,{evolutionOverride:'CUSTOM',dropAck:true});
+  assert.equal(overrideLost.nativeComplete,1,JSON.stringify(overrideLost));
+  assert.match(overrideLost.status,/寫入結果未確認/);
+  assert.equal(overrideLost.guard,'UNVERIFIED_RELOAD_REQUIRED');
+  assert.deepEqual(overrideLost.events,[]);assert.deepEqual(overrideLost.applied,[]);
+  const overrideLostState=await durable();
+  assert.equal(overrideLostState.revision.generation,overrideRollbackState.revision.generation+1);
+  assert.equal(overrideLostState.snapshots,overrideRollbackState.snapshots+1);
+  const overrideLostTarget=overrideLostState.pokemon.find(x=>x[3]==='analysis:'+overrideLostId)?.[0];
+  assert.ok(overrideLostTarget);
+  assert.deepEqual(overrideLostState.overrides,[[overrideLostTarget,'CUSTOM_REQUIREMENTS',23]]);
+  assert.deepEqual(overrideLostState.overrideHistory.filter(x=>x[2]==='evolution-override:'+overrideLostId),[[overrideLostTarget,'player_evolution_override_applied','evolution-override:'+overrideLostId]]);
+  assert.ok(overrideLostState.observations.some(x=>x[0]===overrideLostId&&x[1]===overrideLostTarget&&x[2]===1));
+  assert.ok(overrideLostState.history.some(x=>x[0]==='analysis:'+overrideLostId&&x[2]===overrideLostTarget));
+  const overrideRetry=await apply(overrideLostPage,overrideLostId,{evolutionOverride:'CUSTOM'});
+  assert.equal(overrideRetry.guard,'UNVERIFIED_RELOAD_REQUIRED');
+  assert.deepEqual(overrideRetry.events,[]);assert.deepEqual(overrideRetry.applied,[]);
+  assert.deepEqual(await durable(),overrideLostState);
+  await overrideLostPage.close();
+  const overrideReader=await tab();
+  assert.equal(receipts.get(overrideReader).boot.boot_persist_skipped,true);
+  await overrideReader.bringToFront();
+  const overrideReload=await overrideReader.evaluate(id=>window.__db.rows('SELECT pokemon_id,required_level FROM pokemon_evolution_override WHERE source_analysis_id=?',[id]),overrideLostId);
+  assert.deepEqual(overrideReload,[{pokemon_id:overrideLostTarget,required_level:23}]);
+  assert.deepEqual(await durable(),overrideLostState);
+  console.log('PASS G265_ACTUAL_CONFIRMATION_EVOLUTION_ACK_LOSS_STICKY_FRESH_RELOAD');
 }finally{await browser.close();}
