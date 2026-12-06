@@ -1,0 +1,570 @@
+{
+  "schema": "pokemon-sleep-gov02-downstream-reader-scan/v1",
+  "status": "NON_AUTHORITATIVE_PARTIAL",
+  "ref": "b6c93193126f3cddcf25063defae88af31031e99",
+  "inventory_blob": "29f41a8eff5800f977fa9658d577411ed79d0264",
+  "prior_scan_blob": "013cf2b3e378a62b6c59d8d3b52460fd3c0b8968",
+  "governance_parent": "28a5d151cbc82db818d00b151141d40c56743c49",
+  "scope": "Nine new unique paths and two changed previously scanned paths revalidated; workflow invocations unchanged by fixture-only repair.",
+  "inventory_delta": {
+    "added": [],
+    "updated": [
+      {
+        "path": "scripts/g265-collection-production-native-durable.mjs",
+        "prior_sha": "00d66d4057e60684a793c6dd8c4c7be6dde35242",
+        "sha": "296a4ed4725e2e07581bbdaf13a169be592114c0"
+      },
+      {
+        "path": "scripts/g265-analysis-confirmation-production-native.mjs",
+        "prior_sha": "c99692c5dd9f89134dea9f7221b38bbca60e675a",
+        "sha": "e8c4e984924246e508bb21f2b79229fe7d47b048"
+      },
+      {
+        "path": "scripts/g265-analysis-revision-binding-atomic-contract.mjs",
+        "prior_sha": "75a60830fd26dcef6134b4dfefc12a047dca4c3a",
+        "sha": "732405036424572cf353d3acf320854a8bb2f615"
+      }
+    ],
+    "previous_total": 341,
+    "candidate_total": 341
+  },
+  "results": [
+    {
+      "path": "scripts/weekly-manual-activity-bonus-contract.mjs",
+      "sha": "0582ed37cb29e265ec4d5002bf9b900901f14740",
+      "prior_sha": "0582ed37cb29e265ec4d5002bf9b900901f14740",
+      "chars": 2704,
+      "verified": true,
+      "scan_kind": "FIRST_SCAN",
+      "exact_canonical_mentions": [],
+      "possible_indirect_readers": [
+        {
+          "line": 24,
+          "text": "const weekly=fs.readFileSync('assets/js/effective-weekly-context.js','utf8');"
+        },
+        {
+          "line": 25,
+          "text": "const ui=fs.readFileSync('assets/js/weekly-manual-activity-bonuses-ui.js','utf8');"
+        },
+        {
+          "line": 26,
+          "text": "const sw=fs.readFileSync('service-worker.js','utf8');"
+        },
+        {
+          "line": 27,
+          "text": "const index=fs.readFileSync('index.html','utf8');"
+        }
+      ],
+      "imports": [
+        {
+          "line": 1,
+          "text": "import assert from 'node:assert/strict';"
+        },
+        {
+          "line": 2,
+          "text": "import fs from 'node:fs';"
+        },
+        {
+          "line": 3,
+          "text": "import {normalizeWeeklyActivityBonusInput,projectWeeklyManualActivityBonus} from '../assets/js/weekly-manual-activity-bonuses.js';"
+        }
+      ]
+    },
+    {
+      "path": "scripts/g51-personal-recipe-retirement-contract.mjs",
+      "sha": "5256d54b826cdcf2fc2716e3cb3b219154ada317",
+      "prior_sha": "5256d54b826cdcf2fc2716e3cb3b219154ada317",
+      "chars": 3190,
+      "verified": true,
+      "scan_kind": "FIRST_SCAN",
+      "exact_canonical_mentions": [],
+      "possible_indirect_readers": [
+        {
+          "line": 4,
+          "text": "const read=path=>fs.readFileSync(new URL(`../${path}`,import.meta.url),'utf8');"
+        }
+      ],
+      "imports": [
+        {
+          "line": 1,
+          "text": "import fs from 'node:fs';"
+        },
+        {
+          "line": 2,
+          "text": "import assert from 'node:assert/strict';"
+        }
+      ]
+    },
+    {
+      "path": "scripts/v04221-recipe-formula-authority-audit.mjs",
+      "sha": "f776ed907d01eda5b18a6ed06db8b47690080658",
+      "prior_sha": "f776ed907d01eda5b18a6ed06db8b47690080658",
+      "chars": 10394,
+      "verified": true,
+      "scan_kind": "FIRST_SCAN",
+      "exact_canonical_mentions": [],
+      "possible_indirect_readers": [],
+      "imports": [
+        {
+          "line": 1,
+          "text": "import assert from 'node:assert/strict';"
+        },
+        {
+          "line": 2,
+          "text": "import {"
+        },
+        {
+          "line": 7,
+          "text": "import {"
+        },
+        {
+          "line": 19,
+          "text": "import {PUBLIC_RECIPE_MASTER as RAW_PUBLIC_RECIPE_MASTER} from '../assets/js/public-recipe-master.js';"
+        },
+        {
+          "line": 20,
+          "text": "import {PUBLIC_INGREDIENT_NAMES} from '../assets/js/shared-master-data.js';"
+        },
+        {
+          "line": 21,
+          "text": "import {"
+        },
+        {
+          "line": 25,
+          "text": "import {"
+        },
+        {
+          "line": 30,
+          "text": "import {"
+        }
+      ]
+    },
+    {
+      "path": "scripts/v0423-predecessor-contract-runner.mjs",
+      "sha": "1f65f79e3dd7395a8960be470559c554c43bfdc6",
+      "prior_sha": "1f65f79e3dd7395a8960be470559c554c43bfdc6",
+      "chars": 1914,
+      "verified": true,
+      "scan_kind": "FIRST_SCAN",
+      "exact_canonical_mentions": [],
+      "possible_indirect_readers": [
+        {
+          "line": 2,
+          "text": "import {spawnSync} from 'node:child_process';"
+        },
+        {
+          "line": 10,
+          "text": "const original=fs.readFileSync(authorityPath,'utf8');"
+        },
+        {
+          "line": 32,
+          "text": "  const result=spawnSync(process.execPath,[contract],{stdio:'inherit',env:process.env});"
+        }
+      ],
+      "imports": [
+        {
+          "line": 1,
+          "text": "import fs from 'node:fs';"
+        },
+        {
+          "line": 2,
+          "text": "import {spawnSync} from 'node:child_process';"
+        }
+      ]
+    },
+    {
+      "path": "scripts/v043-recipe-zh-tw-evidence-audit-contract.mjs",
+      "sha": "cecff044eb2f090e17cca7609c63ed652f916568",
+      "prior_sha": "cecff044eb2f090e17cca7609c63ed652f916568",
+      "chars": 3186,
+      "verified": true,
+      "scan_kind": "FIRST_SCAN",
+      "exact_canonical_mentions": [],
+      "possible_indirect_readers": [
+        {
+          "line": 6,
+          "text": "const __filename = fileURLToPath(import.meta.url);"
+        }
+      ],
+      "imports": [
+        {
+          "line": 1,
+          "text": "import assert from 'node:assert/strict';"
+        },
+        {
+          "line": 2,
+          "text": "import path from 'node:path';"
+        },
+        {
+          "line": 3,
+          "text": "import { fileURLToPath } from 'node:url';"
+        },
+        {
+          "line": 4,
+          "text": "import { runAuditFromFiles } from './v043-recipe-zh-tw-evidence-audit.mjs';"
+        }
+      ]
+    },
+    {
+      "path": "scripts/v043-recipe-zh-tw-evidence-audit.mjs",
+      "sha": "df387148821b72bdbfcacc00bf325f87ba15b41c",
+      "prior_sha": "df387148821b72bdbfcacc00bf325f87ba15b41c",
+      "chars": 13933,
+      "verified": true,
+      "scan_kind": "FIRST_SCAN",
+      "exact_canonical_mentions": [],
+      "possible_indirect_readers": [
+        {
+          "line": 6,
+          "text": "const __filename = fileURLToPath(import.meta.url);"
+        },
+        {
+          "line": 52,
+          "text": "  return JSON.parse(fs.readFileSync(filePath, 'utf8'));"
+        },
+        {
+          "line": 86,
+          "text": "  const source = fs.readFileSync(filePath, 'utf8');"
+        }
+      ],
+      "imports": [
+        {
+          "line": 1,
+          "text": "import fs from 'node:fs';"
+        },
+        {
+          "line": 2,
+          "text": "import path from 'node:path';"
+        },
+        {
+          "line": 3,
+          "text": "import vm from 'node:vm';"
+        },
+        {
+          "line": 4,
+          "text": "import { fileURLToPath } from 'node:url';"
+        }
+      ]
+    },
+    {
+      "path": "scripts/v043-full50-recipe-evidence-contract.mjs",
+      "sha": "c1fb52ee595893f6ef4b58f7c881aeda0b5884fb",
+      "prior_sha": "c1fb52ee595893f6ef4b58f7c881aeda0b5884fb",
+      "chars": 7487,
+      "verified": true,
+      "scan_kind": "FIRST_SCAN",
+      "exact_canonical_mentions": [],
+      "possible_indirect_readers": [
+        {
+          "line": 7,
+          "text": "const __filename=fileURLToPath(import.meta.url);"
+        },
+        {
+          "line": 68,
+          "text": "const evidence=JSON.parse(fs.readFileSync(evidencePath,'utf8'));"
+        }
+      ],
+      "imports": [
+        {
+          "line": 1,
+          "text": "import assert from 'node:assert/strict';"
+        },
+        {
+          "line": 2,
+          "text": "import fs from 'node:fs';"
+        },
+        {
+          "line": 3,
+          "text": "import path from 'node:path';"
+        },
+        {
+          "line": 4,
+          "text": "import { fileURLToPath } from 'node:url';"
+        },
+        {
+          "line": 5,
+          "text": "import { ingredientSignature, loadPublicRecipeMaster, normalizeCategory } from './v043-recipe-zh-tw-evidence-audit.mjs';"
+        }
+      ]
+    },
+    {
+      "path": "scripts/v043-r22-recipe-canonical-name-contract.mjs",
+      "sha": "7d7b8b2896bb394eccb5a863ff62578da8fcd3e3",
+      "prior_sha": "7d7b8b2896bb394eccb5a863ff62578da8fcd3e3",
+      "chars": 10913,
+      "verified": true,
+      "scan_kind": "FIRST_SCAN",
+      "exact_canonical_mentions": [],
+      "possible_indirect_readers": [
+        {
+          "line": 30,
+          "text": "const __filename=fileURLToPath(import.meta.url);"
+        },
+        {
+          "line": 89,
+          "text": "const versionAuthority=fs.readFileSync(path.join(root,'assets/js/version-authority.js'),'utf8');assert.match(versionAuthority,/app_version:\\s*'v0\\.4\\.3'/,'historical v0.4.3 release marker must remain available to legacy contract');"
+        },
+        {
+          "line": 90,
+          "text": "function collectJsFiles(directory){const out=[];for(const entry of fs.readdirSync(directory,{withFileTypes:true})){const full=path.join(directory,entry.name);if(entry.isDirectory())out.push(...collectJsFiles(full));else if(entry.isFile()&&entry.name.endsWith('.js'))out.push(full);}return out;}"
+        },
+        {
+          "line": 93,
+          "text": "  const relative=path.relative(root,file).replaceAll('\\\\','/');const source=fs.readFileSync(file,'utf8');"
+        }
+      ],
+      "imports": [
+        {
+          "line": 1,
+          "text": "import assert from 'node:assert/strict';"
+        },
+        {
+          "line": 2,
+          "text": "import fs from 'node:fs';"
+        },
+        {
+          "line": 3,
+          "text": "import path from 'node:path';"
+        },
+        {
+          "line": 4,
+          "text": "import {fileURLToPath} from 'node:url';"
+        },
+        {
+          "line": 5,
+          "text": "import {"
+        },
+        {
+          "line": 9,
+          "text": "import {"
+        },
+        {
+          "line": 19,
+          "text": "import {"
+        },
+        {
+          "line": 24,
+          "text": "import {"
+        }
+      ]
+    },
+    {
+      "path": "scripts/g265-collection-production-native-durable.mjs",
+      "sha": "296a4ed4725e2e07581bbdaf13a169be592114c0",
+      "prior_sha": "00d66d4057e60684a793c6dd8c4c7be6dde35242",
+      "chars": 21177,
+      "verified": true,
+      "scan_kind": "FIRST_SCAN",
+      "exact_canonical_mentions": [],
+      "possible_indirect_readers": [
+        {
+          "line": 31,
+          "text": "  // G265: exact-head CI previously ran until its global 20-minute cancellation"
+        }
+      ],
+      "imports": [
+        {
+          "line": 5,
+          "text": "import assert from 'node:assert/strict';"
+        },
+        {
+          "line": 6,
+          "text": "import {chromium} from 'playwright';"
+        },
+        {
+          "line": 7,
+          "text": "import initSqlJs from 'sql.js';"
+        },
+        {
+          "line": 8,
+          "text": "import {observePendingOperation,requireOperationDeadline,observeLoadedBeforeDurable} from './lib/g265-pending-operation-probe.mjs';"
+        }
+      ]
+    },
+    {
+      "path": "scripts/g265-analysis-confirmation-production-native.mjs",
+      "sha": "e8c4e984924246e508bb21f2b79229fe7d47b048",
+      "prior_sha": "c99692c5dd9f89134dea9f7221b38bbca60e675a",
+      "chars": 23803,
+      "verified": true,
+      "scan_kind": "REVALIDATION_NO_NEW_CREDIT",
+      "exact_canonical_mentions": [],
+      "possible_indirect_readers": [],
+      "imports": [
+        {
+          "line": 3,
+          "text": "import assert from 'node:assert/strict';"
+        },
+        {
+          "line": 4,
+          "text": "import {chromium} from 'playwright';"
+        },
+        {
+          "line": 5,
+          "text": "import initSqlJs from 'sql.js';"
+        }
+      ]
+    },
+    {
+      "path": "scripts/g265-analysis-revision-binding-atomic-contract.mjs",
+      "sha": "732405036424572cf353d3acf320854a8bb2f615",
+      "prior_sha": "75a60830fd26dcef6134b4dfefc12a047dca4c3a",
+      "chars": 35575,
+      "verified": true,
+      "scan_kind": "REVALIDATION_NO_NEW_CREDIT",
+      "exact_canonical_mentions": [],
+      "possible_indirect_readers": [
+        {
+          "line": 12,
+          "text": "    await copyFile(fileURLToPath(new URL('../assets/js/'+name+'.js',import.meta.url)),join(dir,name+'.js'));"
+        },
+        {
+          "line": 16,
+          "text": "      if(globalThis.lease)throw Error('nested lease');"
+        },
+        {
+          "line": 17,
+          "text": "      const lease={};globalThis.lease=lease;"
+        },
+        {
+          "line": 18,
+          "text": "      try{return await fn(lease)}finally{globalThis.lease=null}"
+        },
+        {
+          "line": 30,
+          "text": "    function assertLease(options){if(!globalThis.lease||options?.primaryMutationLease!==globalThis.lease)throw Error('unleased persist')}"
+        },
+        {
+          "line": 34,
+          "text": "  globalThis.addEventListener=(name,fn)=>{const a=listeners.get(name)||[];a.push(fn);listeners.set(name,a)};"
+        },
+        {
+          "line": 35,
+          "text": "  globalThis.CustomEvent=class{constructor(type,{detail}){this.type=type;this.detail=detail}};"
+        },
+        {
+          "line": 36,
+          "text": "  globalThis.dispatchEvent=event=>{for(const fn of listeners.get(event.type)||[]){try{fn(event)}catch(e){errors.push(e.code||e.message)}}return true};"
+        },
+        {
+          "line": 45,
+          "text": "  globalThis.PokemonSleepPerImageRuntimeContextV042733={getState:()=>({selected_count:2}),contextForItem:id=>id==='a'.repeat(64)?structuredClone(original):null};"
+        },
+        {
+          "line": 51,
+          "text": "  globalThis.PokemonSleepPerImageRuntimeContextV042733.contextForItem=()=>identity.createNewPokemonAnalysisContext();"
+        },
+        {
+          "line": 54,
+          "text": "  globalThis.dispatchEvent(new CustomEvent('pokemon-sleep:analysis-revision-saved',{detail:saved}));"
+        },
+        {
+          "line": 73,
+          "text": "  globalThis.document={querySelector:()=>null};"
+        },
+        {
+          "line": 75,
+          "text": "  const api=globalThis.PokemonSleepMultiCaptureConsistency;"
+        },
+        {
+          "line": 76,
+          "text": "  globalThis.PokemonSleepPerImageRuntimeContextV042733.contextForItem=()=>null;"
+        },
+        {
+          "line": 92,
+          "text": "  const emit=receipt=>globalThis.dispatchEvent(new CustomEvent('pokemon-sleep:analysis-revision-saved',{detail:receipt}));"
+        },
+        {
+          "line": 99,
+          "text": "  globalThis.PokemonSleepPerImageRuntimeContextV042733.getState=()=>({selected_count:0});"
+        },
+        {
+          "line": 106,
+          "text": "  globalThis.PokemonSleepPerImageRuntimeContextV042733.getState=()=>({selected_count:2});"
+        },
+        {
+          "line": 124,
+          "text": "  const savedDocument=globalThis.document;"
+        },
+        {
+          "line": 125,
+          "text": "  delete globalThis.document;"
+        },
+        {
+          "line": 127,
+          "text": "  globalThis.document=savedDocument;"
+        },
+        {
+          "line": 169,
+          "text": "  delete globalThis.document;"
+        },
+        {
+          "line": 171,
+          "text": "  globalThis.document=savedDocument;"
+        },
+        {
+          "line": 227,
+          "text": "    // Existing bound and legacy receipts remain compatible; no global event ban."
+        },
+        {
+          "line": 240,
+          "text": "  const {readFile}=await import('node:fs/promises');"
+        },
+        {
+          "line": 241,
+          "text": "  const applySource=await readFile(new URL('../assets/js/analysis-confirmation-workbench.js',import.meta.url),'utf8');"
+        },
+        {
+          "line": 242,
+          "text": "  const coreSource=await readFile(new URL('../assets/js/data-consistency-multicapture.js',import.meta.url),'utf8');"
+        },
+        {
+          "line": 245,
+          "text": "  const evolutionSource=await readFile(new URL('../assets/js/analysis-confirmation-evolution-authority.js',import.meta.url),'utf8');"
+        },
+        {
+          "line": 258,
+          "text": "    \"const globalThis={PokemonSleepManualSaveAuthorityPromotionV042742:{getReconciliationHold:()=>hold?{status:'MANUAL_SAVE_RECONCILIATION_REQUIRED'}:null},dispatchEvent:e=>calls.push(e.detail)},CustomEvent=class{constructor(type,{detail}){this.detail=detail}};\","
+        },
+        {
+          "line": 307,
+          "text": "  const terminalBody=coreSource.slice(coreSource.indexOf('function closeTerminalGroup('),coreSource.indexOf(\"\\nglobalThis.addEventListener('pokemon-sleep:analysis-confirmation-terminal'\"));"
+        },
+        {
+          "line": 318,
+          "text": "  const manualSource=await readFile(new URL('../assets/js/explicit-manual-draft-save-v042737.js',import.meta.url),'utf8');"
+        }
+      ],
+      "imports": [
+        {
+          "line": 3,
+          "text": "import assert from 'node:assert/strict';"
+        },
+        {
+          "line": 4,
+          "text": "import {mkdtemp,copyFile,writeFile,rm} from 'node:fs/promises';"
+        },
+        {
+          "line": 5,
+          "text": "import {tmpdir} from 'node:os';"
+        },
+        {
+          "line": 6,
+          "text": "import {join} from 'node:path';"
+        },
+        {
+          "line": 7,
+          "text": "import {fileURLToPath,pathToFileURL} from 'node:url';"
+        },
+        {
+          "line": 21,
+          "text": "    import {assertSqliteDirectWriteAllowed as guard} from './sqlite-direct-write-window-guard.js';"
+        }
+      ]
+    }
+  ],
+  "previous_scanned": 68,
+  "scanned_total": 77,
+  "unscanned_count": 264,
+  "limitations": "Literal and potential indirect readers only; other previously scanned paths need drift reconciliation; no authority switch."
+}
