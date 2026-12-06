@@ -1,3 +1,9 @@
+## 2026-12-06 G265 #861 — first exact-head atomic Apply fixture repair (OWNER_DIRECT)
+
+- Parent `c698fe04a45e12f2cd9a6567c777eb1286a087d2` 7/8 workflows SUCCESS; Frontend [47533068616](https://github.com/easonliu714/pokemon-sleep-ai-manager/actions/runs/47533068616), required job 145714551910 step 156, line 265 expected WINDOW/LEASE/SNAPSHOT but actual []. Both native isolation matrix jobs SUCCESS. Exact extracted old probe reproduces `captureAppliedEvolutionOverride is not defined`; fixture omitted two new runtime helper dependencies. Not evidence of actual player corruption.
+- Repair `scripts/g265-analysis-revision-binding-atomic-contract.mjs` Blob `732405036424572cf353d3acf320854a8bb2f615` (base `75a60830fd26dcef6134b4dfefc12a047dca4c3a`): inject actual extracted Evolution helpers and controlled SQL/group state, retain all original Apply assertions; additionally frozen custom intent despite snapshot-time drift, History failure rollback, ACK loss sticky uncertainty without rollback, and HOLD observation-only. 22 original + 4 added cases PASS in isolated JS execution of actual section; full Node/native and new exact-head CI pending. No product runtime, schema or player data change. Dedicated real native override/clear/rollback/ACK-loss remains required; no merge claim.
+- Latest 08:55 scheduled run 8d530efe-17f4-8322-a40e-88ea07b5b82b reports zero new source/test commits or checkpoint; no product branch commit since midnight Taiwan before this repair. OWNER_DIRECT not autonomous credit. #861 OPEN, #914 Draft, #907 OWNER_PASS frozen, #482 manifest HOLD, #796 RATE4 OFF, #880 SAFE_PARK, #19 source HOLD. Manual Save durable reload remains HOLD. GOV02 separate candidate branch, no authority cutover.
+
 
 ## 2026-12-05 G265 #861 — native History rollback injection repair, Draft #914
 

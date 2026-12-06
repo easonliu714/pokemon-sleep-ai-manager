@@ -241,6 +241,10 @@ try {
   const applySource=await readFile(new URL('../assets/js/analysis-confirmation-workbench.js',import.meta.url),'utf8');
   const coreSource=await readFile(new URL('../assets/js/data-consistency-multicapture.js',import.meta.url),'utf8');
   const applyBody=applySource.slice(applySource.indexOf('let applyInFlight=false;'),applySource.indexOf('\nfunction activateGroup('));
+  // Execute actual Evolution helpers, not a no-op mock that could hide a second writer.
+  const evolutionSource=await readFile(new URL('../assets/js/analysis-confirmation-evolution-authority.js',import.meta.url),'utf8');
+  const exactEvolution=(a,b)=>{const i=evolutionSource.indexOf(a),j=evolutionSource.indexOf(b,i+a.length);assert.ok(i>=0&&j>i,'missing evolution helper '+a);return evolutionSource.slice(i,j).replace(/^export /gm,'')};
+  const evolutionBody=exactEvolution('const text=','const clone=')+exactEvolution('function requirementFieldsFrom(','export function getPersistedPlayerEvolutionOverride(')+exactEvolution('export function captureAppliedEvolutionOverride(','\nfunction installPlayerEvolutionOverrideUi(');
   const probeApply=new Function('phase','mode',[
     "let currentRevision={analysis_id:'A',source_image_ref:'image-A',revision_no:1},currentGroupId='group-A';",
     "const calls=[],admission=[],status={},rows=()=>{admission.push('READ');return []},root={querySelector:s=>s==='#analysisConfirmationStatus'?status:s.includes('checked')?{value:mode}:{value:''}};",
@@ -248,10 +252,12 @@ try {
     "let activeLease=null,window=false,privileged=false,uncertain=false,hold=phase==='reconciliation';const lease={};const beginSqliteExclusiveWriteWindow=()=>{window=true;admission.push('WINDOW');return ({uncertainOutcome})=>{window=false;uncertain=uncertainOutcome;admission.push('CLOSE')}};",
     "const withPrimarySqliteMutationLock=async fn=>{admission.push('LEASE');if(phase==='deny')throw Error('DENIED');activeLease=lease;try{if(phase==='lock_drift')switchGroup();return await fn(lease)}finally{activeLease=null}},withSqliteCoordinatedMutation=fn=>{privileged=true;try{return fn()}finally{privileged=false}};",
     "const requireSQL=()=>{if(!activeLease||!window||!privileged)throw Error('SQL_WITHOUT_ADMISSION')};",
-    "const run=(sql,args)=>{requireSQL();calls.push({sql,args});if(sql==='ROLLBACK'&&phase==='rollback_fail')throw Error('ROLLBACK_FAILED');if(/INSERT.*pokemon_history|INSERT OR REPLACE INTO pokemon_analysis_observation/.test(sql)&&['sql_fail','rollback_fail'].includes(phase))throw Error('SQL_FAILED')},switchGroup=()=>{currentRevision={analysis_id:'B',source_image_ref:'image-B',revision_no:2};currentGroupId='group-B'};",
-    "const snapshot=async()=>{if(!activeLease||!window)throw Error('SNAPSHOT_WITHOUT_ADMISSION');admission.push('SNAPSHOT');if(phase==='snapshot')switchGroup();if(phase==='mutate')currentRevision.analysis_id='B';if(phase==='reconciliation_after_snapshot')hold=true},begin=()=>{requireSQL();calls.push('BEGIN')},commit=()=>{requireSQL();calls.push('COMMIT')},persist=async options=>{requireSQL();if(options?.primaryMutationLease!==lease)throw Error('ACK_WITHOUT_EXACT_LEASE');calls.push('ACK');if(phase==='ack_loss')throw Error('ACK_LOST');if(phase==='ack')switchGroup()},rollback=()=>calls.push('LEGACY_ROLLBACK');",
+    "const run=(sql,args)=>{requireSQL();calls.push({sql,args});if(sql==='ROLLBACK'&&phase==='rollback_fail')throw Error('ROLLBACK_FAILED');if(phase==='override_history_fail'&&args?.[2]==='player_evolution_override_applied')throw Error('OVERRIDE_HISTORY_FAILED');if(/INSERT.*pokemon_history|INSERT OR REPLACE INTO pokemon_analysis_observation/.test(sql)&&['sql_fail','rollback_fail'].includes(phase))throw Error('SQL_FAILED')},switchGroup=()=>{currentRevision={analysis_id:'B',source_image_ref:'image-B',revision_no:2};currentGroupId='group-B'};",
+    "const snapshot=async()=>{if(!activeLease||!window)throw Error('SNAPSHOT_WITHOUT_ADMISSION');admission.push('SNAPSHOT');if(phase==='override_normal')groupOverrideState.get('group-A').custom_requirements.evolution_level_required=99;if(phase==='snapshot')switchGroup();if(phase==='mutate')currentRevision.analysis_id='B';if(phase==='reconciliation_after_snapshot')hold=true},begin=()=>{requireSQL();calls.push('BEGIN')},commit=()=>{requireSQL();calls.push('COMMIT')},persist=async options=>{requireSQL();if(options?.primaryMutationLease!==lease)throw Error('ACK_WITHOUT_EXACT_LEASE');calls.push('ACK');if(['ack_loss','override_ack_loss'].includes(phase))throw Error('ACK_LOST');if(phase==='ack')switchGroup()},rollback=()=>calls.push('LEGACY_ROLLBACK');",
     "const sealConfirmation=()=>calls.push('SEAL'),dispatchConfirmationTerminal=(reason,detail)=>calls.push({reason,detail}),canonical=()=>null,meaningful=v=>v!=null&&v!=='',trace=()=>{};",
     "const globalThis={PokemonSleepManualSaveAuthorityPromotionV042742:{getReconciliationHold:()=>hold?{status:'MANUAL_SAVE_RECONCILIATION_REQUIRED'}:null},dispatchEvent:e=>calls.push(e.detail)},CustomEvent=class{constructor(type,{detail}){this.detail=detail}};",
+    "const PUBLIC_MASTER='PUBLIC_MASTER',PLAYER_OVERRIDE='PLAYER_OVERRIDE',CUSTOM_REQUIREMENTS='CUSTOM_REQUIREMENTS',CANNOT_EVOLVE='CANNOT_EVOLVE',PLAYER_EVOLUTION_OVERRIDE_TABLE_SQL='CREATE TABLE IF NOT EXISTS pokemon_evolution_override',nowIso=()=> 'synthetic-time';const groupOverrideState=new Map(phase.startsWith('override_')?[['group-A',{evolution_authority_mode:PLAYER_OVERRIDE,evolution_override_status:CUSTOM_REQUIREMENTS,custom_requirements:{evolution_level_required:23}}]]:[]);const dbRows=()=>{requireSQL();return []};",
+    evolutionBody,
     applyBody,
     "return applyConfirmed().then(()=>({calls,status,admission,uncertain,window}));"
   ].join('\n'));
@@ -277,6 +283,26 @@ try {
       assert.equal(failed.calls.filter(x=>x==='ACK').length,phase==='ack_loss'?1:0);
     }
   }
+  // Actual extracted Evolution SQL must run inside the same admitted span.
+  const override=await probeApply('override_normal','new');
+  const upsert=override.calls.find(x=>x?.sql?.includes('INSERT INTO pokemon_evolution_override'));
+  assert.equal(upsert?.args[5],23,'freeze override before snapshot mutates UI state');
+  const hist=override.calls.findIndex(x=>x?.args?.[2]==='player_evolution_override_applied');
+  assert.ok(hist>override.calls.indexOf('BEGIN')&&hist<override.calls.indexOf('COMMIT'));
+  assert.equal(override.calls.filter(x=>x==='ACK').length,1);
+  assert.equal(override.uncertain,false);
+  for(const phase of ['override_history_fail','override_ack_loss']){
+    const result=await probeApply(phase,'new');
+    assert.ok(result.calls.some(x=>x?.sql?.includes('INSERT INTO pokemon_evolution_override')));
+    assert.ok(!result.calls.some(x=>x?.reason));assert.ok(!result.calls.includes('SEAL'));
+    assert.equal(result.calls.filter(x=>x?.sql==='ROLLBACK').length,phase==='override_history_fail'?1:0);
+    assert.equal(result.calls.filter(x=>x==='ACK').length,phase==='override_ack_loss'?1:0);
+    assert.equal(result.uncertain,phase==='override_ack_loss');assert.equal(result.window,false);
+  }
+  const holdOverride=await probeApply('override_normal','hold');
+  assert.ok(!holdOverride.calls.some(x=>x?.sql?.includes('pokemon_evolution_override')));
+  assert.equal(holdOverride.calls.filter(x=>x==='ACK').length,1);
+  console.log('PASS_G265_CONFIRMATION_EVOLUTION_SHARED_TRANSACTION_FROZEN_AND_FAILURE');
   console.log('PASS_G265_CONFIRMATION_PRODUCTION_PRIMARY_LEASE_ROLLBACK_ACK_GUARD');
   const terminalBody=coreSource.slice(coreSource.indexOf('function closeTerminalGroup('),coreSource.indexOf("\nglobalThis.addEventListener('pokemon-sleep:analysis-confirmation-terminal'"));
   const probeTerminal=new Function("id",[
