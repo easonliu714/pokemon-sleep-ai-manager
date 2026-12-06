@@ -1,0 +1,395 @@
+{
+  "schema": "pokemon-sleep-gov02-downstream-reader-scan/v1",
+  "status": "NON_AUTHORITATIVE_PARTIAL",
+  "ref": "ef00a998abe2b7c42ce021cc1d10460b2d15186b",
+  "inventory_blob": "29f41a8eff5800f977fa9658d577411ed79d0264",
+  "prior_scan_blob": "d906c8698e7a842e229a4a65aa275c842cbdf619",
+  "governance_parent": "5729373375797559556b48e8704a15789d8def25",
+  "scope": "Nine new unique paths; includes current changed War Room fixture, workflow invocation unchanged.",
+  "inventory_delta": {
+    "added": [],
+    "updated": [
+      {
+        "path": "scripts/g265-warroom-production-native-durable.mjs",
+        "prior_sha": "99fcdcabdc767aab4adf8110add2416b9dc6191b",
+        "sha": "283241b1d5340308cd1cccc41c8bf81c9c7c07e9"
+      }
+    ],
+    "previous_total": 341,
+    "candidate_total": 341
+  },
+  "results": [
+    {
+      "path": "scripts/v043-r24-controlled-selector-contract.mjs",
+      "sha": "e61241ce895ad60bf7b8913ecee27a29a686cb04",
+      "prior_sha": "e61241ce895ad60bf7b8913ecee27a29a686cb04",
+      "chars": 8566,
+      "verified": true,
+      "scan_kind": "FIRST_SCAN",
+      "exact_canonical_mentions": [],
+      "possible_indirect_readers": [
+        {
+          "line": 23,
+          "text": "const __filename=fileURLToPath(import.meta.url);"
+        },
+        {
+          "line": 25,
+          "text": "const read=relative=>fs.readFileSync(path.join(root,relative),'utf8');"
+        }
+      ],
+      "imports": [
+        {
+          "line": 1,
+          "text": "import assert from 'node:assert/strict';"
+        },
+        {
+          "line": 2,
+          "text": "import fs from 'node:fs';"
+        },
+        {
+          "line": 3,
+          "text": "import path from 'node:path';"
+        },
+        {
+          "line": 4,
+          "text": "import {fileURLToPath} from 'node:url';"
+        },
+        {
+          "line": 5,
+          "text": "import {"
+        },
+        {
+          "line": 11,
+          "text": "import {"
+        },
+        {
+          "line": 20,
+          "text": "import {PUBLIC_RECIPE_MASTER} from '../assets/js/public-recipe-canonical-authority.js';"
+        },
+        {
+          "line": 21,
+          "text": "import {projectPokemonCandidateFeatures,POKEMON_CANDIDATE_FEATURE_VERSION} from '../assets/js/pokemon-candidate-feature-projection.js';"
+        }
+      ]
+    },
+    {
+      "path": "scripts/v043-r25-team-optimizer-contract.mjs",
+      "sha": "02515d73d212f4c090bfa89ce1f4586586712c4e",
+      "prior_sha": "02515d73d212f4c090bfa89ce1f4586586712c4e",
+      "chars": 8158,
+      "verified": true,
+      "scan_kind": "FIRST_SCAN",
+      "exact_canonical_mentions": [],
+      "possible_indirect_readers": [
+        {
+          "line": 8,
+          "text": "const __filename=fileURLToPath(import.meta.url);"
+        },
+        {
+          "line": 123,
+          "text": "const optimizerSource=fs.readFileSync(path.join(root,'assets/js/team-optimizer.js'),'utf8');"
+        },
+        {
+          "line": 124,
+          "text": "for(const forbidden of ['ai-project-pool-runtime','Gemini','fetch(','run(','persist(','snapshot(']){"
+        }
+      ],
+      "imports": [
+        {
+          "line": 1,
+          "text": "import assert from 'node:assert/strict';"
+        },
+        {
+          "line": 2,
+          "text": "import fs from 'node:fs';"
+        },
+        {
+          "line": 3,
+          "text": "import path from 'node:path';"
+        },
+        {
+          "line": 4,
+          "text": "import {fileURLToPath} from 'node:url';"
+        },
+        {
+          "line": 5,
+          "text": "import {optimizeTeam,TEAM_OPTIMIZER_VERSION,TEAM_SIZE,compareTeamCandidates} from '../assets/js/team-optimizer.js';"
+        },
+        {
+          "line": 6,
+          "text": "import {buildLocalTeamOptimization} from '../assets/js/team-optimizer-local.js';"
+        }
+      ]
+    },
+    {
+      "path": "scripts/v043-r26-team-ux-contract.mjs",
+      "sha": "4f2583792f882c3bd8c4b612e35d0d32270fca7a",
+      "prior_sha": "4f2583792f882c3bd8c4b612e35d0d32270fca7a",
+      "chars": 4553,
+      "verified": true,
+      "scan_kind": "FIRST_SCAN",
+      "exact_canonical_mentions": [],
+      "possible_indirect_readers": [
+        {
+          "line": 6,
+          "text": "const __filename=fileURLToPath(import.meta.url);"
+        },
+        {
+          "line": 8,
+          "text": "const read=relative=>fs.readFileSync(path.join(root,relative),'utf8');"
+        },
+        {
+          "line": 28,
+          "text": "for(const forbidden of ['estimated_energy.toFixed','預估七日能量','總能量：','fetch(','persist(','snapshot(','run(']){"
+        }
+      ],
+      "imports": [
+        {
+          "line": 1,
+          "text": "import assert from 'node:assert/strict';"
+        },
+        {
+          "line": 2,
+          "text": "import fs from 'node:fs';"
+        },
+        {
+          "line": 3,
+          "text": "import path from 'node:path';"
+        },
+        {
+          "line": 4,
+          "text": "import {fileURLToPath} from 'node:url';"
+        }
+      ]
+    },
+    {
+      "path": "scripts/v0412-recipe-unified-player-workbench-contract.mjs",
+      "sha": "1efed73e95e2859c2b72974094fdc925dd5f3231",
+      "prior_sha": "1efed73e95e2859c2b72974094fdc925dd5f3231",
+      "chars": 9183,
+      "verified": true,
+      "scan_kind": "FIRST_SCAN",
+      "exact_canonical_mentions": [],
+      "possible_indirect_readers": [
+        {
+          "line": 6,
+          "text": "const read=path=>fs.readFileSync(path,'utf8');"
+        },
+        {
+          "line": 77,
+          "text": "for(const forbidden of ['INSERT INTO recipe_master','UPDATE recipe_master','DELETE FROM recipe_master','applyPayload(','dryRun(','Gemini','fetch('])assert.equal(workbench.includes(forbidden),false,`recipe workbench owns forbidden authority/path: ${forbidden}`);"
+        }
+      ],
+      "imports": [
+        {
+          "line": 1,
+          "text": "import assert from 'node:assert/strict';"
+        },
+        {
+          "line": 2,
+          "text": "import fs from 'node:fs';"
+        },
+        {
+          "line": 3,
+          "text": "import {PUBLIC_RECIPE_MASTER,PUBLIC_RECIPE_MASTER_VERSION} from '../assets/js/public-recipe-current-authority.js';"
+        },
+        {
+          "line": 4,
+          "text": "import {buildRecipeUnifiedWorkbenchProjection,RECIPE_UNIFIED_PLAYER_WORKBENCH_VERSION} from '../assets/js/recipe-unified-player-workbench.js';"
+        }
+      ]
+    },
+    {
+      "path": "scripts/v0412-release-contract.mjs",
+      "sha": "f5b10d61eaa6fd25665458403109c637ad8dc5c0",
+      "prior_sha": "f5b10d61eaa6fd25665458403109c637ad8dc5c0",
+      "chars": 5939,
+      "verified": true,
+      "scan_kind": "FIRST_SCAN",
+      "exact_canonical_mentions": [],
+      "possible_indirect_readers": [
+        {
+          "line": 7,
+          "text": "const read=path=>fs.readFileSync(path,'utf8');"
+        },
+        {
+          "line": 51,
+          "text": "for(const forbidden of ['INSERT INTO recipe_master','UPDATE recipe_master','DELETE FROM recipe_master','applyPayload(','dryRun(','Gemini','fetch('])assert.equal(workbench.includes(forbidden),false,`release workbench owns forbidden path: ${forbidden}`);"
+        }
+      ],
+      "imports": [
+        {
+          "line": 1,
+          "text": "import assert from 'node:assert/strict';"
+        },
+        {
+          "line": 2,
+          "text": "import fs from 'node:fs';"
+        },
+        {
+          "line": 3,
+          "text": "import {PUBLIC_RECIPE_MASTER,PUBLIC_RECIPE_MASTER_VERSION} from '../assets/js/public-recipe-canonical-authority.js';"
+        },
+        {
+          "line": 4,
+          "text": "import {buildRecipeUnifiedWorkbenchProjection,RECIPE_UNIFIED_PLAYER_WORKBENCH_VERSION} from '../assets/js/recipe-unified-player-workbench.js';"
+        },
+        {
+          "line": 5,
+          "text": "import {PUBLIC_MASTER_RECOGNITION_VERSION} from '../assets/js/public-master-recognition.js';"
+        }
+      ]
+    },
+    {
+      "path": "scripts/personal-weekly-recommendation-regression.mjs",
+      "sha": "f497be78881baee6f782f217b73dc1dbdf13e271",
+      "prior_sha": "f497be78881baee6f782f217b73dc1dbdf13e271",
+      "chars": 2186,
+      "verified": true,
+      "scan_kind": "FIRST_SCAN",
+      "exact_canonical_mentions": [],
+      "possible_indirect_readers": [
+        {
+          "line": 4,
+          "text": "const read=path=>fs.readFileSync(path,'utf8');"
+        }
+      ],
+      "imports": [
+        {
+          "line": 1,
+          "text": "import assert from 'node:assert/strict';"
+        },
+        {
+          "line": 2,
+          "text": "import fs from 'node:fs';"
+        }
+      ]
+    },
+    {
+      "path": "scripts/v043-release-integration-contract.mjs",
+      "sha": "36717a1c39854f3368491ae4aae1c606acdd684d",
+      "prior_sha": "36717a1c39854f3368491ae4aae1c606acdd684d",
+      "chars": 8844,
+      "verified": true,
+      "scan_kind": "FIRST_SCAN",
+      "exact_canonical_mentions": [],
+      "possible_indirect_readers": [
+        {
+          "line": 17,
+          "text": "const __filename=fileURLToPath(import.meta.url);"
+        },
+        {
+          "line": 19,
+          "text": "const read=relative=>fs.readFileSync(path.join(root,relative),'utf8');"
+        },
+        {
+          "line": 56,
+          "text": "const optimizer=read('assets/js/team-optimizer.js');for(const forbidden of ['ai-project-pool-runtime','fetch(','persist(','snapshot(','INSERT INTO teams','UPDATE teams'])assert.equal(optimizer.includes(forbidden),false,`optimizer impurity: ${forbidden}`);assert.ok(optimizer.includes('estimated_energy:null'));assert.ok(optimizer.includes('PRESENTATION_SLOT_ONLY_NO_VERIFIED_BONUS'));"
+        }
+      ],
+      "imports": [
+        {
+          "line": 1,
+          "text": "import assert from 'node:assert/strict';"
+        },
+        {
+          "line": 2,
+          "text": "import fs from 'node:fs';"
+        },
+        {
+          "line": 3,
+          "text": "import path from 'node:path';"
+        },
+        {
+          "line": 4,
+          "text": "import vm from 'node:vm';"
+        },
+        {
+          "line": 5,
+          "text": "import {fileURLToPath} from 'node:url';"
+        },
+        {
+          "line": 6,
+          "text": "import {"
+        },
+        {
+          "line": 12,
+          "text": "import {PUBLIC_RECIPE_MASTER as HISTORICAL_BASE_RECIPE_MASTER} from '../assets/js/public-recipe-master.js';"
+        },
+        {
+          "line": 13,
+          "text": "import {CONTROLLED_SELECTOR_VERSION} from '../assets/js/controlled-selector.js';"
+        },
+        {
+          "line": 14,
+          "text": "import {WAR_ROOM_CONTROLLED_OPTIONS_VERSION,getWarRoomRecipeOptions} from '../assets/js/war-room-controlled-options.js';"
+        },
+        {
+          "line": 15,
+          "text": "import {TEAM_OPTIMIZER_VERSION,TEAM_SIZE} from '../assets/js/team-optimizer.js';"
+        }
+      ]
+    },
+    {
+      "path": "scripts/ci-p7-recipe-regression-parity-contract.mjs",
+      "sha": "604096bce510938cc9caba1e00e612bd1d4b94b9",
+      "prior_sha": "604096bce510938cc9caba1e00e612bd1d4b94b9",
+      "chars": 6970,
+      "verified": true,
+      "scan_kind": "FIRST_SCAN",
+      "exact_canonical_mentions": [],
+      "possible_indirect_readers": [
+        {
+          "line": 40,
+          "text": "const read=path=>fs.readFileSync(path,'utf8');"
+        },
+        {
+          "line": 94,
+          "text": "const actual=fs.readdirSync(WORKFLOW_DIR).filter(name=>/\\.ya?ml$/i.test(name));"
+        }
+      ],
+      "imports": [
+        {
+          "line": 1,
+          "text": "import assert from 'node:assert/strict';"
+        },
+        {
+          "line": 2,
+          "text": "import fs from 'node:fs';"
+        }
+      ]
+    },
+    {
+      "path": "scripts/g265-warroom-production-native-durable.mjs",
+      "sha": "283241b1d5340308cd1cccc41c8bf81c9c7c07e9",
+      "prior_sha": "99fcdcabdc767aab4adf8110add2416b9dc6191b",
+      "chars": 17403,
+      "verified": true,
+      "scan_kind": "FIRST_SCAN",
+      "exact_canonical_mentions": [],
+      "possible_indirect_readers": [],
+      "imports": [
+        {
+          "line": 3,
+          "text": "import assert from 'node:assert/strict';"
+        },
+        {
+          "line": 4,
+          "text": "import {chromium} from 'playwright';"
+        },
+        {
+          "line": 5,
+          "text": "import initSqlJs from 'sql.js';"
+        },
+        {
+          "line": 6,
+          "text": "import {observePendingOperation,requireOperationDeadline,observeLoadedBeforeDurable} from './lib/g265-pending-operation-probe.mjs';"
+        }
+      ]
+    }
+  ],
+  "previous_scanned": 77,
+  "scanned_total": 86,
+  "unscanned_count": 255,
+  "limitations": "Literal and potential indirect readers only; other historical drift and transitive/external readers require further verification; no authority switch."
+}
