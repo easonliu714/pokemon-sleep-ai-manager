@@ -1,0 +1,462 @@
+{
+  "schema": "pokemon-sleep-gov02-downstream-reader-scan/v1",
+  "status": "NON_AUTHORITATIVE_PARTIAL",
+  "ref": "4828dbffa278be62c59fc140bfbf2993e57262fe",
+  "inventory_blob": "29f41a8eff5800f977fa9658d577411ed79d0264",
+  "prior_scan_blob": "afe416cf4cebea66c15b494ab3054a57aa7ad306",
+  "governance_parent": "5e33e1781621b920ea16ddd8e4cfec50df4ff56e",
+  "scope": "Eight new unique paths and three changed previously scanned paths, no duplicate credit; workflow invocations unchanged by fixture repair.",
+  "inventory_delta": {
+    "added": [],
+    "updated": [
+      {
+        "path": "scripts/g265-warroom-production-native-durable.mjs",
+        "prior_sha": "283241b1d5340308cd1cccc41c8bf81c9c7c07e9",
+        "sha": "2c1c733c7dcd89982465a2d5c549376e9c33a3a3"
+      },
+      {
+        "path": "scripts/ci-topology-policy-contract.mjs",
+        "prior_sha": "f973a5a274dac416f7d27c58ac6d747864a7b381",
+        "sha": "5d335da81ef5d1c7fb89617e55a3f989600d9c87"
+      },
+      {
+        "path": "scripts/g265-weekly-context-production-native-durable.mjs",
+        "prior_sha": "87a72ce6ff250821bc7132b476167e376562c67d",
+        "sha": "34cfe0bd140e1fecb730ee51507c87d74deeba21"
+      }
+    ],
+    "previous_total": 341,
+    "candidate_total": 341
+  },
+  "results": [
+    {
+      "path": "scripts/ci-g121-sleep-duration-authority-regression.mjs",
+      "sha": "7335c6d8bb1697ab612e8834dee7851407cc2bf2",
+      "prior_sha": "7335c6d8bb1697ab612e8834dee7851407cc2bf2",
+      "chars": 4082,
+      "verified": true,
+      "scan_kind": "FIRST_SCAN",
+      "exact_canonical_mentions": [],
+      "possible_indirect_readers": [
+        {
+          "line": 2,
+          "text": "import {readFileSync} from 'node:fs';"
+        },
+        {
+          "line": 61,
+          "text": "const detail = readFileSync(new URL('../assets/js/pokemon-detail.js', import.meta.url), 'utf8');"
+        }
+      ],
+      "imports": [
+        {
+          "line": 1,
+          "text": "import assert from 'node:assert/strict';"
+        },
+        {
+          "line": 2,
+          "text": "import {readFileSync} from 'node:fs';"
+        },
+        {
+          "line": 3,
+          "text": "import {"
+        }
+      ]
+    },
+    {
+      "path": "tests/v0427553310_business_outcome_telemetry_regression_gate.mjs",
+      "sha": "5cb3a657da6f5626d329f6f5f9037fdb279904f3",
+      "prior_sha": "5cb3a657da6f5626d329f6f5f9037fdb279904f3",
+      "chars": 8379,
+      "verified": true,
+      "scan_kind": "FIRST_SCAN",
+      "exact_canonical_mentions": [],
+      "possible_indirect_readers": [
+        {
+          "line": 2,
+          "text": "import {readFile} from 'node:fs/promises';"
+        },
+        {
+          "line": 6,
+          "text": "const fixtureUrl=new URL('./fixtures/v0427553310_business_outcome_telemetry.json',import.meta.url);"
+        },
+        {
+          "line": 7,
+          "text": "const fixture=JSON.parse(await readFile(fixtureUrl,'utf8'));"
+        },
+        {
+          "line": 113,
+          "text": "globalThis.Date=class extends NativeDate{"
+        },
+        {
+          "line": 121,
+          "text": "  globalThis.Date=NativeDate;"
+        }
+      ],
+      "imports": [
+        {
+          "line": 1,
+          "text": "import assert from 'node:assert/strict';"
+        },
+        {
+          "line": 2,
+          "text": "import {readFile} from 'node:fs/promises';"
+        },
+        {
+          "line": 3,
+          "text": "import {evaluateWeeklyBerryVisualEnvelope} from '../assets/js/uc-img-a-weekly-berry-visual-authority-v042755339.js';"
+        },
+        {
+          "line": 4,
+          "text": "import {validateWorkflow} from '../assets/js/ai-workflow.js';"
+        }
+      ]
+    },
+    {
+      "path": "tests/v0427553310_update_center_mobile_navigation_regression_gate.mjs",
+      "sha": "510fecd2313f06b03ddbe22a356706b01a57d585",
+      "prior_sha": "510fecd2313f06b03ddbe22a356706b01a57d585",
+      "chars": 1713,
+      "verified": true,
+      "scan_kind": "FIRST_SCAN",
+      "exact_canonical_mentions": [],
+      "possible_indirect_readers": [
+        {
+          "line": 8,
+          "text": "const html=fs.readFileSync(new URL('../index.html',import.meta.url),'utf8');"
+        }
+      ],
+      "imports": [
+        {
+          "line": 1,
+          "text": "import fs from 'node:fs';"
+        },
+        {
+          "line": 2,
+          "text": "import assert from 'node:assert/strict';"
+        }
+      ]
+    },
+    {
+      "path": "tests/v0427553311_uc_img_weekly_provider_normalization_gate.mjs",
+      "sha": "1017b74d3b49122c8e2b6d763b1d6b0cfe97c01c",
+      "prior_sha": "1017b74d3b49122c8e2b6d763b1d6b0cfe97c01c",
+      "chars": 6219,
+      "verified": true,
+      "scan_kind": "FIRST_SCAN",
+      "exact_canonical_mentions": [],
+      "possible_indirect_readers": [
+        {
+          "line": 21,
+          "text": "  globalThis.Date=class extends NativeDate{"
+        },
+        {
+          "line": 28,
+          "text": "    globalThis.Date=NativeDate;"
+        }
+      ],
+      "imports": [
+        {
+          "line": 1,
+          "text": "import assert from 'node:assert/strict';"
+        },
+        {
+          "line": 2,
+          "text": "import {buildUpdatePackageJsonSchema} from '../assets/js/update-package-contract.js';"
+        },
+        {
+          "line": 3,
+          "text": "import {"
+        },
+        {
+          "line": 8,
+          "text": "import {validateWorkflow} from '../assets/js/ai-workflow.js';"
+        },
+        {
+          "line": 9,
+          "text": "import {"
+        },
+        {
+          "line": 13,
+          "text": "import {weeklyBerryOptions} from '../assets/js/unified-screenshot-update-center.js';"
+        }
+      ]
+    },
+    {
+      "path": "tests/v0427553311_update_center_task_navigation_gate.mjs",
+      "sha": "85cf68db4b5551fd6a8a9d41f9fc6a0fec028880",
+      "prior_sha": "85cf68db4b5551fd6a8a9d41f9fc6a0fec028880",
+      "chars": 2080,
+      "verified": true,
+      "scan_kind": "FIRST_SCAN",
+      "exact_canonical_mentions": [],
+      "possible_indirect_readers": [
+        {
+          "line": 4,
+          "text": "const html=fs.readFileSync(new URL('../index.html',import.meta.url),'utf8');"
+        },
+        {
+          "line": 5,
+          "text": "const nav=fs.readFileSync(new URL('../assets/js/update-center-task-navigation-v0427553311.js',import.meta.url),'utf8');"
+        },
+        {
+          "line": 20,
+          "text": "const shared=fs.readFileSync(new URL('../assets/js/unified-screenshot-update-center.js',import.meta.url),'utf8');"
+        }
+      ],
+      "imports": [
+        {
+          "line": 1,
+          "text": "import fs from 'node:fs';"
+        },
+        {
+          "line": 2,
+          "text": "import assert from 'node:assert/strict';"
+        }
+      ]
+    },
+    {
+      "path": "tests/v0427553312_real_device_weekly_review_navigation_gate.mjs",
+      "sha": "9e7812981de8d950fdafd9e566cc842959431061",
+      "prior_sha": "9e7812981de8d950fdafd9e566cc842959431061",
+      "chars": 5754,
+      "verified": true,
+      "scan_kind": "FIRST_SCAN",
+      "exact_canonical_mentions": [],
+      "possible_indirect_readers": [
+        {
+          "line": 54,
+          "text": "  globalThis.Date=class extends NativeDate{"
+        },
+        {
+          "line": 61,
+          "text": "    globalThis.Date=NativeDate;"
+        },
+        {
+          "line": 102,
+          "text": "const nav=fs.readFileSync(new URL('../assets/js/update-center-task-navigation-v0427553311.js',import.meta.url),'utf8');"
+        }
+      ],
+      "imports": [
+        {
+          "line": 1,
+          "text": "import fs from 'node:fs';"
+        },
+        {
+          "line": 2,
+          "text": "import assert from 'node:assert/strict';"
+        },
+        {
+          "line": 4,
+          "text": "import {normalizeUcImgWeeklyProviderPayload} from '../assets/js/uc-img-weekly-platform-authority.js';"
+        },
+        {
+          "line": 5,
+          "text": "import {validateWorkflow} from '../assets/js/ai-workflow.js';"
+        },
+        {
+          "line": 6,
+          "text": "import {resolveWeeklyBerryVisualCandidate} from '../assets/js/uc-img-a-weekly-berry-visual-authority-v042755339.js';"
+        }
+      ]
+    },
+    {
+      "path": "scripts/ci-p5-wrapper-parity-contract.mjs",
+      "sha": "a6fd522b05336fa471d4299524a793e113078c75",
+      "prior_sha": "a6fd522b05336fa471d4299524a793e113078c75",
+      "chars": 4714,
+      "verified": true,
+      "scan_kind": "FIRST_SCAN",
+      "exact_canonical_mentions": [],
+      "possible_indirect_readers": [
+        {
+          "line": 29,
+          "text": "const read=path=>fs.readFileSync(path,'utf8');"
+        },
+        {
+          "line": 71,
+          "text": "const actual=fs.readdirSync(WORKFLOW_DIR).filter(name=>/\\.ya?ml$/i.test(name));"
+        }
+      ],
+      "imports": [
+        {
+          "line": 1,
+          "text": "import assert from 'node:assert/strict';"
+        },
+        {
+          "line": 2,
+          "text": "import fs from 'node:fs';"
+        }
+      ]
+    },
+    {
+      "path": "scripts/debug-trace-manager-regression.mjs",
+      "sha": "e8cdc5b17ca1fa2e14e55f49597b2b49e655c135",
+      "prior_sha": "e8cdc5b17ca1fa2e14e55f49597b2b49e655c135",
+      "chars": 8440,
+      "verified": true,
+      "scan_kind": "FIRST_SCAN",
+      "exact_canonical_mentions": [],
+      "possible_indirect_readers": [
+        {
+          "line": 2,
+          "text": "import {spawnSync} from 'node:child_process';"
+        },
+        {
+          "line": 4,
+          "text": "for(const path of Object.values(paths)){if(!fs.existsSync(path))throw new Error(`missing_required_file:${path}`);if(path.endsWith('.js')){const checked=spawnSync(process.execPath,['--check',path],{encoding:'utf8'});if(checked.status!==0)throw new Error(`javascript_syntax_failed:${path}:${checked.stderr}`);}}"
+        },
+        {
+          "line": 5,
+          "text": "const read=key=>fs.readFileSync(paths[key],'utf8');const source=Object.fromEntries(Object.keys(paths).map(key=>[key,read(key)]));const requireTokens=(text,tokens,label)=>{for(const token of tokens)if(!text.includes(token))throw new Error(`${label}_contract_missing:${token}`);};"
+        },
+        {
+          "line": 11,
+          "text": "const appVersion=source.bootstrap.match(/APP_VERSION = '(v\\d+\\.\\d+\\.\\d+)'/)?.[1];const build=source.bootstrap.match(/const VERSION = '([^']+)'/)?.[1];const cache=source.worker.match(/const CACHE = '([^']+)'/)?.[1];if(!appVersion)throw new Error('app_version_missing');if(!build)throw new Error('build_missing');if(!cache?.startsWith(`pokemon-sleep-ai-${appVersion}-`))throw new Error('service_worker_version_mismatch');const modules=['data1d1-ocr-runtime-ui.js','data1d1-ocr-review-package.js','data1d1-ocr-region-ai-consent.js','data1d1-ocr-region-ui.js','data1d1-ocr-thumbnail-region-confidence.js','data1d1-ocr-overlay-update-center-bootstrap.js','data1d-ocr-first-classifier.js','android-import-file-picker.js','identity-import-wizard-entry.js','ai-key-vault.js','ai-project-pool-runtime.js','ai-review-queue-executor.js','ai-review-executor-controller.js'];const pageAware=source.bootstrap.includes('page_aware_feature_loading:true')&&source.bootstrap.includes('global_deferred_sweep:false');if(pageAware){requireTokens(source.bootstrap,[\"updates:Object.freeze([\",\"'identity-import-wizard-entry.js'\",\"'data1d1-ocr-overlay-update-center-bootstrap.js'\",'single_flight:true','yield_between_modules:true'],'page_aware_bootstrap');}for(const moduleName of modules){if(!pageAware&&!source.bootstrap.includes(moduleName))throw new Error(`module_not_probed:${moduleName}`);if(!source.worker.includes(`./assets/js/${moduleName}`))throw new Error(`module_not_precached:${moduleName}`);}if(/\\.content\\b|\\.payload\\b/.test(source.trace.match(/function safeFile[\\s\\S]*?\\n}/)?.[0]||''))throw new Error('file_content_must_not_be_exported');console.log(JSON.stringify({ok:true,trace_schema:'pokemon-sleep-debug-trace/1.1',version:appVersion,build,cache,checks:194,page_aware_loading:pageAware}));"
+        }
+      ],
+      "imports": [
+        {
+          "line": 1,
+          "text": "import fs from 'node:fs';"
+        },
+        {
+          "line": 2,
+          "text": "import {spawnSync} from 'node:child_process';"
+        }
+      ]
+    },
+    {
+      "path": "scripts/g265-warroom-production-native-durable.mjs",
+      "sha": "2c1c733c7dcd89982465a2d5c549376e9c33a3a3",
+      "prior_sha": "283241b1d5340308cd1cccc41c8bf81c9c7c07e9",
+      "chars": 17846,
+      "verified": true,
+      "scan_kind": "REVALIDATION_NO_NEW_CREDIT",
+      "exact_canonical_mentions": [],
+      "possible_indirect_readers": [],
+      "imports": [
+        {
+          "line": 3,
+          "text": "import assert from 'node:assert/strict';"
+        },
+        {
+          "line": 4,
+          "text": "import {chromium} from 'playwright';"
+        },
+        {
+          "line": 5,
+          "text": "import initSqlJs from 'sql.js';"
+        },
+        {
+          "line": 6,
+          "text": "import {observePendingOperation,requireOperationDeadline,observeLoadedBeforeDurable} from './lib/g265-pending-operation-probe.mjs';"
+        }
+      ]
+    },
+    {
+      "path": "scripts/ci-topology-policy-contract.mjs",
+      "sha": "5d335da81ef5d1c7fb89617e55a3f989600d9c87",
+      "prior_sha": "f973a5a274dac416f7d27c58ac6d747864a7b381",
+      "chars": 22461,
+      "verified": true,
+      "scan_kind": "REVALIDATION_NO_NEW_CREDIT",
+      "exact_canonical_mentions": [],
+      "possible_indirect_readers": [
+        {
+          "line": 4,
+          "text": "import {spawnSync} from 'node:child_process';"
+        },
+        {
+          "line": 96,
+          "text": "  const result=spawnSync(process.execPath,[contract],{encoding:'utf8',env:process.env});"
+        },
+        {
+          "line": 109,
+          "text": "const actualWorkflowFiles=fs.readdirSync(WORKFLOW_DIR).filter(name=>/\\.ya?ml$/i.test(name)).sort();"
+        },
+        {
+          "line": 117,
+          "text": "  const source=fs.readFileSync(path.join(WORKFLOW_DIR,name),'utf8');"
+        },
+        {
+          "line": 130,
+          "text": "const regressionWorkflow=fs.readFileSync(path.join(WORKFLOW_DIR,'regression-gate.yml'),'utf8');"
+        },
+        {
+          "line": 153,
+          "text": "  const probe=spawnSync('bash',['-e','-c',guardShell],{encoding:'utf8',env:{...process.env,G265_NATIVE_RESULT:result}});"
+        },
+        {
+          "line": 166,
+          "text": "  const fixture=fs.readFileSync(file,'utf8');"
+        },
+        {
+          "line": 178,
+          "text": "const warroomFixture=fs.readFileSync('scripts/g265-warroom-production-native-durable.mjs','utf8');"
+        },
+        {
+          "line": 215,
+          "text": "const weeklySeedFixture=fs.readFileSync('scripts/g265-weekly-context-production-native-durable.mjs','utf8');"
+        },
+        {
+          "line": 227,
+          "text": "  const fixture=fs.readFileSync(file,'utf8');"
+        },
+        {
+          "line": 267,
+          "text": "const collectionFixture=fs.readFileSync('scripts/g265-collection-production-native-durable.mjs','utf8');"
+        }
+      ],
+      "imports": [
+        {
+          "line": 1,
+          "text": "import assert from 'node:assert/strict';"
+        },
+        {
+          "line": 2,
+          "text": "import fs from 'node:fs';"
+        },
+        {
+          "line": 3,
+          "text": "import path from 'node:path';"
+        },
+        {
+          "line": 4,
+          "text": "import {spawnSync} from 'node:child_process';"
+        }
+      ]
+    },
+    {
+      "path": "scripts/g265-weekly-context-production-native-durable.mjs",
+      "sha": "34cfe0bd140e1fecb730ee51507c87d74deeba21",
+      "prior_sha": "87a72ce6ff250821bc7132b476167e376562c67d",
+      "chars": 35980,
+      "verified": true,
+      "scan_kind": "REVALIDATION_NO_NEW_CREDIT",
+      "exact_canonical_mentions": [],
+      "possible_indirect_readers": [],
+      "imports": [
+        {
+          "line": 4,
+          "text": "import assert from 'node:assert/strict';"
+        },
+        {
+          "line": 5,
+          "text": "import {chromium} from 'playwright';"
+        },
+        {
+          "line": 6,
+          "text": "import initSqlJs from 'sql.js';"
+        },
+        {
+          "line": 7,
+          "text": "import {observePendingOperation,requireOperationDeadline} from './lib/g265-pending-operation-probe.mjs';"
+        }
+      ]
+    }
+  ],
+  "previous_scanned": 86,
+  "scanned_total": 94,
+  "unscanned_count": 247,
+  "limitations": "Literal and potential indirect readers only; other historical drift and transitive/external readers require further verification; no authority switch."
+}
