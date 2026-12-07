@@ -247,6 +247,19 @@ assert.match(weeklySeedFixture,/const WEEKLY_REQUIRED_PHASE_LIMIT_MS=45000/);
 assert.match(weeklySeedFixture,/phase:'weekly:'\+phase,limitMs:WEEKLY_REQUIRED_PHASE_LIMIT_MS/);
 for(const phase of ['SEED_BOOT_REFRESH','LOADED_INSPECT','DURABLE_INSPECT','WEEKLY_SUBMIT','BONUS_READ_FOREGROUND','BONUS_LOADED_READ','BONUS_ACK_LOSS','BONUS_STICKY_DENIAL'])assert.ok(weeklySeedFixture.includes("'"+phase+"'"));
 assert.match(weeklySeedFixture,/if\(!weeklyRequiredPhaseTimedOut\)await Promise\.all\(pages\.map/);
+// A sticky rejection and its immediate loaded SQL observation must be one
+// real renderer call; independent durable checks and fresh reload remain.
+assert.match(weeklySeedFixture,/const deniedAckRetry=await requiredWeeklyPhase\('BONUS_STICKY_DENIAL',\(\)=>bonusAckLostPage\.evaluate/);
+assert.match(weeklySeedFixture,/const loadedAfterDenial=window\.__db\.rows\('SELECT value_json FROM settings WHERE key=\?',\['weekly_activity_bonus:'\+week\]\)\[0\]\?\.value_json\?\?null;/);
+assert.match(weeklySeedFixture,/return \{\.\.\.receipt,loadedAfterDenial\}/);
+assert.match(weeklySeedFixture,/assert\.equal\(deniedAckRetry\.ok,false/);
+assert.match(weeklySeedFixture,/assert\.deepEqual\(JSON\.parse\(deniedAckRetry\.loadedAfterDenial\),loadedAfterUnknownAck/);
+assert.match(weeklySeedFixture,/const afterLostAckRetry=await inspect\(ackDurabilityReader,'ACK_LOSS_FRESH_READER_AFTER_RETRY'\)/);
+assert.match(weeklySeedFixture,/assert\.deepEqual\(afterLostAckRetry\.revision,committedWithoutAck\.revision/);
+assert.match(weeklySeedFixture,/assert\.equal\(afterLostAckRetry\.hash,committedWithoutAck\.hash/);
+assert.match(weeklySeedFixture,/assert\.equal\(afterLostAckRetry\.snapshots,committedWithoutAck\.snapshots/);
+assert.match(weeklySeedFixture,/const recoveredDurable=await inspect\(recoveredBonus,'ACK_LOSS_SECOND_FRESH_RELOAD'\)/);
+assert.match(weeklySeedFixture,/assert\.equal\(JSON\.parse\(await savedBonus\(recoveredBonus\)\)\.values\.pot_multiplier,5/);
 
 
 // Collection observations must keep live loaded rows separate from a native

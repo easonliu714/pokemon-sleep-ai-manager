@@ -1,5 +1,13 @@
 ## 2026-12-06 G265 #861 — first exact-head atomic Apply fixture repair (OWNER_DIRECT)
 
+## 2026-12-07 G265 — Weekly ACK-loss reader dispatch boundary (OWNER_DIRECT)
+
+- Parent 015c4517042795c3123f6f7e67ad46a2a847405d exact CI 47648725964: 7/8 workflows SUCCESS; weekly-alone PASS; collection-then-weekly job146079618547 step7 FAIL after BONUS_STICKY_DENIAL and post-denial loaded bonus read ACK. Subsequent ackDurabilityReader LOADED_INSPECT foreground ACK but no renderer entry; 45s deadline. Collection exit=0 and browser PID2522 exited before Weekly distinct PID3369; no proof of leaked Collection process or SQLite corruption. Required job146080057735 step2 fail-closed; War Room/Topology not reached. Root cause UNKNOWN.
+- Weekly fixture Blob 34cfe0bd140e1fecb730ee51507c87d74deeba21 combines actual sticky denial and immediate original-page SQL receipt in one invocation, preserves independent before value, later same reader loaded/durable inspection, revision/hash/snapshot and second fresh reload, existing 45s phases/120s process. Named ACK-loss reader phases and browser/page CDP controls distinguish attach/evaluate/detach stalls. Syntax and four isolated extracted callback scenarios PASS (denial, mutation observed, unexpected success observed, SQL read error propagated). This is an orchestration candidate, not proven renderer root-cause repair.
+- Topology Blob 5d335da81ef5d1c7fb89617e55a3f989600d9c87 adds 11 same-invocation and durable/fresh assertions; extracted block positive and five negative mutations PASS. Full Node/native pending. No production runtime/schema/player data change. Prior b6c9319 Step156/236 exact Native PASS retained as bounded history only.
+- Latest 08:55 scheduled run 7f905385-5b1c-8328-a19b-c5a794f1c860 27.27s reported 5 successful API reads, no checkpoint/blob/commit/test, still STALLED_ESCALATE/FAIL_ENGINEERING_DELIVERY. #914 Draft, #861 OPEN, signature/Owner/merge HOLD, Manual Save durable reload HOLD; #907 OWNER_PASS, #482 manifest HOLD, #796 RATE4 OFF, #880 SAFE_PARK, #19 source HOLD unchanged. GOV02 candidate only.
+
+
 ## 2026-12-06 G265 — topology compatibility repair (OWNER_DIRECT)
 
 - Candidate ef00a998abe2b7c42ce021cc1d10460b2d15186b CI 47648303758 native matrix 2/2 SUCCESS, workflows 7/8 SUCCESS, first failure job146078520724 step6: obsolete inspectOriginalPage regex in ci-topology-policy-contract.mjs line192. Steps156/236/238 skipped on this head. This was an omitted dependent contract in the preceding owner-direct patch, not a new production failure.

@@ -123,8 +123,8 @@ try{
     durableProbe=probe;
     return probe;
   }
-  async function inspect(page){
-    console.log('G265_WEEKLY_PHASE_INSPECT_BEGIN');
+  async function inspect(page,label='UNLABELLED'){
+    console.log('G265_WEEKLY_PHASE_INSPECT_BEGIN',label);
     // Preserve the actual contender's loaded (possibly stale) SQL image.
     // Do not replace it with the fresh durable oracle's image.
     await page.bringToFront();
@@ -141,14 +141,26 @@ try{
       console.log('G265_WEEKLY_LOADED_PHASE_RETURN');
       return {loaded,publicEvents};
     }),{
-      emit:(event,detail)=>console.log('G265_WEEKLY_LOADED_DIAGNOSTIC_'+event,JSON.stringify(detail)),
+      emit:(event,detail)=>console.log('G265_WEEKLY_LOADED_DIAGNOSTIC_'+event,label,JSON.stringify(detail)),
       probe:async()=>{
-        const session=await context.newCDPSession(page);
+        // Distinguish browser transport from target attach/eval/detach.
+        // Diagnostic evidence cannot replace the original required receipt.
+        const mark=(stage,detail={})=>console.log('G265_WEEKLY_LOADED_CONTROL',label,stage,JSON.stringify(detail));
+        void (async()=>{
+          let control;
+          try{
+            mark('BROWSER_ATTACH_BEGIN');control=await browser.newBrowserCDPSession();mark('BROWSER_ATTACH_ACK');
+            const version=await control.send('Browser.getVersion');mark('BROWSER_COMMAND_ACK',{protocolVersion:version.protocolVersion});
+          }catch(error){mark('BROWSER_CONTROL_ERROR',{message:String(error?.message||error)});}
+          finally{if(control)try{await control.detach();mark('BROWSER_DETACH_ACK');}catch(error){mark('BROWSER_DETACH_ERROR',{message:String(error?.message||error)});}}
+        })();
+        mark('PAGE_ATTACH_BEGIN');const session=await context.newCDPSession(page);mark('PAGE_ATTACH_ACK');
         try{
+          mark('PAGE_EVALUATE_BEGIN');
           const result=await session.send('Runtime.evaluate',{expression:'1+1',returnByValue:true,silent:true});
           if(result.exceptionDetails||result.result?.value!==2)throw Error('G265_WEEKLY_CDP_CONTROL_INVALID');
-          return 2;
-        }finally{await session.detach();}
+          mark('PAGE_EVALUATE_ACK');return 2;
+        }finally{mark('PAGE_DETACH_BEGIN');await session.detach();mark('PAGE_DETACH_ACK');}
       }
     }));
     console.log('G265_WEEKLY_LOADED_PHASE_NODE_ACK');
@@ -487,7 +499,7 @@ try{
   const ackReaderBoot=bootReceipts.get(ackDurabilityReader);
   assert.equal(ackReaderBoot.boot_persist_skipped,true,
     'G265_BONUS_ACK_DROP_FRESH_READER_MUST_NOT_WRITE_ON_BOOT');
-  const committedWithoutAck=await inspect(ackDurabilityReader);
+  const committedWithoutAck=await inspect(ackDurabilityReader,'ACK_LOSS_FRESH_READER_BEFORE_RETRY');
   assert.equal(committedWithoutAck.hash,committedWithoutAck.revision.sha256,
     'G265_BONUS_ACK_DROP_ATOMIC_PRIMARY_SHA');
   assert.equal(committedWithoutAck.revision.generation,bonusBeforeLostAck.revision.generation+1,
@@ -508,20 +520,26 @@ try{
   const loadedAfterUnknownAck=JSON.parse(await savedBonus(bonusAckLostPage));
   assert.equal(loadedAfterUnknownAck.values.pot_multiplier,5,
     'G265_BONUS_ACK_DROP_COMMITTED_IN_MEMORY_VALUE');
+  // Keep denial and its immediate live SQL read in the same original
+  // renderer invocation. No extra foreground/evaluate round trip is needed;
+  // the independent pre-denial read and later durable/fresh checks remain.
   const deniedAckRetry=await requiredWeeklyPhase('BONUS_STICKY_DENIAL',()=>bonusAckLostPage.evaluate(async week=>{
     const api=await import('/assets/js/weekly-manual-activity-bonuses.js');
+    let receipt;
     try{
       await api.saveWeeklyManualActivityBonus({weekStart:week,values:{pot_multiplier:6}});
-      return {ok:true};
-    }catch(error){return {ok:false,code:error?.code||error?.message||String(error)};}
+      receipt={ok:true};
+    }catch(error){receipt={ok:false,code:error?.code||error?.message||String(error)};}
+    const loadedAfterDenial=window.__db.rows('SELECT value_json FROM settings WHERE key=?',['weekly_activity_bonus:'+week])[0]?.value_json??null;
+    return {...receipt,loadedAfterDenial};
   },bonusWeek));
   assert.equal(deniedAckRetry.ok,false,'G265_BONUS_ACK_DROP_MUST_DENY_SAME_PAGE_RETRY');
-  assert.deepEqual(JSON.parse(await savedBonus(bonusAckLostPage)),loadedAfterUnknownAck,
+  assert.deepEqual(JSON.parse(deniedAckRetry.loadedAfterDenial),loadedAfterUnknownAck,
     'G265_BONUS_ACK_DROP_RETRY_MUST_NOT_MUTATE_LOADED_SQL_IMAGE');
   assert.ok(['SQLITE_DIRECT_WRITE_UNVERIFIED_RELOAD_REQUIRED',
     'SQLITE_WRITE_SESSION_UNVERIFIED_RELOAD_REQUIRED'].includes(deniedAckRetry.code),
     'G265_BONUS_ACK_DROP_RETRY_HOLD_CODE:'+JSON.stringify(deniedAckRetry));
-  const afterLostAckRetry=await inspect(ackDurabilityReader);
+  const afterLostAckRetry=await inspect(ackDurabilityReader,'ACK_LOSS_FRESH_READER_AFTER_RETRY');
   assert.deepEqual(afterLostAckRetry.revision,committedWithoutAck.revision,
     'G265_BONUS_ACK_DROP_RETRY_MUST_NOT_ADVANCE_DURABLE_REVISION');
   assert.equal(afterLostAckRetry.hash,committedWithoutAck.hash,
@@ -529,7 +547,7 @@ try{
   assert.equal(afterLostAckRetry.snapshots,committedWithoutAck.snapshots,
     'G265_BONUS_ACK_DROP_RETRY_MUST_NOT_CREATE_SNAPSHOT');
   const recoveredBonus=await tab();
-  const recoveredDurable=await inspect(recoveredBonus);
+  const recoveredDurable=await inspect(recoveredBonus,'ACK_LOSS_SECOND_FRESH_RELOAD');
   assert.equal(recoveredDurable.hash,committedWithoutAck.hash,
     'G265_BONUS_ACK_DROP_FRESH_RELOAD_EXACT_COMMITTED_SHA');
   assert.deepEqual(recoveredDurable.revision,committedWithoutAck.revision,
