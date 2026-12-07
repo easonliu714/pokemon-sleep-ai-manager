@@ -1,0 +1,337 @@
+{
+  "schema": "pokemon-sleep-gov02-downstream-reader-scan/v1",
+  "status": "NON_AUTHORITATIVE_PARTIAL",
+  "ref": "4828dbffa278be62c59fc140bfbf2993e57262fe",
+  "inventory_blob": "29f41a8eff5800f977fa9658d577411ed79d0264",
+  "prior_scan_blob": "12030031dd5fdd8d98ad249d5f02367060236688",
+  "governance_parent": "319ebe638eb883147335edd9b3e012675c6a517a",
+  "scope": "Eight previously unscanned unique paths; exact product tree pinned, full UTF-8 byte count checked, no duplicate credit.",
+  "inventory_delta": {
+    "added": [],
+    "updated": [],
+    "previous_total": 341,
+    "candidate_total": 341
+  },
+  "results": [
+    {
+      "path": "scripts/identity-dedup-recipe-guard-regression.mjs",
+      "sha": "4b8a833bf55fbcfe53740819f83c4efdf00304f7",
+      "prior_sha": "4b8a833bf55fbcfe53740819f83c4efdf00304f7",
+      "chars": 10671,
+      "bytes": 10789,
+      "verified": true,
+      "scan_kind": "FIRST_SCAN",
+      "exact_canonical_mentions": [],
+      "possible_indirect_readers": [
+        {
+          "line": 4,
+          "text": "const read=path=>fs.readFileSync(path,'utf8');"
+        },
+        {
+          "line": 15,
+          "text": "const {isWeakSkeleton,isProfileComplete,planSkeletonMerges,auditActivePokemon}=await import(qualityUrl);"
+        },
+        {
+          "line": 37,
+          "text": "const pageAwareSuccessor=/pageModuleGroups=Object\\.freeze\\(/.test(sources.bootstrap)&&/global_deferred_sweep:false/.test(sources.bootstrap);"
+        }
+      ],
+      "imports": [
+        {
+          "line": 1,
+          "text": "import fs from 'node:fs';"
+        },
+        {
+          "line": 2,
+          "text": "import assert from 'node:assert/strict';"
+        }
+      ]
+    },
+    {
+      "path": "scripts/ci-p5-core-update-review-successor-contract.mjs",
+      "sha": "7451dc2269e6f093bf2c3792c7ddc753a18c496c",
+      "prior_sha": "7451dc2269e6f093bf2c3792c7ddc753a18c496c",
+      "chars": 8875,
+      "bytes": 9377,
+      "verified": true,
+      "scan_kind": "FIRST_SCAN",
+      "exact_canonical_mentions": [],
+      "possible_indirect_readers": [
+        {
+          "line": 13,
+          "text": "const read=path=>fs.readFileSync(path,'utf8');"
+        }
+      ],
+      "imports": [
+        {
+          "line": 1,
+          "text": "import assert from 'node:assert/strict';"
+        },
+        {
+          "line": 2,
+          "text": "import fs from 'node:fs';"
+        },
+        {
+          "line": 3,
+          "text": "import {validateWorkflow} from '../assets/js/ai-workflow.js';"
+        },
+        {
+          "line": 4,
+          "text": "import {buildScenarioReviewSummary} from '../assets/js/update-review-summary.js';"
+        }
+      ]
+    },
+    {
+      "path": "scripts/species-ingredient-candidate-source-extract-contract.mjs",
+      "sha": "fe4449f59ba092517b5b6b9a37d03ef2b56b7493",
+      "prior_sha": "fe4449f59ba092517b5b6b9a37d03ef2b56b7493",
+      "chars": 3690,
+      "bytes": 3698,
+      "verified": true,
+      "scan_kind": "FIRST_SCAN",
+      "exact_canonical_mentions": [],
+      "possible_indirect_readers": [
+        {
+          "line": 6,
+          "text": "const source=fs.readFileSync('scripts/species-ingredient-candidate-source-extract.mjs','utf8');"
+        },
+        {
+          "line": 30,
+          "text": "const workflow=fs.readFileSync('.github/workflows/regression-gate.yml','utf8');"
+        }
+      ],
+      "imports": [
+        {
+          "line": 1,
+          "text": "import assert from 'node:assert/strict';"
+        },
+        {
+          "line": 2,
+          "text": "import fs from 'node:fs';"
+        },
+        {
+          "line": 3,
+          "text": "import {PUBLIC_SPECIES_FORM_ROSTER_ROWS} from '../assets/js/public-pokemon-species-form-roster.js';"
+        },
+        {
+          "line": 4,
+          "text": "import {PUBLIC_INGREDIENT_CANONICAL_NAMES} from '../assets/js/public-ingredient-identity.js';"
+        }
+      ]
+    },
+    {
+      "path": "scripts/species-ingredient-candidate-runtime-parity.mjs",
+      "sha": "5e5e3ccf59f94b516f32422a608e977cdd6f87ab",
+      "prior_sha": "5e5e3ccf59f94b516f32422a608e977cdd6f87ab",
+      "chars": 3636,
+      "bytes": 3686,
+      "verified": true,
+      "scan_kind": "FIRST_SCAN",
+      "exact_canonical_mentions": [],
+      "possible_indirect_readers": [
+        {
+          "line": 11,
+          "text": "const artifact=JSON.parse(fs.readFileSync('artifacts/public-species-ingredient-candidate-source.json','utf8'));"
+        }
+      ],
+      "imports": [
+        {
+          "line": 1,
+          "text": "import assert from 'node:assert/strict';"
+        },
+        {
+          "line": 2,
+          "text": "import fs from 'node:fs';"
+        },
+        {
+          "line": 3,
+          "text": "import {"
+        }
+      ]
+    },
+    {
+      "path": "scripts/species-form-zh-tw-identity-runtime-parity.mjs",
+      "sha": "f489a8c4e7ca02c8a941efcc6584e7ff64ebe1b6",
+      "prior_sha": "f489a8c4e7ca02c8a941efcc6584e7ff64ebe1b6",
+      "chars": 5833,
+      "bytes": 5987,
+      "verified": true,
+      "scan_kind": "FIRST_SCAN",
+      "exact_canonical_mentions": [],
+      "possible_indirect_readers": [
+        {
+          "line": 15,
+          "text": "const artifact=JSON.parse(fs.readFileSync('artifacts/public-species-form-zh-tw-identity-source.json','utf8'));"
+        },
+        {
+          "line": 76,
+          "text": "const serviceWorker=fs.readFileSync('service-worker.js','utf8');"
+        }
+      ],
+      "imports": [
+        {
+          "line": 1,
+          "text": "import assert from 'node:assert/strict';"
+        },
+        {
+          "line": 2,
+          "text": "import fs from 'node:fs';"
+        },
+        {
+          "line": 3,
+          "text": "import {"
+        },
+        {
+          "line": 9,
+          "text": "import {"
+        }
+      ]
+    },
+    {
+      "path": "scripts/pokemon-visual-prompt-policy-contract.mjs",
+      "sha": "4fc505a463b80030b39869a357e224e170ddc374",
+      "prior_sha": "4fc505a463b80030b39869a357e224e170ddc374",
+      "chars": 14214,
+      "bytes": 14566,
+      "verified": true,
+      "scan_kind": "FIRST_SCAN",
+      "exact_canonical_mentions": [],
+      "possible_indirect_readers": [
+        {
+          "line": 169,
+          "text": "const externalPrompt=fs.readFileSync('prompts/pokemon-screenshot-to-json.md','utf8');"
+        },
+        {
+          "line": 173,
+          "text": "const adapterSource=fs.readFileSync('assets/js/uc-img-gemini-adapter.js','utf8');"
+        }
+      ],
+      "imports": [
+        {
+          "line": 1,
+          "text": "import assert from 'node:assert/strict';"
+        },
+        {
+          "line": 2,
+          "text": "import fs from 'node:fs';"
+        },
+        {
+          "line": 3,
+          "text": "import {"
+        },
+        {
+          "line": 13,
+          "text": "import {"
+        },
+        {
+          "line": 18,
+          "text": "import {buildObservationFromScreenshotGroup} from '../assets/js/screenshot-observation-bridge.js';"
+        },
+        {
+          "line": 19,
+          "text": "import {POKEMON_VISUAL_EVIDENCE_VERSION,evaluateIngredientEvidence,evaluateTypeBerryConsistency} from '../assets/js/pokemon-visual-evidence-contract.js';"
+        },
+        {
+          "line": 20,
+          "text": "import {currentProductionAuthorityRegistry} from '../assets/js/production-authority-registry.js';"
+        }
+      ]
+    },
+    {
+      "path": "scripts/pokemon-visual-evidence-regression.mjs",
+      "sha": "076a54ce9e19aa4f71770e3b59b7ce37f277a31b",
+      "prior_sha": "076a54ce9e19aa4f71770e3b59b7ce37f277a31b",
+      "chars": 14137,
+      "bytes": 14807,
+      "verified": true,
+      "scan_kind": "FIRST_SCAN",
+      "exact_canonical_mentions": [],
+      "possible_indirect_readers": [
+        {
+          "line": 166,
+          "text": "const importerSource=fs.readFileSync('assets/js/importer.js','utf8');"
+        }
+      ],
+      "imports": [
+        {
+          "line": 1,
+          "text": "import assert from 'node:assert/strict';"
+        },
+        {
+          "line": 2,
+          "text": "import fs from 'node:fs';"
+        },
+        {
+          "line": 3,
+          "text": "import {"
+        },
+        {
+          "line": 13,
+          "text": "import {POKEMON_VISUAL_PROMPT_POLICY_VERSION} from '../assets/js/pokemon-visual-prompt-policy.js';"
+        },
+        {
+          "line": 14,
+          "text": "import {PUBLIC_INGREDIENT_CANONICAL_NAMES,PUBLIC_INGREDIENT_LEGACY_ALIASES,inspectIngredientIdentity} from '../assets/js/public-ingredient-identity.js';"
+        },
+        {
+          "line": 15,
+          "text": "import {PUBLIC_INGREDIENT_NAMES} from '../assets/js/shared-master-data.js';"
+        },
+        {
+          "line": 16,
+          "text": "import {resolvePublicSpeciesFormSourceKeys} from '../assets/js/public-species-form-zh-tw-identity-resolver.js';"
+        },
+        {
+          "line": 17,
+          "text": "import {validateObservationPayload} from '../assets/js/ai-observation.js';"
+        },
+        {
+          "line": 18,
+          "text": "import {buildObservationPayloadFromScreenshotGroups} from '../assets/js/screenshot-observation-bridge.js';"
+        },
+        {
+          "line": 19,
+          "text": "import {buildPokemonVisualEvidenceManifest,evaluatePokemonVisualUpdatePackage,assertPokemonVisualUpdatePackageSafe} from '../assets/js/pokemon-visual-update-preflight.js';"
+        }
+      ]
+    },
+    {
+      "path": "scripts/direct-observation-display-vocabulary-regression.mjs",
+      "sha": "2b961c294aae6c0bb7433946169aaf5f1e41bbaf",
+      "prior_sha": "2b961c294aae6c0bb7433946169aaf5f1e41bbaf",
+      "chars": 2443,
+      "bytes": 2729,
+      "verified": true,
+      "scan_kind": "FIRST_SCAN",
+      "exact_canonical_mentions": [],
+      "possible_indirect_readers": [
+        {
+          "line": 24,
+          "text": "const externalPrompt=fs.readFileSync('prompts/pokemon-screenshot-to-json.md','utf8');"
+        }
+      ],
+      "imports": [
+        {
+          "line": 1,
+          "text": "import assert from 'node:assert/strict';"
+        },
+        {
+          "line": 2,
+          "text": "import fs from 'node:fs';"
+        },
+        {
+          "line": 3,
+          "text": "import {MAIN_SKILLS,NATURES,resolvePokemonProductionModifierProfile} from '../assets/js/pokemon-master-options.js';"
+        },
+        {
+          "line": 4,
+          "text": "import {evaluateSkillTextEvidence} from '../assets/js/pokemon-visual-evidence-contract.js';"
+        }
+      ]
+    }
+  ],
+  "previous_scanned": 94,
+  "scanned_total": 102,
+  "unscanned_count": 239,
+  "limitations": "Literal and potential indirect references only; transitive/external readers and candidate compatibility NOT_VERIFIED. No product code or canonical change; test execution NOT_RUN."
+}
