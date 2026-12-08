@@ -1,0 +1,143 @@
+{
+  "schema": "pokemon-sleep-gov02-downstream-reader-scan/v1",
+  "status": "NON_AUTHORITATIVE_PARTIAL",
+  "ref": "4828dbffa278be62c59fc140bfbf2993e57262fe",
+  "inventory_blob": "29f41a8eff5800f977fa9658d577411ed79d0264",
+  "prior_scan_blob": "cc6ae484c0724238a3bf4d31311bedecdffe2722",
+  "governance_parent": "e4bb0d4b89383fab4effd87d1160e5204ee3147b",
+  "scope": "Queue-20261208-02 Batch13 OWNER_DIRECT; three new unique source paths.",
+  "inventory_delta": {
+    "added": [],
+    "updated": [],
+    "previous_total": 341,
+    "candidate_total": 341
+  },
+  "results": [
+    {
+      "path": "scripts/g265-weekly-account-pot-rollback-provenance-contract.mjs",
+      "sha": "3e59764396eccab75bcd51e10426fb1688c26e23",
+      "prior_sha": "3e59764396eccab75bcd51e10426fb1688c26e23",
+      "chars": 4478,
+      "bytes": 4478,
+      "verified": true,
+      "scan_kind": "FIRST_SCAN",
+      "exact_canonical_mentions": [],
+      "possible_indirect_readers": [
+        {
+          "line": 5,
+          "text": "import {readFileSync} from 'node:fs';"
+        },
+        {
+          "line": 9,
+          "text": "const source=readFileSync('assets/js/weekly-context-ui-bridge.js','utf8');"
+        }
+      ],
+      "imports": [
+        {
+          "line": 3,
+          "text": "import test from 'node:test';"
+        },
+        {
+          "line": 4,
+          "text": "import assert from 'node:assert/strict';"
+        },
+        {
+          "line": 5,
+          "text": "import {readFileSync} from 'node:fs';"
+        },
+        {
+          "line": 6,
+          "text": "import vm from 'node:vm';"
+        },
+        {
+          "line": 7,
+          "text": "import initSqlJs from 'sql.js';"
+        }
+      ]
+    },
+    {
+      "path": "scripts/g265-identity-dedup-rollback-original-error-contract.mjs",
+      "sha": "a3e47491fea68c6eb35a2499f763c46f50efd60b",
+      "prior_sha": "a3e47491fea68c6eb35a2499f763c46f50efd60b",
+      "chars": 4545,
+      "bytes": 4545,
+      "verified": true,
+      "scan_kind": "FIRST_SCAN",
+      "exact_canonical_mentions": [],
+      "possible_indirect_readers": [
+        {
+          "line": 7,
+          "text": "import {readFileSync} from 'node:fs';"
+        },
+        {
+          "line": 11,
+          "text": "const source=readFileSync('assets/js/identity-dedup.js','utf8');"
+        }
+      ],
+      "imports": [
+        {
+          "line": 5,
+          "text": "import test from 'node:test';"
+        },
+        {
+          "line": 6,
+          "text": "import assert from 'node:assert/strict';"
+        },
+        {
+          "line": 7,
+          "text": "import {readFileSync} from 'node:fs';"
+        },
+        {
+          "line": 8,
+          "text": "import vm from 'node:vm';"
+        },
+        {
+          "line": 9,
+          "text": "import initSqlJs from 'sql.js';"
+        }
+      ]
+    },
+    {
+      "path": "scripts/g265-weekly-dual-ack-ui-disclosure-contract.mjs",
+      "sha": "ad32079b84990a189a2057dc7fde7f2f7b18616b",
+      "prior_sha": "ad32079b84990a189a2057dc7fde7f2f7b18616b",
+      "chars": 3412,
+      "bytes": 3524,
+      "verified": true,
+      "scan_kind": "FIRST_SCAN",
+      "exact_canonical_mentions": [],
+      "possible_indirect_readers": [
+        {
+          "line": 6,
+          "text": "import {readFileSync} from 'node:fs';"
+        },
+        {
+          "line": 9,
+          "text": "const source=readFileSync('assets/js/weekly-context-ui-bridge.js','utf8');"
+        }
+      ],
+      "imports": [
+        {
+          "line": 4,
+          "text": "import test from 'node:test';"
+        },
+        {
+          "line": 5,
+          "text": "import assert from 'node:assert/strict';"
+        },
+        {
+          "line": 6,
+          "text": "import {readFileSync} from 'node:fs';"
+        },
+        {
+          "line": 7,
+          "text": "import vm from 'node:vm';"
+        }
+      ]
+    }
+  ],
+  "previous_scanned": 105,
+  "scanned_total": 108,
+  "unscanned_count": 233,
+  "limitations": "Static literal and potential indirect references only; transitive/external readers and candidate compatibility NOT_VERIFIED; runtime NOT_RUN."
+}
