@@ -1,0 +1,138 @@
+{
+  "schema": "pokemon-sleep-gov02-downstream-reader-scan/v1",
+  "status": "NON_AUTHORITATIVE_PARTIAL",
+  "ref": "4828dbffa278be62c59fc140bfbf2993e57262fe",
+  "inventory_blob": "29f41a8eff5800f977fa9658d577411ed79d0264",
+  "prior_scan_blob": "a23555f03c1863eff719022f98910eb12b939402",
+  "governance_parent": "5dc5518cb075d0f5b6c306a1dcf5bf2eff339bc3",
+  "scope": "Queue-20261207-01 G1, OWNER_DIRECT; three previously unscanned unique pinned source paths.",
+  "inventory_delta": {
+    "added": [],
+    "updated": [],
+    "previous_total": 341,
+    "candidate_total": 341
+  },
+  "results": [
+    {
+      "path": "scripts/pokemon-75-visual-reaudit-compiler-regression.mjs",
+      "sha": "d7c41f6a69e97cd921cbf6ad55774db3f7e86554",
+      "prior_sha": "d7c41f6a69e97cd921cbf6ad55774db3f7e86554",
+      "chars": 6145,
+      "bytes": 6207,
+      "verified": true,
+      "scan_kind": "FIRST_SCAN",
+      "exact_canonical_mentions": [],
+      "possible_indirect_readers": [],
+      "imports": [
+        {
+          "line": 1,
+          "text": "import assert from 'node:assert/strict';"
+        },
+        {
+          "line": 2,
+          "text": "import {BERRY_BY_TYPE} from '../assets/js/pokemon-master-options.js';"
+        },
+        {
+          "line": 3,
+          "text": "import {POKEMON_VISUAL_EVIDENCE_VERSION} from '../assets/js/pokemon-visual-evidence-contract.js';"
+        },
+        {
+          "line": 4,
+          "text": "import {POKEMON_VISUAL_PROMPT_POLICY_VERSION} from '../assets/js/pokemon-visual-prompt-policy.js';"
+        },
+        {
+          "line": 5,
+          "text": "import {"
+        }
+      ]
+    },
+    {
+      "path": "scripts/v0428-g75e3c6e-first-party-observation-pwa-offline-contract.mjs",
+      "sha": "625ca867f1ae125418576e5b1f115c965558fe41",
+      "prior_sha": "625ca867f1ae125418576e5b1f115c965558fe41",
+      "chars": 3636,
+      "bytes": 3636,
+      "verified": true,
+      "scan_kind": "FIRST_SCAN",
+      "exact_canonical_mentions": [],
+      "possible_indirect_readers": [
+        {
+          "line": 7,
+          "text": "const sw=fs.readFileSync('service-worker.js','utf8');"
+        },
+        {
+          "line": 21,
+          "text": "  const source=fs.readFileSync(path.join('assets/js',file),'utf8');"
+        },
+        {
+          "line": 41,
+          "text": "assert.ok(sw.includes(\"fetch(event.request,{cache:'no-store'})\"),'network-first JavaScript fetch must bypass stale HTTP cache');"
+        }
+      ],
+      "imports": [
+        {
+          "line": 1,
+          "text": "import assert from 'node:assert/strict';"
+        },
+        {
+          "line": 2,
+          "text": "import fs from 'node:fs';"
+        },
+        {
+          "line": 3,
+          "text": "import path from 'node:path';"
+        },
+        {
+          "line": 4,
+          "text": "import {currentProductionAuthorityRegistry} from '../assets/js/production-authority-registry.js';"
+        }
+      ]
+    },
+    {
+      "path": "scripts/g265-weekly-postcommit-ack-error-contract.mjs",
+      "sha": "59cd94c2ee8dc9027c5dcf8e35e124c056f36d82",
+      "prior_sha": "59cd94c2ee8dc9027c5dcf8e35e124c056f36d82",
+      "chars": 5636,
+      "bytes": 5636,
+      "verified": true,
+      "scan_kind": "FIRST_SCAN",
+      "exact_canonical_mentions": [],
+      "possible_indirect_readers": [
+        {
+          "line": 6,
+          "text": "import {readFileSync} from 'node:fs';"
+        },
+        {
+          "line": 10,
+          "text": "const full=readFileSync('assets/js/weekly-context-manual-override.js','utf8');"
+        }
+      ],
+      "imports": [
+        {
+          "line": 4,
+          "text": "import test from 'node:test';"
+        },
+        {
+          "line": 5,
+          "text": "import assert from 'node:assert/strict';"
+        },
+        {
+          "line": 6,
+          "text": "import {readFileSync} from 'node:fs';"
+        },
+        {
+          "line": 7,
+          "text": "import vm from 'node:vm';"
+        },
+        {
+          "line": 8,
+          "text": "import initSqlJs from 'sql.js';"
+        }
+      ]
+    }
+  ],
+  "previous_scanned": 102,
+  "scanned_total": 105,
+  "unscanned_count": 236,
+  "limitations": "Static literal and possible indirect references only; transitive/external readers and candidate compatibility NOT_VERIFIED; runtime NOT_RUN."
+}
