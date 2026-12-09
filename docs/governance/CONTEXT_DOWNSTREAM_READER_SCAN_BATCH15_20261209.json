@@ -1,0 +1,155 @@
+{
+  "schema": "pokemon-sleep-gov02-downstream-reader-scan/v1",
+  "status": "NON_AUTHORITATIVE_PARTIAL",
+  "ref": "4828dbffa278be62c59fc140bfbf2993e57262fe",
+  "inventory_blob": "29f41a8eff5800f977fa9658d577411ed79d0264",
+  "prior_scan_blob": "32613643da9856326ee8951391675e20b5734919",
+  "governance_parent": "ffc420d71d52a3776d90c9635570bb2d2ff28ea9",
+  "scope": "QUEUE-20261209-04 Batch15 OWNER_DIRECT; three unique pinned paths previously verified absent from completed batches.",
+  "inventory_delta": {
+    "added": [],
+    "updated": [],
+    "previous_total": 341,
+    "candidate_total": 341
+  },
+  "results": [
+    {
+      "path": "scripts/g14-rate4-isolated-durable-writer-contract.mjs",
+      "sha": "c4632eefd1994eef703ad0d8ed035ff67f21811d",
+      "prior_sha": "c4632eefd1994eef703ad0d8ed035ff67f21811d",
+      "chars": 10540,
+      "bytes": 10540,
+      "verified": true,
+      "scan_kind": "FIRST_SCAN",
+      "exact_canonical_mentions": [],
+      "possible_indirect_readers": [
+        {
+          "line": 14,
+          "text": "const code=fs.readFileSync('assets/js/sqlite-pokemon-rating-durable-optin.js','utf8');"
+        },
+        {
+          "line": 15,
+          "text": "assert.doesNotMatch(fs.readFileSync('assets/js/app.js','utf8'),/sqlite-pokemon-rating-durable-optin/);"
+        },
+        {
+          "line": 31,
+          "text": "  const req=indexedDB.open('g14-rate4-disposable-primary',1);"
+        }
+      ],
+      "imports": [
+        {
+          "line": 3,
+          "text": "import assert from 'node:assert/strict';"
+        },
+        {
+          "line": 4,
+          "text": "import fs from 'node:fs';"
+        },
+        {
+          "line": 5,
+          "text": "import {webcrypto} from 'node:crypto';"
+        },
+        {
+          "line": 6,
+          "text": "import {indexedDB} from 'fake-indexeddb';"
+        },
+        {
+          "line": 7,
+          "text": "import initSqlJs from 'sql.js';"
+        },
+        {
+          "line": 8,
+          "text": "import {sha256SqliteBytes} from '../assets/js/sqlite-cross-tab-write-admission.js';"
+        },
+        {
+          "line": 9,
+          "text": "import {createSqliteVersionNeutralAtomicPairGate} from '../assets/js/sqlite-version-neutral-atomic-pair-gate.js';"
+        },
+        {
+          "line": 10,
+          "text": "import {createDisposableEvaluationEscrowStore} from '../assets/js/sqlite-evaluation-pretransaction-escrow-optin.js';"
+        },
+        {
+          "line": 11,
+          "text": "import {createPokemonRatingDurableOptIn} from '../assets/js/sqlite-pokemon-rating-durable-optin.js';"
+        },
+        {
+          "line": 12,
+          "text": "import {POKEMON_PROVISIONAL_RATING_RULE_VERSION as rule} from '../assets/js/pokemon-provisional-rating.js';"
+        }
+      ]
+    },
+    {
+      "path": "scripts/v042755334-page-status-visibility-watchdog-contract.mjs",
+      "sha": "0c9f7dd3302ca485ee19158ab8e8085d23331835",
+      "prior_sha": "0c9f7dd3302ca485ee19158ab8e8085d23331835",
+      "chars": 30050,
+      "bytes": 30050,
+      "verified": true,
+      "scan_kind": "FIRST_SCAN",
+      "exact_canonical_mentions": [],
+      "possible_indirect_readers": [
+        {
+          "line": 5,
+          "text": "const read=path=>fs.readFileSync(path,'utf8');"
+        },
+        {
+          "line": 301,
+          "text": "if(['v0.4.27.55.3.3.5','v0.4.27.55.3.3.6','v0.4.27.55.3.3.7','v0.4.27.55.3.3.8','v0.4.27.55.3.3.9','v0.4.27.55.3.3.10','v0.4.27.55.3.3.11','v0.4.27.55.3.3.12','v0.4.27.55.3.3.13','v0.4.27.55.3.3.14'].includes(appVersion))await import('./g121a-authority-closure-contract.mjs');"
+        }
+      ],
+      "imports": [
+        {
+          "line": 1,
+          "text": "import assert from 'node:assert/strict';"
+        },
+        {
+          "line": 2,
+          "text": "import fs from 'node:fs';"
+        },
+        {
+          "line": 3,
+          "text": "import {CANDY_FAMILY_STORAGE_MIGRATION_VERSION} from '../assets/js/candy-family-storage-authority.js';"
+        }
+      ]
+    },
+    {
+      "path": "scripts/g295-current-watchdog-lifecycle-vm-contract.mjs",
+      "sha": "944b553742c4045020c6c2c84af8a5449f57d414",
+      "prior_sha": "944b553742c4045020c6c2c84af8a5449f57d414",
+      "chars": 25624,
+      "bytes": 25624,
+      "verified": true,
+      "scan_kind": "FIRST_SCAN",
+      "exact_canonical_mentions": [],
+      "possible_indirect_readers": [
+        {
+          "line": 7,
+          "text": "const raw=fs.readFileSync('assets/js/v0394-startup-watchdog.js','utf8');"
+        },
+        {
+          "line": 37,
+          "text": "ctx.globalThis=ctx;"
+        }
+      ],
+      "imports": [
+        {
+          "line": 1,
+          "text": "import assert from 'node:assert/strict';"
+        },
+        {
+          "line": 2,
+          "text": "import fs from 'node:fs';"
+        },
+        {
+          "line": 3,
+          "text": "import vm from 'node:vm';"
+        }
+      ]
+    }
+  ],
+  "previous_scanned": 111,
+  "scanned_total": 114,
+  "unscanned_count": 227,
+  "limitations": "Static literal and potential indirect references only; transitive/external readers and candidate compatibility NOT_VERIFIED; runtime NOT_RUN."
+}
