@@ -1,0 +1,189 @@
+{
+  "schema": "pokemon-sleep-gov02-reader-dependency-followup/v1",
+  "status": "NON_AUTHORITATIVE_PARTIAL",
+  "ref": "4828dbffa278be62c59fc140bfbf2993e57262fe",
+  "governance_parent": "0b43abd5158dfe1b20891bdd3465ffd7625f0c98",
+  "source_scan_blob": "44933cda28bb40a58a3c776729ed4cf61f29bf76",
+  "reader": {
+    "path": "scripts/v042755334-page-status-visibility-watchdog-contract.mjs",
+    "sha": "0c9f7dd3302ca485ee19158ab8e8085d23331835",
+    "wrapper_line": 5,
+    "wrapper": "const read=path=>fs.readFileSync(path,'utf8');",
+    "literal_call_lines": [
+      6,
+      7,
+      8
+    ],
+    "nonliteral_calls_observed": 0,
+    "method": "Enumerated direct read() calls matching pinned reader; three literal targets found and verified against product tree. Not a general JavaScript AST/alias or complete dynamic dependency analysis."
+  },
+  "results": [
+    {
+      "reader_call_line": 6,
+      "path": "assets/js/version-authority.js",
+      "sha": "d749a1154df95b8eb65a4d74d9d8d2ba4fff4089",
+      "bytes": 25728,
+      "verified": true,
+      "exact_canonical_mentions": [],
+      "potential_indirect_readers": [
+        {
+          "line": 14,
+          "text": "})(globalThis);"
+        }
+      ],
+      "imports": []
+    },
+    {
+      "reader_call_line": 7,
+      "path": "assets/js/bootstrap.js",
+      "sha": "b069ee3f6a3813c48f6366eaead90f48f191b56e",
+      "bytes": 20236,
+      "verified": true,
+      "exact_canonical_mentions": [],
+      "potential_indirect_readers": [
+        {
+          "line": 67,
+          "text": "const authority=globalThis.PokemonSleepVersionAuthority;"
+        },
+        {
+          "line": 72,
+          "text": "const pageProgress=(page,state,message,details={})=>globalThis.dispatchEvent?.(new CustomEvent('pokemon-sleep:page-hydration-progress',{detail:{page,state,message,...details}}));"
+        },
+        {
+          "line": 76,
+          "text": "globalThis.PokemonSleepRuntimeVersion=authority;"
+        },
+        {
+          "line": 141,
+          "text": "      globalThis.location.reload();"
+        },
+        {
+          "line": 188,
+          "text": "  const promise=import(`./${file}`).then(value=>{"
+        },
+        {
+          "line": 198,
+          "text": "    await (globalThis.PokemonSleepPageHydrationAuthorityV042755331||globalThis.PokemonSleepPageHydrationAuthorityV04275533)?.hydrateView?.(page);"
+        },
+        {
+          "line": 211,
+          "text": "    const hydration=await (globalThis.PokemonSleepPageHydrationAuthorityV042755331||globalThis.PokemonSleepPageHydrationAuthorityV04275533)?.hydrateView?.(page);"
+        },
+        {
+          "line": 255,
+          "text": "  const pageAuthority=globalThis.PokemonSleepPageHydrationAuthorityV042755331||globalThis.PokemonSleepPageHydrationAuthorityV04275533;"
+        },
+        {
+          "line": 261,
+          "text": "  if(globalThis.OcrOverlayUpdateCenterBootstrap||!document.querySelector('#ocrThumbnailOverlaySlot'))return;const started=performance.now();"
+        },
+        {
+          "line": 262,
+          "text": "  try{const {bootstrapOcrOverlayUpdateCenter}=await importFeatureModule('data1d1-ocr-overlay-update-center-bootstrap.js');const instance=await bootstrapOcrOverlayUpdateCenter({timeoutMs:2000});globalThis.OcrOverlayUpdateCenterBootstrap=instance;debugTrace.record('ocr_thumbnail','ocr_thumbnail_overlay_bootstrap_deferred',{status:'completed',details:{elapsed_ms:Math.round(performance.now()-started),page_aware:true}});}"
+        },
+        {
+          "line": 278,
+          "text": "  globalThis.addEventListener('pokemon-sleep:identity-import-files-selected',()=>{void startOcrOverlayForUpdates();});bindStaticHistoryExport();"
+        },
+        {
+          "line": 280,
+          "text": "  globalThis.PokemonSleepPageFeatureLoaderV042755331=api;"
+        },
+        {
+          "line": 281,
+          "text": "  globalThis.PokemonSleepPageFeatureLoaderV04275533=api;"
+        },
+        {
+          "line": 282,
+          "text": "  globalThis.PokemonSleepPageFeatureLoaderV04275532=api;"
+        },
+        {
+          "line": 283,
+          "text": "  debugTrace.record('bootstrap','page_feature_loader_ready',{status:'completed',details:{global_deferred_sweep:false,page_groups:Object.keys(pageModuleGroups),single_flight:true,yield_between_modules:true,backup_navigation_only:true,single_owner_render:true,navigation_is_data_mutation:false,canonical_esm_identity:true}});"
+        },
+        {
+          "line": 288,
+          "text": "  try{const handoff=await enforceLiveVersionHandoff();if(handoff?.reloading)return;for(const file of criticalProbes){activeModule=file;await import(`./${file}?v=${encodeURIComponent(VERSION)}`);}activeModule='app.js';await import(`./app.js?v=${encodeURIComponent(VERSION)}`);enforceVersionAuthority();bindPageAwareFeatureLoading();debugTrace.end(operationId,'completed',{entry_modules_loaded:true,critical_path_reduced:true,global_deferred_sweep:false,page_aware_feature_loading:true,page_hydration_authority:true,static_app_shell:true,version_authority:authority,version_downgrade_guard:true,version_handoff:handoff});debugTrace.record('bootstrap','modules_ready',{status:'completed',details:{...authority,business_ready:false,app_ready_authority:false,page_aware_feature_loading:true,page_hydration_authority:true}});}catch(error){showFailure('entry_modules',error);debugTrace.captureModuleImportFailureProvenance(new URL(`./${activeModule}?v=${encodeURIComponent(VERSION)}`,import.meta.url).href);debugTrace.fail(operationId,error,{phase:'entry_modules'});}"
+        }
+      ],
+      "imports": [
+        {
+          "line": 1,
+          "text": "import {debugTrace} from './debug-trace-manager.js';"
+        },
+        {
+          "line": 2,
+          "text": "import './version-authority.js';"
+        },
+        {
+          "line": 3,
+          "text": "import {enforceLiveVersionHandoff} from './v0394-startup-watchdog.js';"
+        },
+        {
+          "line": 4,
+          "text": "import './data-consistency-multicapture.js';"
+        }
+      ]
+    },
+    {
+      "reader_call_line": 8,
+      "path": "assets/js/v0394-startup-watchdog.js",
+      "sha": "bc2a1342ff71437094718730c4f4c4ce2f31b037",
+      "bytes": 20335,
+      "verified": true,
+      "exact_canonical_mentions": [],
+      "potential_indirect_readers": [
+        {
+          "line": 7,
+          "text": "const authority=globalThis.PokemonSleepVersionAuthority;"
+        },
+        {
+          "line": 59,
+          "text": "      globalThis.location.reload();"
+        },
+        {
+          "line": 277,
+          "text": "  const native=globalThis[name];"
+        },
+        {
+          "line": 280,
+          "text": "    try{return Reflect.apply(native,globalThis,args);}"
+        },
+        {
+          "line": 283,
+          "text": "  try{globalThis[name]=guarded;}catch{"
+        }
+      ],
+      "imports": [
+        {
+          "line": 1,
+          "text": "import './version-authority.js';"
+        },
+        {
+          "line": 2,
+          "text": "import './confirmation-first-render-authority-v042732.js';"
+        },
+        {
+          "line": 3,
+          "text": "import './per-image-runtime-context-v042733.js';"
+        },
+        {
+          "line": 4,
+          "text": "import './revision-bound-target-context-v042734.js';"
+        },
+        {
+          "line": 5,
+          "text": "import {debugTrace} from './debug-trace-manager.js';"
+        }
+      ]
+    }
+  ],
+  "observed_remaining_dynamic_import": {
+    "path": "assets/js/bootstrap.js",
+    "line": 188,
+    "reason": "import(`./${file}`) requires caller/dataflow resolution, not closed here"
+  },
+  "inventory_count_effect": 0,
+  "scanned_total": 114,
+  "limitations": "Three explicit wrapper targets verified for literal canonical names; further imports, conditionally imported g121a, dynamic imports and external consumers remain NOT_VERIFIED. Runtime NOT_RUN. Not a new formal authority."
+}
