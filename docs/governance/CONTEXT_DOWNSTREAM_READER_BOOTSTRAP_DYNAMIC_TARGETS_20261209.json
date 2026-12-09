@@ -1,0 +1,295 @@
+{
+  "schema": "pokemon-sleep-gov02-dynamic-import-target-map/v1",
+  "status": "NON_AUTHORITATIVE_PARTIAL",
+  "ref": "4828dbffa278be62c59fc140bfbf2993e57262fe",
+  "governance_parent": "3ae8f4d09bde654f1d0a6bc9c1420c84f3cb6a36",
+  "source": {
+    "path": "assets/js/bootstrap.js",
+    "sha": "b069ee3f6a3813c48f6366eaead90f48f191b56e",
+    "bytes": 20236
+  },
+  "prior_followup_blob": "4e2ea929b769cc6963eb3a73c7672f355e0062e2",
+  "method": "Exact pinned source-shape and literal-list extraction; reject unresolved groups, changed call sites and missing tree entries. This is not a general parser, runtime proof or transitive content scan.",
+  "groups": [
+    {
+      "page": "updates",
+      "files": [
+        "ai-project-pool-settings.js",
+        "update-center-ui-guard.js",
+        "update-center-live-debug.js",
+        "identity-convergence.js",
+        "identity-confirmation-entry.js",
+        "identity-import-wizard-entry.js",
+        "unified-import-analysis-workbench.js",
+        "ocr-runtime-monitor.js",
+        "data1d1-ocr-thumbnail-region-confidence.js",
+        "data1d1-ocr-overlay-preview-event-wiring.js",
+        "data1d1-ocr-overlay-update-center-bootstrap.js"
+      ]
+    },
+    {
+      "page": "backup",
+      "files": []
+    },
+    {
+      "page": "knowledge",
+      "files": [
+        "shared-knowledge-ui.js"
+      ]
+    },
+    {
+      "page": "guide",
+      "files": [
+        "ai-project-pool-settings.js"
+      ]
+    },
+    {
+      "page": "warroom",
+      "files": [
+        "g121d-evolution-recommendation-ui.js",
+        "g121d-warroom-recommendation-binding.js"
+      ]
+    }
+  ],
+  "direct": [
+    {
+      "line": 241,
+      "file": "storage.js"
+    },
+    {
+      "line": 241,
+      "file": "time-utils.js"
+    },
+    {
+      "line": 262,
+      "file": "data1d1-ocr-overlay-update-center-bootstrap.js"
+    },
+    {
+      "line": 267,
+      "file": "review-reference-history-ux-v042745.js"
+    }
+  ],
+  "startup": [
+    "runtime-version.js",
+    "v0382-release-authority.js",
+    "ingredient-probability-first-party-observation-ui.js",
+    "page-hydration-authority-v04275533.js",
+    "app.js"
+  ],
+  "targets": [
+    {
+      "path": "assets/js/ai-project-pool-settings.js",
+      "sha": "d89003ff34199a12b38645bd5f2f77dc23444976",
+      "bytes": 13272,
+      "scope": [
+        "page_canonical_esm"
+      ]
+    },
+    {
+      "path": "assets/js/update-center-ui-guard.js",
+      "sha": "2450943326fa34c433b8ad15eb9ea9d8c65fbde0",
+      "bytes": 871,
+      "scope": [
+        "page_canonical_esm"
+      ]
+    },
+    {
+      "path": "assets/js/update-center-live-debug.js",
+      "sha": "e0b7d6fe2c9ef26391f81c4d86dd795e647498d6",
+      "bytes": 9227,
+      "scope": [
+        "page_canonical_esm"
+      ]
+    },
+    {
+      "path": "assets/js/identity-convergence.js",
+      "sha": "d660dea2c901c4a94445b8730b40738cd0a78e9e",
+      "bytes": 4738,
+      "scope": [
+        "page_canonical_esm"
+      ]
+    },
+    {
+      "path": "assets/js/identity-confirmation-entry.js",
+      "sha": "6b58f390b9974fe4633e909818cc5adaddbbc8c4",
+      "bytes": 2590,
+      "scope": [
+        "page_canonical_esm"
+      ]
+    },
+    {
+      "path": "assets/js/identity-import-wizard-entry.js",
+      "sha": "fc6d0e2a254465f004654a39af5a8f1fe70a7cfa",
+      "bytes": 20525,
+      "scope": [
+        "page_canonical_esm"
+      ]
+    },
+    {
+      "path": "assets/js/unified-import-analysis-workbench.js",
+      "sha": "6ec815a66bfe4b954a8cc7c5ef4cae0df26ff439",
+      "bytes": 22604,
+      "scope": [
+        "page_canonical_esm"
+      ]
+    },
+    {
+      "path": "assets/js/ocr-runtime-monitor.js",
+      "sha": "0ef77733b08c4ed81d740b3939d11da45a5bd4ee",
+      "bytes": 5087,
+      "scope": [
+        "page_canonical_esm"
+      ]
+    },
+    {
+      "path": "assets/js/data1d1-ocr-thumbnail-region-confidence.js",
+      "sha": "fd8d72d8c0b3cae03ae61f75275171afca5ea0e0",
+      "bytes": 2957,
+      "scope": [
+        "page_canonical_esm"
+      ]
+    },
+    {
+      "path": "assets/js/data1d1-ocr-overlay-preview-event-wiring.js",
+      "sha": "c2ffccb13a428fbf9e415171883676714458057e",
+      "bytes": 5036,
+      "scope": [
+        "page_canonical_esm"
+      ]
+    },
+    {
+      "path": "assets/js/data1d1-ocr-overlay-update-center-bootstrap.js",
+      "sha": "e22a0b271d89252da8a5b13d9ae6125a64747154",
+      "bytes": 2607,
+      "scope": [
+        "page_canonical_esm"
+      ]
+    },
+    {
+      "path": "assets/js/shared-knowledge-ui.js",
+      "sha": "c07a4124512e5f0dfa2db7a34bb7f134b68ea0d2",
+      "bytes": 8769,
+      "scope": [
+        "page_canonical_esm"
+      ]
+    },
+    {
+      "path": "assets/js/g121d-evolution-recommendation-ui.js",
+      "sha": "c8c2ed9f1d858f8aceb4c83b7b582a92400f29c7",
+      "bytes": 11866,
+      "scope": [
+        "page_canonical_esm"
+      ]
+    },
+    {
+      "path": "assets/js/g121d-warroom-recommendation-binding.js",
+      "sha": "58cb308388fa813f8bbdbcd7ef28703e544dd279",
+      "bytes": 2452,
+      "scope": [
+        "page_canonical_esm"
+      ]
+    },
+    {
+      "path": "assets/js/storage.js",
+      "sha": "abbc88acd21f0f9cd7f72497a3ebc8a0cf83eebc",
+      "bytes": 27737,
+      "scope": [
+        "page_canonical_esm"
+      ]
+    },
+    {
+      "path": "assets/js/time-utils.js",
+      "sha": "67d0cdfbc55f8d072fdc5e8a9a6616cdc5f4e69e",
+      "bytes": 767,
+      "scope": [
+        "page_canonical_esm"
+      ]
+    },
+    {
+      "path": "assets/js/review-reference-history-ux-v042745.js",
+      "sha": "f8266897f2c6eb565c88176147ef7c42eed89c44",
+      "bytes": 18476,
+      "scope": [
+        "page_canonical_esm"
+      ]
+    },
+    {
+      "path": "assets/js/runtime-version.js",
+      "sha": "acf63024568dddba3615f81e7129a5e8b5ec1837",
+      "bytes": 13498,
+      "scope": [
+        "startup_version_query"
+      ]
+    },
+    {
+      "path": "assets/js/v0382-release-authority.js",
+      "sha": "af07f6b60b0f39496bf127c84e58e2fefca9f883",
+      "bytes": 11672,
+      "scope": [
+        "startup_version_query"
+      ]
+    },
+    {
+      "path": "assets/js/ingredient-probability-first-party-observation-ui.js",
+      "sha": "4900e93c9411f9d5d619811111967d102e786510",
+      "bytes": 24652,
+      "scope": [
+        "startup_version_query"
+      ]
+    },
+    {
+      "path": "assets/js/page-hydration-authority-v04275533.js",
+      "sha": "a32fe1bbe369c762a304d256a90d085d8f1eac8c",
+      "bytes": 20629,
+      "scope": [
+        "startup_version_query"
+      ]
+    },
+    {
+      "path": "assets/js/app.js",
+      "sha": "ea32e95c6d9fd12ab7caf5a3cc406d0d3d0a4bd0",
+      "bytes": 20064,
+      "scope": [
+        "startup_version_query"
+      ]
+    }
+  ],
+  "counts": {
+    "page": 17,
+    "startup": 5,
+    "unique": 22
+  },
+  "dynamic_sites": [
+    {
+      "line": 188,
+      "text": "  const promise=import(`./${file}`).then(value=>{"
+    },
+    {
+      "line": 288,
+      "text": "  try{const handoff=await enforceLiveVersionHandoff();if(handoff?.reloading)return;for(const file of criticalProbes){activeModule=file;await import(`./${file}?v=${encodeURIComponent(VERSION)}`);}activeModule='app.js';await import(`./app.js?v=${encodeURIComponent(VERSION)}`);enforceVersionAuthority();bindPageAwareFeatureLoading();debugTrace.end(operationId,'completed',{entry_modules_loaded:true,critical_path_reduced:true,global_deferred_sweep:false,page_aware_feature_loading:true,page_hydration_authority:true,static_app_shell:true,version_authority:authority,version_downgrade_guard:true,version_handoff:handoff});debugTrace.record('bootstrap','modules_ready',{status:'completed',details:{...authority,business_ready:false,app_ready_authority:false,page_aware_feature_loading:true,page_hydration_authority:true}});}catch(error){showFailure('entry_modules',error);debugTrace.captureModuleImportFailureProvenance(new URL(`./${activeModule}?v=${encodeURIComponent(VERSION)}`,import.meta.url).href);debugTrace.fail(operationId,error,{phase:'entry_modules'});}"
+    }
+  ],
+  "validation": {
+    "positive": "PASS",
+    "negative": [
+      {
+        "name": "missing target",
+        "result": "PASS_REJECT",
+        "error": "missing assets/js/storage.js"
+      },
+      {
+        "name": "nonliteral group",
+        "result": "PASS_REJECT",
+        "error": "nonliteral list"
+      },
+      {
+        "name": "new dynamic caller",
+        "result": "PASS_REJECT",
+        "error": "caller drift"
+      }
+    ]
+  },
+  "inventory_count_effect": 0,
+  "scanned_total": 117,
+  "limitations": "Direct target path/SHA/size mapped; target contents and deeper dependencies not certified by this artifact; query-bearing startup URLs distinguished from canonical page imports. Runtime NOT_RUN."
+}
