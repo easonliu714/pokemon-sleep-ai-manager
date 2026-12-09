@@ -1,0 +1,171 @@
+{
+  "schema": "pokemon-sleep-gov02-downstream-reader-scan/v1",
+  "status": "NON_AUTHORITATIVE_PARTIAL",
+  "ref": "4828dbffa278be62c59fc140bfbf2993e57262fe",
+  "inventory_blob": "29f41a8eff5800f977fa9658d577411ed79d0264",
+  "prior_scan_blob": "b5d6551150af20b68d2c0c7d283d4d50fd971784",
+  "governance_parent": "f97c8bfca85d36746e73f3be0e4fe4f45e404dca",
+  "scope": "Queue-20261208-03 Batch14 OWNER_DIRECT; three unique source paths previously verified absent from completed batches.",
+  "inventory_delta": {
+    "added": [],
+    "updated": [],
+    "previous_total": 341,
+    "candidate_total": 341
+  },
+  "results": [
+    {
+      "path": "scripts/g14-rate-current-future-user-guide-contract.mjs",
+      "sha": "76a4d01ff4d5aaf4b53fbc670a91cf7fa99066e8",
+      "prior_sha": "76a4d01ff4d5aaf4b53fbc670a91cf7fa99066e8",
+      "chars": 25280,
+      "bytes": 25926,
+      "verified": true,
+      "scan_kind": "FIRST_SCAN",
+      "exact_canonical_mentions": [],
+      "possible_indirect_readers": [
+        {
+          "line": 74,
+          "text": "const index=fs.readFileSync('index.html','utf8');"
+        },
+        {
+          "line": 78,
+          "text": "const app=fs.readFileSync('assets/js/app.js','utf8');"
+        },
+        {
+          "line": 279,
+          "text": "const detailSource=fs.readFileSync('assets/js/pokemon-detail.js','utf8');"
+        },
+        {
+          "line": 280,
+          "text": "const manualSource=fs.readFileSync('assets/js/manual-editor.js','utf8');"
+        }
+      ],
+      "imports": [
+        {
+          "line": 1,
+          "text": "import assert from 'node:assert/strict';"
+        },
+        {
+          "line": 2,
+          "text": "import fs from 'node:fs';"
+        },
+        {
+          "line": 3,
+          "text": "import {"
+        },
+        {
+          "line": 9,
+          "text": "import {"
+        },
+        {
+          "line": 13,
+          "text": "import {renderPokemonRatingGuideHtml} from '../assets/js/pokemon-rating-guide.js';"
+        },
+        {
+          "line": 14,
+          "text": "import {projectPokemonRatingChange,renderPokemonRatingChangeAdvice} from '../assets/js/pokemon-rating-reactive-advice.js';"
+        }
+      ]
+    },
+    {
+      "path": "scripts/g14-rate5-full-source-refresh-contract.mjs",
+      "sha": "a5a50768fcf5f0339eacea97dc56a2787589ddd7",
+      "prior_sha": "a5a50768fcf5f0339eacea97dc56a2787589ddd7",
+      "chars": 5150,
+      "bytes": 5178,
+      "verified": true,
+      "scan_kind": "FIRST_SCAN",
+      "exact_canonical_mentions": [],
+      "possible_indirect_readers": [
+        {
+          "line": 82,
+          "text": "const code=fs.readFileSync('assets/js/pokemon-rating-refresh-authority.js','utf8');"
+        },
+        {
+          "line": 83,
+          "text": "const app=fs.readFileSync('assets/js/app.js','utf8');"
+        }
+      ],
+      "imports": [
+        {
+          "line": 1,
+          "text": "import assert from 'node:assert/strict';"
+        },
+        {
+          "line": 2,
+          "text": "import fs from 'node:fs';"
+        },
+        {
+          "line": 3,
+          "text": "import {POKEMON_PROVISIONAL_RATING_RULE_VERSION as rule} from '../assets/js/pokemon-provisional-rating.js';"
+        },
+        {
+          "line": 4,
+          "text": "import {capturePokemonRatingRefreshAuthority as capture,"
+        }
+      ]
+    },
+    {
+      "path": "scripts/g14-rate-readonly-selection-chromium-ui.mjs",
+      "sha": "c4124ea40bbaf101da99e0f1788ae46eed5f6081",
+      "prior_sha": "c4124ea40bbaf101da99e0f1788ae46eed5f6081",
+      "chars": 11398,
+      "bytes": 11573,
+      "verified": true,
+      "scan_kind": "FIRST_SCAN",
+      "exact_canonical_mentions": [],
+      "possible_indirect_readers": [
+        {
+          "line": 8,
+          "text": "  const name=decodeURIComponent(new URL(req.url,'http://127.0.0.1').pathname);"
+        },
+        {
+          "line": 13,
+          "text": "  try{res.writeHead(200,{'Content-Type':'text/javascript'});res.end(fs.readFileSync(file));}"
+        },
+        {
+          "line": 27,
+          "text": "    const mod=await import('/assets/js/pokemon-roster-rating-preview.js');"
+        },
+        {
+          "line": 92,
+          "text": "    const {buildPokemonScreenshotRatingPreview:preview}=await import('/assets/js/pokemon-provisional-review-preview.js');"
+        },
+        {
+          "line": 155,
+          "text": "      reviewPokemonRatingRefreshAuthority:review}=await import('/assets/js/pokemon-rating-refresh-authority.js');"
+        },
+        {
+          "line": 156,
+          "text": "    const {POKEMON_PROVISIONAL_RATING_RULE_VERSION:rule}=await import('/assets/js/pokemon-provisional-rating.js');"
+        }
+      ],
+      "imports": [
+        {
+          "line": 1,
+          "text": "import assert from 'node:assert/strict';"
+        },
+        {
+          "line": 2,
+          "text": "import fs from 'node:fs';"
+        },
+        {
+          "line": 3,
+          "text": "import http from 'node:http';"
+        },
+        {
+          "line": 4,
+          "text": "import path from 'node:path';"
+        },
+        {
+          "line": 5,
+          "text": "import {chromium} from 'playwright';"
+        }
+      ]
+    }
+  ],
+  "previous_scanned": 108,
+  "scanned_total": 111,
+  "unscanned_count": 230,
+  "limitations": "Static literal and potential indirect references only; transitive/external readers and candidate compatibility NOT_VERIFIED; runtime NOT_RUN."
+}
