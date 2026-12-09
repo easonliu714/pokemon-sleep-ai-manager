@@ -1,0 +1,151 @@
+{
+  "schema": "pokemon-sleep-gov02-downstream-reader-scan/v1",
+  "status": "NON_AUTHORITATIVE_PARTIAL",
+  "ref": "4828dbffa278be62c59fc140bfbf2993e57262fe",
+  "inventory_blob": "29f41a8eff5800f977fa9658d577411ed79d0264",
+  "prior_scan_blob": "44933cda28bb40a58a3c776729ed4cf61f29bf76",
+  "governance_parent": "9c1e483f36390b59d307726d0528a335f47849e4",
+  "scope": "QUEUE-20261209-05 Batch16 OWNER_DIRECT; three unique pinned paths previously verified absent from completed batches.",
+  "inventory_delta": {
+    "added": [],
+    "updated": [],
+    "previous_total": 341,
+    "candidate_total": 341
+  },
+  "results": [
+    {
+      "path": "scripts/g295-current-watchdog-chromium-dialog-contract.mjs",
+      "sha": "d4879b60fba73adc70e131986b37fcf40895130b",
+      "prior_sha": "d4879b60fba73adc70e131986b37fcf40895130b",
+      "chars": 27858,
+      "bytes": 27858,
+      "verified": true,
+      "scan_kind": "FIRST_SCAN",
+      "exact_canonical_mentions": [],
+      "possible_indirect_readers": [
+        {
+          "line": 2,
+          "text": "import {readFileSync} from 'node:fs';"
+        },
+        {
+          "line": 8,
+          "text": "const raw=readFileSync(new URL('../assets/js/v0394-startup-watchdog.js',import.meta.url),'utf8');"
+        }
+      ],
+      "imports": [
+        {
+          "line": 1,
+          "text": "import assert from 'node:assert/strict';"
+        },
+        {
+          "line": 2,
+          "text": "import {readFileSync} from 'node:fs';"
+        },
+        {
+          "line": 3,
+          "text": "import {chromium} from 'playwright';"
+        }
+      ]
+    },
+    {
+      "path": "scripts/v042755333-candy-master-progressive-render-contract.mjs",
+      "sha": "9990dca2bcaef1c73b66d976872df2d2b119af8e",
+      "prior_sha": "9990dca2bcaef1c73b66d976872df2d2b119af8e",
+      "chars": 30213,
+      "bytes": 30249,
+      "verified": true,
+      "scan_kind": "FIRST_SCAN",
+      "exact_canonical_mentions": [],
+      "possible_indirect_readers": [
+        {
+          "line": 5,
+          "text": "const read=path=>fs.readFileSync(path,'utf8');"
+        },
+        {
+          "line": 323,
+          "text": "if(['v0.4.27.55.3.3.4','v0.4.27.55.3.3.5','v0.4.27.55.3.3.6','v0.4.27.55.3.3.7','v0.4.27.55.3.3.8','v0.4.27.55.3.3.9','v0.4.27.55.3.3.10','v0.4.27.55.3.3.11','v0.4.27.55.3.3.12','v0.4.27.55.3.3.13','v0.4.27.55.3.3.14'].includes(appVersion))await import('./v042755334-page-status-visibility-watchdog-contract.mjs');"
+        }
+      ],
+      "imports": [
+        {
+          "line": 1,
+          "text": "import assert from 'node:assert/strict';"
+        },
+        {
+          "line": 2,
+          "text": "import fs from 'node:fs';"
+        },
+        {
+          "line": 3,
+          "text": "import {CANDY_FAMILY_STORAGE_MIGRATION_VERSION} from '../assets/js/candy-family-storage-authority.js';"
+        }
+      ]
+    },
+    {
+      "path": "scripts/v04275532-page-aware-static-shell-contract.mjs",
+      "sha": "b1753c48cbd2bb51775e7a08ee5aebc4697d8f0c",
+      "prior_sha": "b1753c48cbd2bb51775e7a08ee5aebc4697d8f0c",
+      "chars": 6658,
+      "bytes": 6688,
+      "verified": true,
+      "scan_kind": "FIRST_SCAN",
+      "exact_canonical_mentions": [],
+      "possible_indirect_readers": [
+        {
+          "line": 5,
+          "text": "const read=path=>fs.readFileSync(path,'utf8');"
+        },
+        {
+          "line": 15,
+          "text": "// 1) No post-App-Ready global deferred sweep. Page groups are explicit, memoized,"
+        },
+        {
+          "line": 17,
+          "text": "assert.ok(!bootstrap.includes('const deferredProbes='),'global deferredProbes sweep must be removed');"
+        },
+        {
+          "line": 24,
+          "text": "assert.ok(/await yieldToBrowser\\(\\);\\s*await importFeatureModule\\(file\\)/.test(bootstrap)||/if\\(files\\.length\\)await yieldToBrowser\\(\\);\\s*for\\(const file of files\\)\\{await importFeatureModule\\(file\\);\\}/.test(bootstrap),'page-aware successor must yield before feature materialization without restoring the global module sweep');"
+        },
+        {
+          "line": 25,
+          "text": "assert.match(bootstrap,/global_deferred_sweep:false/);"
+        },
+        {
+          "line": 69,
+          "text": "assert.ok(!/\\sopen(?:\\s|=|>)/.test(detailsOpenTag),'import history must be closed by default');"
+        },
+        {
+          "line": 78,
+          "text": "assert.ok(v553.includes('global_data_changed_dispatched:false'));"
+        },
+        {
+          "line": 89,
+          "text": "  global_deferred_sweep:false,"
+        },
+        {
+          "line": 103,
+          "text": "await import('./v04275533-page-hydration-authority-contract.mjs');"
+        }
+      ],
+      "imports": [
+        {
+          "line": 1,
+          "text": "import assert from 'node:assert/strict';"
+        },
+        {
+          "line": 2,
+          "text": "import fs from 'node:fs';"
+        },
+        {
+          "line": 3,
+          "text": "import {CANDY_FAMILY_STORAGE_MIGRATION_VERSION} from '../assets/js/candy-family-storage-authority.js';"
+        }
+      ]
+    }
+  ],
+  "previous_scanned": 114,
+  "scanned_total": 117,
+  "unscanned_count": 224,
+  "limitations": "Static literal and potential indirect references only; transitive/external readers and candidate compatibility NOT_VERIFIED; runtime NOT_RUN."
+}
