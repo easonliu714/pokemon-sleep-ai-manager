@@ -1,0 +1,260 @@
+{
+  "schema": "pokemon-sleep-gov02-gate-semantic-mapping-candidate/v1",
+  "status": "NON_AUTHORITATIVE_PARTIAL",
+  "ref": "ecc8236c2e9eb09a2283c4650749b287c35cd946",
+  "product_candidate_ref": "4828dbffa278be62c59fc140bfbf2993e57262fe",
+  "governance_parent": "9545b95074e93a154afc098c9fe85b773c531021",
+  "base_mapping_blob": "00ade6d588d0b31d5fd47f5df72dc25c0ac0f0bb",
+  "base_closure_blob": "3eed457b1af62880695f8ea4fc67e297fd5cb994",
+  "gate": "G6.1",
+  "title": "Ingredient Gap Planner",
+  "issue": 5,
+  "github_issue_state": "closed",
+  "issue_closed_at": "2026-09-30T13:34:07Z",
+  "closure_comment": {
+    "id": 5912373818,
+    "url": "https://github.com/easonliu714/pokemon-sleep-ai-manager/issues/5#issuecomment-5912373818",
+    "scope": "Deterministic gap/readiness, projection/local adapter, War Room, regression; rarity/portfolio rescope to G7; parent G6 remains open."
+  },
+  "formal_gate_status": "CLOSED_BOUNDED_SCOPE",
+  "owner_device_raw": "NOT_RETRIEVED",
+  "owner_formal_record": "Roadmap line 2823 labels accepted closed Owner scope; no new independent raw device verification",
+  "parent": "G6",
+  "parent_issue": 16,
+  "parent_status": "OPEN",
+  "start_dependencies": [
+    "G5.1",
+    "G5.4"
+  ],
+  "dependency_basis": "Issue #5 lists #1/#4/#16; #16 is parent membership, not a prerequisite closure. #1/#4 issue state closed, independent full gate mapping remains separate.",
+  "closure_dependencies": [],
+  "parent_closure_dependencies": [
+    "G6.1",
+    "G6.2",
+    "G6 overall Owner acceptance"
+  ],
+  "sibling": {
+    "gate": "G6.2",
+    "issue": 6,
+    "status": "OPEN_OWNER_HOLD"
+  },
+  "responsibility": "Existing accepted scope, regression-only repair if reproducible; no current implementation rerun",
+  "never_rerun": "ACCEPTED_SCOPE_ONLY_ABSENT_REPRODUCIBLE_REGRESSION",
+  "hold": [
+    "G6 parent closure",
+    "G6.2 no-waste Owner",
+    "weekly planner outside scope",
+    "raw historical Owner/CI evidence not independently retrieved"
+  ],
+  "dod": [
+    {
+      "id": "D1",
+      "scope": "deterministic gap",
+      "evidence": "engine and regression anchors; formal closure"
+    },
+    {
+      "id": "D2",
+      "scope": "canonical player unlock status",
+      "evidence": "projection and local adapter, closure comment; no new runtime check"
+    },
+    {
+      "id": "D3",
+      "scope": "Public Master not modified by personal state",
+      "evidence": "Issue and architecture authority contract; no new runtime check"
+    },
+    {
+      "id": "D4",
+      "scope": "inventory change immediate recomputation",
+      "evidence": "Issue acceptance and formal bounded closure; exact native UI trace not retrieved"
+    }
+  ],
+  "ui_api_db": {
+    "ui": "warroomPanel; architecture 3158",
+    "api": "classifyGap/analyzeIngredientGaps/sortGapResults; projectRecipeStrategy/buildLocalRecipeStrategyProjection",
+    "db": "recipe_master, recipe_master_ingredients, ingredient_inventory; canonical player state, player-private inventory; no write authority promotion"
+  },
+  "source": [
+    {
+      "path": "assets/js/ingredient-gap-engine.js",
+      "sha": "0513fdc5b9fe110bd212f5e99fa8b82f4c0cc15c",
+      "bytes": 1852,
+      "lines": [
+        1,
+        49
+      ]
+    },
+    {
+      "path": "assets/js/recipe-strategy-projection.js",
+      "sha": "f0d48abc0863f0173ff26477b5d1035a1408c056",
+      "bytes": 22017,
+      "lines": [
+        163,
+        340
+      ]
+    },
+    {
+      "path": "assets/js/recipe-strategy-local.js",
+      "sha": "42a111d957c8c3547795cbf0677d69988a6e0ddc",
+      "bytes": 6397,
+      "lines": [
+        12,
+        76
+      ]
+    },
+    {
+      "path": "scripts/ingredient-gap-regression.mjs",
+      "sha": "143d0c9d8145a2a9ac45c8a67c3a10c1d00e5036",
+      "bytes": 1683,
+      "lines": [
+        1,
+        42
+      ],
+      "runtime": "NOT_RUN_ACCEPTED_SCOPE"
+    }
+  ],
+  "anchors": [
+    {
+      "role": "roadmap",
+      "path": "docs/Pokemon_Sleep_Roadmap_PR_Issue_Closure_Audit_20261013.md",
+      "ref": "ecc8236c2e9eb09a2283c4650749b287c35cd946",
+      "sha": "d1214dbe8d090b7dda037200b8827a2991ab9c3a",
+      "bytes": 1011533,
+      "lines": [
+        {
+          "line": 2668,
+          "text": "| P2-PARENT | [#16](https://github.com/easonliu714/pokemon-sleep-ai-manager/issues/16) | G6 Epic | G6.1 Closed，G6.2 #6 待 Owner | 先關 #6 再逐一核父 Epic DoD |"
+        },
+        {
+          "line": 2795,
+          "text": "| #6 / #16 | G6.2 feedback + ingredient gap Epic | KEEP | 不重做 G6.1 已 CLOSED；no-waste feedback Owner gate、上層產品整合未全結 |"
+        },
+        {
+          "line": 2823,
+          "text": " ├─ G5.1~5.4 Recipe identity + G6.1 deterministic gaps       [CLOSED Owner]"
+        },
+        {
+          "line": 2950,
+          "text": "│   ├── [CLOSED_GATE] G6.1 deterministic Ingredient Gap（#5 CLOSED）"
+        },
+        {
+          "line": 3023,
+          "text": "| [#16](https://github.com/easonliu714/pokemon-sleep-ai-manager/issues/16) | G6 Epic / G6.1 closed / G6.2 partial | **PARENT KEEP** | #6 依 rescope 完成，外加 G6 整體 Owner 驗收 |"
+        },
+        {
+          "line": 3086,
+          "text": "4. 凍結已 CLOSE 的 G5.1–5.4、G6.1、G7、G12.1、Candy Migration15/16、`.21/.22` owner 行為；只容許針對可再現回歸做最小修復。"
+        }
+      ]
+    },
+    {
+      "role": "architecture",
+      "path": "docs/Pokemon_Sleep_UI_API_DB_Feature_Architecture_Tree_20261013.md",
+      "ref": "ecc8236c2e9eb09a2283c4650749b287c35cd946",
+      "sha": "afa63c2861585a85681228088e1dc316350f86b7",
+      "bytes": 989957,
+      "lines": [
+        {
+          "line": 2781,
+          "text": "| 食譜 | public recipe identity / gap / feedback | recipes player / recipe_master public | G5 identity、G6.1、G7 指定 Gate CLOSED；#6/#16 no-waste feedback Owner 尚未閉 |"
+        },
+        {
+          "line": 3015,
+          "text": "C. Public Recipe／個人狀態／料理引擎 [CODE；G5/G6.1/G7 closed scopes]"
+        },
+        {
+          "line": 3018,
+          "text": "├── ingredient-gap-engine.js / recipe-unlock-preparation.js"
+        },
+        {
+          "line": 3158,
+          "text": "| 料理缺料／多餐 | `warroomPanel` | `ingredient-gap-engine`, `recipe-portfolio-contention` | public recipe + player inventory | G6.1/G7 CLOSED；週 planner 不含在此 closure |"
+        }
+      ]
+    },
+    {
+      "role": "index",
+      "path": "docs/PROJECT_GATE_ROADMAP.md",
+      "ref": "ecc8236c2e9eb09a2283c4650749b287c35cd946",
+      "sha": "e23810facf7c91c103ff4cf49e4399a6ba4efece",
+      "bytes": 943338,
+      "lines": [
+        {
+          "line": 2700,
+          "text": "- **SAFE CLOSED**: Foundation / Raw immutable / strict identity / P0-B6 Migration15 + Candy visible 24/20 explicit user count / G12.1 Migration16 / G5 Public Recipe identity / G6.1/G7 defined deterministic scope / completed .21, .22 prior Owner cases. Do not reopen or re-implement."
+        },
+        {
+          "line": 2790,
+          "text": "| **G6.1 Ingredient Gap Planner** | **CLOSED** | deterministic ingredient-gap engine, recipe strategy projection, safe reserve, pot fit, unlocked/locked classification, shortage sorting, War Room UI, regression | #5 closed; rarity/portfolio optimization belongs to G7 rather than reopening G6.1 |"
+        },
+        {
+          "line": 2792,
+          "text": "| G6 Epic | **RESCOPED ACTIVE / OWNER ACCEPTANCE HOLD** | G6.1 remains CLOSED; `.20` successor aligns unlock-first planner and ingredient parity, preserving optional G6.2 diagnostics | exact branch→PR→CI→main/Pages→no-waste real-device gate before closing #6/#16 |"
+        },
+        {
+          "line": 2858,
+          "text": "5. G5.1–G5.4 and G6.1 are completed baselines; do not reopen absent a demonstrated regression."
+        }
+      ]
+    }
+  ],
+  "candidate_crosscheck": [
+    {
+      "path": "docs/Pokemon_Sleep_Roadmap_PR_Issue_Closure_Audit_20261013.md",
+      "sha": "55702434fc48aa30ecde3d3d1616db71418b39ba",
+      "lines": [
+        2822,
+        2949,
+        2977,
+        3104,
+        3177,
+        3240
+      ]
+    },
+    {
+      "path": "docs/Pokemon_Sleep_UI_API_DB_Feature_Architecture_Tree_20261013.md",
+      "sha": "16151b7a54407efc287867c5aab317beb7882bea",
+      "lines": [
+        2935,
+        3169,
+        3312
+      ]
+    },
+    {
+      "path": "docs/PROJECT_GATE_ROADMAP.md",
+      "sha": "47684fd50b14779f6e0f262ddb8eb12c17b26ea9",
+      "lines": [
+        2854,
+        2944,
+        2946,
+        3012
+      ]
+    }
+  ],
+  "archive": "Exact immutable main/candidate path/Blob and line references; no canonical mutation",
+  "limits": "One bounded semantic mapping only; full DAG, all Gate closure and raw historic Owner evidence remain unverified; no new runtime or product CI claimed; no inventory scan increment.",
+  "validation": {
+    "positive": "PASS",
+    "negative": [
+      {
+        "name": "wrong pin",
+        "result": "PASS_REJECT",
+        "reason": "canonical pin/locator mismatch"
+      },
+      {
+        "name": "issue closed alone",
+        "result": "PASS_REJECT",
+        "reason": "canonical pin/locator mismatch"
+      },
+      {
+        "name": "raw owner promotion",
+        "result": "PASS_REJECT",
+        "reason": "raw Owner evidence cannot be promoted"
+      },
+      {
+        "name": "parent closure inflation",
+        "result": "PASS_REJECT",
+        "reason": "scope/parent dependency violation"
+      }
+    ]
+  }
+}
