@@ -1,0 +1,317 @@
+{
+  "schema": "pokemon-sleep-gov02-gate-semantic-mapping-candidate/v1",
+  "status": "NON_AUTHORITATIVE_PARTIAL",
+  "ref": "ecc8236c2e9eb09a2283c4650749b287c35cd946",
+  "product_candidate_ref": "4828dbffa278be62c59fc140bfbf2993e57262fe",
+  "governance_parent": "4e0198349a75e5326a27405a8e132883c88ee033",
+  "base_mapping_blob": "00ade6d588d0b31d5fd47f5df72dc25c0ac0f0bb",
+  "base_closure_blob": "3eed457b1af62880695f8ea4fc67e297fd5cb994",
+  "prior_semantic_blob": "0358e59cfb1ab2db6789d3ef13f50e1b60261fe5",
+  "gate": "G5.2",
+  "title": "G5.2 Update Center：Canonical Recipe State JSON 匯入",
+  "issue": 2,
+  "github_issue_state": "closed",
+  "issue_closed_at": "2026-10-05T13:55:55Z",
+  "closure_comment": {
+    "id": 5995928528,
+    "url": "https://github.com/easonliu714/pokemon-sleep-ai-manager/issues/2#issuecomment-5995928528",
+    "text": "## G5.2 closure evidence — 2026-10-05\n\nCanonical roadmap authority says to close #2 after exact-head/main/Pages closure; the unchecked issue checklist is stale status text and is not the Gate authority.\n\n- PR #467 merged with guarded expected head `ff15701c4214cee29448980ecf6f56aa6b669ae7`.\n- Merge/main exact SHA: `851997f9b3fae8466df8ee337f142becd22fb270`.\n- PR exact-head required CI: 12/12 SUCCESS, including Frontend Regression #2551 and Historical Release Regression #1207.\n- Main exact-SHA push regressions: all triggered regression workflows SUCCESS; Frontend Regression #2552 SUCCESS.\n- Historical Release Regression is `pull_request`-triggered by workflow design, so no main-push run is expected.\n- GitHub Pages #461 SUCCESS with `pages_build_version=851997f9b3fae8466df8ee337f142becd22fb270`.\n- Deployed Pages artifact exact tuple:\n  - `v0.4.27.55.3.3.18`\n  - `20261004-v0427553318-g52-recipe-state-import-hardening`\n  - `pokemon-sleep-ai-v0.4.27.55.3.3.18-v0427553318-g52-recipe-state-import-hardening`\n- G5.2 dynamic Recipe Regression preserves canonical Public Recipe Master authority, player-state-only upsert, fail-closed identity resolution, duplicate update_id rejection, audit persistence, and Dry Run / Apply parity.\n\nDecision: G5.2 repository/main/Pages closure COMPLETE. Continue #3 G5.3 focused owner recipe-screenshot closure; do not rebuild UC.IMG."
+  },
+  "formal_gate_status": "CLOSED_BOUNDED_SCOPE",
+  "owner_device_raw": "NOT_RETRIEVED",
+  "owner_formal_record": "Roadmap grouped CLOSED_OWNER; #2 closure explicitly repository/main/Pages, not new independent Android acceptance. #3 screenshot owner closure separate.",
+  "historical_evidence": {
+    "pr": 467,
+    "head": "ff15701c4214cee29448980ecf6f56aa6b669ae7",
+    "merge": "851997f9b3fae8466df8ee337f142becd22fb270",
+    "pr_merged_readback": true,
+    "exact_head_ci": {
+      "status": "12/12 SUCCESS",
+      "run_ids": [
+        37319702523,
+        37319702493,
+        37319702742,
+        37319702570,
+        37319702624,
+        37319702421,
+        37319702975,
+        37319702376,
+        37319702563,
+        37319702549,
+        37319702887,
+        37319702496
+      ]
+    },
+    "main_ci": {
+      "recorded": "SUCCESS in closure comment",
+      "fresh_query": "EMPTY_RESULT_NOT_INDEPENDENTLY_VERIFIED"
+    },
+    "pages": {
+      "recorded": "Pages #461 SUCCESS with same SHA; .18 release tuple in closure comment",
+      "fresh_artifact": "NOT_RETRIEVED"
+    },
+    "new_owner_uat": "NOT_RUN"
+  },
+  "parent": "G5",
+  "parent_issue": null,
+  "parent_status": "G5.1–5.4 closed scopes recorded; aggregate mapping separate",
+  "start_dependencies": [
+    "G5.1",
+    "G5.4"
+  ],
+  "dependency_basis": "Issue #2 explicit #1/#4 dependencies; not inferred parent closure dependency",
+  "closure_dependencies": [],
+  "next_gates": [
+    "G5.3"
+  ],
+  "responsibility": "Accepted bounded scope; no rerun absent demonstrated regression",
+  "never_rerun": "ACCEPTED_SCOPE_ONLY_ABSENT_REPRODUCIBLE_REGRESSION",
+  "stale_checklist": "Issue body unchecked tasks retained as historical requirements, not active backlog; closure comment explicitly supersedes status text",
+  "write_boundary": {
+    "entity": "recipes",
+    "action": "upsert",
+    "allowlist": [
+      "unlocked",
+      "recipe_level",
+      "current_energy",
+      "notes"
+    ],
+    "clearable": [
+      "recipe_level",
+      "current_energy",
+      "notes"
+    ],
+    "identity": "Canonical Public Master ID/name and approved unique safe aliases only; unmatched/ambiguous/mismatch REVIEW_REQUIRED or fail-closed; no personal-created identity",
+    "master_mutation": false,
+    "duplicate_update_id": "REJECT",
+    "dry_run_apply": "DETERMINISTIC_PARITY",
+    "transaction": "snapshot/dry run/transaction/audit/persist; rollback on failure"
+  },
+  "hold": [
+    "Historical raw device evidence NOT_RETRIEVED",
+    "Historical main workflow query empty; Pages artifact not independently retrieved",
+    "G5.3 focused screenshot Owner closure independently mapped later"
+  ],
+  "dod": [
+    {
+      "id": "D1",
+      "scope": "player state only; no Public Master mutation",
+      "evidence": "contract and dynamic regression L20–22,79,102–103"
+    },
+    {
+      "id": "D2",
+      "scope": "unmatched identity does not create new data",
+      "evidence": "importer L180–198 and regression L125–140"
+    },
+    {
+      "id": "D3",
+      "scope": "Dry Run/Apply parity",
+      "evidence": "regression L63,74,78"
+    },
+    {
+      "id": "D4",
+      "scope": "traceable import history",
+      "evidence": "regression L77–80; importer transaction/rollback locator"
+    },
+    {
+      "id": "D5",
+      "scope": "Android/PWA Review/Dry Run/Apply",
+      "evidence": "Issue requirement retained; recorded .18 repository/main/Pages closure, raw device evidence NOT_RETRIEVED"
+    }
+  ],
+  "ui_api_db": {
+    "ui": "Update Center Review/Dry Run/Apply; refresh unlocked/locked recipe state",
+    "api": "resolveRecipeOperationKey / dryRun / applyPayload; strict update-package contract",
+    "db": "recipe_master, recipe_master_alias read; recipes player state write; import_batches duplicate guard; audit and durable persistence"
+  },
+  "source": [
+    {
+      "path": "assets/js/importer.js",
+      "sha": "61911e865c3a9533e84d0667e54abd733eb3c3a0",
+      "bytes": 31143,
+      "lines": [
+        [
+          57,
+          58
+        ],
+        [
+          118,
+          124
+        ],
+        [
+          180,
+          198
+        ],
+        [
+          251,
+          251
+        ],
+        [
+          326,
+          329
+        ],
+        [
+          427,
+          496
+        ]
+      ],
+      "runtime": "NOT_RUN_ACCEPTED_SCOPE"
+    },
+    {
+      "path": "assets/js/update-package-contract.js",
+      "sha": "e4c106ce26836c7bddd91a3c0054c63490b1827d",
+      "bytes": 8836,
+      "lines": [
+        [
+          15,
+          19
+        ]
+      ],
+      "runtime": "NOT_RUN_ACCEPTED_SCOPE"
+    },
+    {
+      "path": "scripts/g52-canonical-recipe-state-import-hardening-contract.mjs",
+      "sha": "7e405983b80b7666450f0739bfa554a60472a616",
+      "bytes": 8905,
+      "lines": [
+        [
+          20,
+          22
+        ],
+        [
+          48,
+          80
+        ],
+        [
+          85,
+          150
+        ]
+      ],
+      "runtime": "NOT_RUN_ACCEPTED_SCOPE"
+    }
+  ],
+  "anchors": [
+    {
+      "role": "roadmap",
+      "path": "docs/Pokemon_Sleep_Roadmap_PR_Issue_Closure_Audit_20261013.md",
+      "ref": "ecc8236c2e9eb09a2283c4650749b287c35cd946",
+      "sha": "d1214dbe8d090b7dda037200b8827a2991ab9c3a",
+      "bytes": 1011533,
+      "lines": [
+        {
+          "line": 2823,
+          "text": " ├─ G5.1~5.4 Recipe identity + G6.1 deterministic gaps       [CLOSED Owner]"
+        },
+        {
+          "line": 2949,
+          "text": "│   ├── [CLOSED_OWNER] G5.1–5.4 Public Recipe identity + 玩家食譜狀態（#1–#4 CLOSED）"
+        },
+        {
+          "line": 3086,
+          "text": "4. 凍結已 CLOSE 的 G5.1–5.4、G6.1、G7、G12.1、Candy Migration15/16、`.21/.22` owner 行為；只容許針對可再現回歸做最小修復。"
+        }
+      ]
+    },
+    {
+      "role": "architecture",
+      "path": "docs/Pokemon_Sleep_UI_API_DB_Feature_Architecture_Tree_20261013.md",
+      "ref": "ecc8236c2e9eb09a2283c4650749b287c35cd946",
+      "sha": "afa63c2861585a85681228088e1dc316350f86b7",
+      "bytes": 989957,
+      "lines": [
+        {
+          "line": 2935,
+          "text": "├── 05. 食譜 recipes [CODE / G5.1–5.4 CLOSED]"
+        },
+        {
+          "line": 3157,
+          "text": "| Public Recipe／玩家狀態 | `recipeTable` | `public-recipe-master*` | `recipe_master*` + `recipes` | G5.1–5.4 CLOSED；不重建 identity |"
+        }
+      ]
+    },
+    {
+      "role": "index",
+      "path": "docs/PROJECT_GATE_ROADMAP.md",
+      "ref": "ecc8236c2e9eb09a2283c4650749b287c35cd946",
+      "sha": "e23810facf7c91c103ff4cf49e4399a6ba4efece",
+      "bytes": 943338,
+      "lines": [
+        {
+          "line": 2787,
+          "text": "| **G5.2 Canonical Recipe State JSON Import** | **CLOSED** | recipe Update Center validation, canonical master lookup, strict player-state allowlist, canonical id/name revalidation, Dry Run/Apply parity, duplicate update_id guard, Snapshot/transaction/rollback/persist/audit | `.18` merged to main; #2 closed |"
+        }
+      ]
+    }
+  ],
+  "candidate_crosscheck": [
+    {
+      "path": "docs/Pokemon_Sleep_Roadmap_PR_Issue_Closure_Audit_20261013.md",
+      "sha": "55702434fc48aa30ecde3d3d1616db71418b39ba",
+      "lines": [
+        2977,
+        3103,
+        3240
+      ],
+      "basis": "Pinned candidate excerpts read this turn; not authority"
+    },
+    {
+      "path": "docs/Pokemon_Sleep_UI_API_DB_Feature_Architecture_Tree_20261013.md",
+      "sha": "16151b7a54407efc287867c5aab317beb7882bea",
+      "lines": [
+        3089,
+        3311
+      ],
+      "basis": "Pinned candidate excerpts read this turn; not authority"
+    },
+    {
+      "path": "docs/PROJECT_GATE_ROADMAP.md",
+      "sha": "47684fd50b14779f6e0f262ddb8eb12c17b26ea9",
+      "lines": [
+        2941
+      ],
+      "basis": "Pinned candidate excerpts read this turn; not authority"
+    }
+  ],
+  "archive": "Immutable main/candidate pins and exact issue comment; no canonical mutation",
+  "limits": "Bounded semantic mapping only. No new runtime or owner test. Historical exact PR CI re-read; historical main query empty and Pages artifact not retrieved. No inventory increment.",
+  "validation": {
+    "positive": "PASS",
+    "negative": [
+      {
+        "name": "wrong pin",
+        "result": "PASS_REJECT",
+        "error": "wrong pin"
+      },
+      {
+        "name": "closed issue alone",
+        "result": "PASS_REJECT",
+        "error": "issue closed alone insufficient"
+      },
+      {
+        "name": "identity write promotion",
+        "result": "PASS_REJECT",
+        "error": "identity write scope widened"
+      },
+      {
+        "name": "unverified main CI promotion",
+        "result": "PASS_REJECT",
+        "error": "historical evidence overclaim"
+      },
+      {
+        "name": "raw Owner promotion",
+        "result": "PASS_REJECT",
+        "error": "historical evidence overclaim"
+      },
+      {
+        "name": "dependency inversion",
+        "result": "PASS_REJECT",
+        "error": "dependency inversion"
+      },
+      {
+        "name": "stale checklist revived",
+        "result": "PASS_REJECT",
+        "error": "stale checklist revived"
+      }
+    ]
+  }
+}
