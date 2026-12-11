@@ -1,0 +1,105 @@
+{
+  "schema": "pokemon-sleep-g265-manual-save-reload-negative-probe/v1",
+  "status": "REPRODUCED_SOURCE_FUNCTION_SCOPE_ONLY",
+  "product_ref": "4828dbffa278be62c59fc140bfbf2993e57262fe",
+  "source_pins": {
+    "manual": {
+      "path": "assets/js/explicit-manual-draft-save-v042737.js",
+      "sha": "4d467a285d736094782943db58d5d91ff5af4e04",
+      "lines": [
+        [
+          9,
+          10
+        ],
+        [
+          262,
+          290
+        ],
+        [
+          304,
+          305
+        ],
+        [
+          328,
+          339
+        ],
+        [
+          353,
+          355
+        ]
+      ]
+    },
+    "core": {
+      "path": "assets/js/data-consistency-multicapture.js",
+      "sha": "7e342c77c373d7575b87a8e879f81342a5b71697",
+      "lines": [
+        [
+          7,
+          9
+        ],
+        [
+          182,
+          189
+        ],
+        [
+          245,
+          263
+        ]
+      ]
+    }
+  },
+  "execution": "Exact same probe function body executed in tool JS isolate using fetched blobs; standalone Node CLI wrapper not run.",
+  "result": {
+    "outcome": "REPRODUCED_SESSION_GUARD_AND_DRAFT_LOSS",
+    "results": [
+      {
+        "name": "uncertain result retains original receipt",
+        "status": "PASS"
+      },
+      {
+        "name": "same instance denies retry without executing writer",
+        "status": "PASS"
+      },
+      {
+        "name": "fresh instance reproduces missing hold and admits retry",
+        "status": "PASS"
+      },
+      {
+        "name": "thrown writer remains sticky",
+        "status": "PASS"
+      },
+      {
+        "name": "definite pre-write rejection clears in-memory hold",
+        "status": "PASS"
+      },
+      {
+        "name": "separate group is not blocked by original group hold",
+        "status": "PASS"
+      },
+      {
+        "name": "core receipt reflects in-memory draft mutation only",
+        "status": "PASS"
+      },
+      {
+        "name": "fresh core instance has no prior group or draft",
+        "status": "PASS"
+      }
+    ],
+    "scope": "Exact source function excerpts executed in isolated synthetic state. No browser reload, full module, real SQLite/IDB, production writer, Android or durable ACK was tested."
+  },
+  "root_cause": "Session-only hold Map and group Map; time/sequence-generated group ID is not demonstrated durable identity. In-memory receipt is not durable ACK.",
+  "next_gate": {
+    "id": "G265_MANUAL_SAVE_DURABLE_IDENTITY_AND_RELOAD",
+    "status": "HOLD",
+    "required": [
+      "Establish stable per-draft identity bound to immutable revision/source/target and database authority without inventing a schema migration.",
+      "Use authorized durable persistence boundary with atomic intent/receipt, independent ACK and fresh reload verification; no blind retry after uncertainty.",
+      "Test actual production module in isolated native Chromium/SQLite or appropriate existing durable storage, cross-tab/reload, stale identity, ACK-loss, rollback and unrelated-group isolation.",
+      "Only then change production source and exact-head CI; preserve green PR914 and prior accepted native scopes."
+    ]
+  },
+  "runtime": "NOT_RUN",
+  "product_fix": "NOT_IMPLEMENTED",
+  "owner_device": "HOLD",
+  "data": "Synthetic constants only; no player data or raw screenshots."
+}
