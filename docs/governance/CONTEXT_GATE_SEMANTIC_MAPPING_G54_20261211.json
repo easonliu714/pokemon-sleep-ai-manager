@@ -1,0 +1,273 @@
+{
+  "schema": "pokemon-sleep-gov02-gate-semantic-mapping-candidate/v1",
+  "status": "NON_AUTHORITATIVE_PARTIAL",
+  "ref": "ecc8236c2e9eb09a2283c4650749b287c35cd946",
+  "product_candidate_ref": "4828dbffa278be62c59fc140bfbf2993e57262fe",
+  "governance_parent": "10f66b5689575118c54d3411ccd3d17ef82ef7cd",
+  "base_mapping_blob": "00ade6d588d0b31d5fd47f5df72dc25c0ac0f0bb",
+  "base_closure_blob": "3eed457b1af62880695f8ea4fc67e297fd5cb994",
+  "prior_semantic_blob": "22ebb78e97ed0198140785831be4cb8491075d55",
+  "gate": "G5.4",
+  "title": "G5.4 Shared Recipe Authority：Public Recipe Master 來源治理與官方優先政策",
+  "issue": 4,
+  "github_issue_state": "closed",
+  "issue_closed_at": "2026-10-02T07:48:24Z",
+  "closure_comment": {
+    "id": 5947666558,
+    "url": "https://github.com/easonliu714/pokemon-sleep-ai-manager/issues/4#issuecomment-5947666558",
+    "text": "Closure evidence 2026-10-02: `.16` owner real-device PASS confirms the final single-authority cleanup: no active personal-recipe CRUD/product surface remains, while canonical Public Recipe Master rows and player-private unlocked/recipe_level/current_energy state remain. Existing provenance/current-authority/master-sync regressions are already present on main and shared refresh preserves player state. Closing G5.4 as completed."
+  },
+  "formal_gate_status": "CLOSED_BOUNDED_SCOPE",
+  "owner_device_raw": "NOT_RETRIEVED",
+  "owner_formal_record": "Issue #4 comment 5947666558 and Index L2789 record .16 owner canonical recipe surface PASS; not a new device test.",
+  "parent": "G5",
+  "parent_issue": null,
+  "parent_status": "G5.1–5.4 individual closed scopes; aggregate candidate separate",
+  "start_dependencies": [],
+  "dependency_basis": "Issue #4 does not specify a start gate; data authority is not an inferred dependency.",
+  "closure_dependencies": [],
+  "responsibility": "Accepted bounded scope, regression-only repair",
+  "never_rerun": "ACCEPTED_SCOPE_ONLY_ABSENT_REPRODUCIBLE_REGRESSION",
+  "stale_checklist": "Historical requirements retained, not reopened as current backlog",
+  "write_boundary": {
+    "canonical_master_count": 1,
+    "source_priority": "OFFICIAL_FIRST_THIRD_PARTY_GAP_ONLY_OFFICIAL_WINS_CONFLICT",
+    "third_party_label": "NOT_OFFICIAL",
+    "provenance_fields": [
+      "source_type",
+      "source_name",
+      "source_ref",
+      "verified_at",
+      "data_version"
+    ],
+    "public_identity_formula_authority": "PUBLIC_MASTER_ONLY",
+    "player_screenshot_or_ai_formula_promotion": false,
+    "player_state_preserved_on_refresh": true,
+    "private_identity_creation": false,
+    "unmatched": "REVIEW_REQUIRED",
+    "automatic_alias": "APPROVED_SAFE_ALIAS_ONLY",
+    "historical_migration_baseline_current_authority": false
+  },
+  "historical_contract": {
+    "recipe_count": 78,
+    "basis": "Index L2789 and pinned v04251 regression L43–45; bounded historical contract, not a new live count",
+    "master_version": "public-recipe-master-2026-08-14-c"
+  },
+  "hold": [
+    "Raw historic device and original workflow artifacts NOT_RETRIEVED",
+    "Full formula/source-priority runtime audit NOT_RUN",
+    "Complete G5 group candidate and compatibility pending"
+  ],
+  "dod": [
+    {
+      "id": "D1",
+      "scope": "Recipe provenance/version traceable",
+      "evidence": "Issue #4; current authority L58–65; sync L113–127; contract L65–87"
+    },
+    {
+      "id": "D2",
+      "scope": "Public Master and player state separate",
+      "evidence": "Issue #4 closure and catalog projection source"
+    },
+    {
+      "id": "D3",
+      "scope": "Shared refresh preserves player state",
+      "evidence": "Historical closure; sync locator, no new runtime test"
+    },
+    {
+      "id": "D4",
+      "scope": "Unmatched cannot create identity",
+      "evidence": "Issue #4 contract; prior G5.1–5.3 mappings; alias safe match locator"
+    }
+  ],
+  "ui_api_db": {
+    "ui": "recipeTable, source provenance, unlocked/locked state, no personal recipe CRUD",
+    "api": "currentRecipeNameRow / syncPublicRecipeMaster / isApprovedRecipeAlias / isRecipeAutomaticIdentityMatch",
+    "db": "recipe_master, recipe_master_ingredients, recipe_master_alias public; recipes player-private; recipe_catalog_state projection"
+  },
+  "source": [
+    {
+      "path": "assets/js/public-recipe-current-authority.js",
+      "sha": "30130daf9682552e4aded6141f887e960bfc9276",
+      "bytes": 6072,
+      "lines": [
+        [
+          42,
+          70
+        ],
+        [
+          80,
+          105
+        ]
+      ],
+      "runtime": "NOT_RUN_ACCEPTED_SCOPE"
+    },
+    {
+      "path": "assets/js/public-recipe-master-sync.js",
+      "sha": "2964f50de83671fbf921e2a4b3e880be5651f64c",
+      "bytes": 7855,
+      "lines": [
+        [
+          17,
+          59
+        ],
+        [
+          77,
+          87
+        ],
+        [
+          108,
+          150
+        ]
+      ],
+      "runtime": "NOT_RUN_ACCEPTED_SCOPE"
+    },
+    {
+      "path": "assets/js/public-recipe-alias-master.js",
+      "sha": "32d4bd9c94bdba0adb56e1e1b984fb2119c28bf3",
+      "bytes": 2980,
+      "lines": [
+        [
+          13,
+          25
+        ],
+        [
+          30,
+          57
+        ]
+      ],
+      "runtime": "NOT_RUN_ACCEPTED_SCOPE"
+    },
+    {
+      "path": "scripts/v04251-recipe-current-authority-lock-contract.mjs",
+      "sha": "2d78213acc7b807d7955fe8e9b2fa95f78440a44",
+      "bytes": 8110,
+      "lines": [
+        [
+          41,
+          50
+        ],
+        [
+          65,
+          87
+        ]
+      ],
+      "runtime": "NOT_RUN_ACCEPTED_SCOPE"
+    }
+  ],
+  "anchors": [
+    {
+      "role": "roadmap",
+      "path": "docs/Pokemon_Sleep_Roadmap_PR_Issue_Closure_Audit_20261013.md",
+      "ref": "ecc8236c2e9eb09a2283c4650749b287c35cd946",
+      "sha": "d1214dbe8d090b7dda037200b8827a2991ab9c3a",
+      "bytes": 1011533,
+      "lines": [
+        {
+          "line": 2823,
+          "text": " ├─ G5.1~5.4 Recipe identity + G6.1 deterministic gaps       [CLOSED Owner]"
+        },
+        {
+          "line": 2949,
+          "text": "│   ├── [CLOSED_OWNER] G5.1–5.4 Public Recipe identity + 玩家食譜狀態（#1–#4 CLOSED）"
+        },
+        {
+          "line": 3086,
+          "text": "4. 凍結已 CLOSE 的 G5.1–5.4、G6.1、G7、G12.1、Candy Migration15/16、`.21/.22` owner 行為；只容許針對可再現回歸做最小修復。"
+        }
+      ]
+    },
+    {
+      "role": "architecture",
+      "path": "docs/Pokemon_Sleep_UI_API_DB_Feature_Architecture_Tree_20261013.md",
+      "ref": "ecc8236c2e9eb09a2283c4650749b287c35cd946",
+      "sha": "afa63c2861585a85681228088e1dc316350f86b7",
+      "bytes": 989957,
+      "lines": [
+        {
+          "line": 2935,
+          "text": "├── 05. 食譜 recipes [CODE / G5.1–5.4 CLOSED]"
+        },
+        {
+          "line": 3157,
+          "text": "| Public Recipe／玩家狀態 | `recipeTable` | `public-recipe-master*` | `recipe_master*` + `recipes` | G5.1–5.4 CLOSED；不重建 identity |"
+        }
+      ]
+    },
+    {
+      "role": "index",
+      "path": "docs/PROJECT_GATE_ROADMAP.md",
+      "ref": "ecc8236c2e9eb09a2283c4650749b287c35cd946",
+      "sha": "e23810facf7c91c103ff4cf49e4399a6ba4efece",
+      "bytes": 943338,
+      "lines": [
+        {
+          "line": 2789,
+          "text": "| **G5.4 Public Recipe Authority** | **CLOSED** | current authority, provenance, aliases, formula audit, 78-recipe authority, controlled master sync, player-state preservation/idempotency, single Public Recipe Master product model | owner `.16` canonical recipe surface PASS; #4 closed 2026-10-02 |"
+        },
+        {
+          "line": 2858,
+          "text": "5. G5.1–G5.4 and G6.1 are completed baselines; do not reopen absent a demonstrated regression."
+        }
+      ]
+    }
+  ],
+  "candidate_crosscheck": [
+    {
+      "path": "docs/PROJECT_GATE_ROADMAP.md",
+      "sha": "47684fd50b14779f6e0f262ddb8eb12c17b26ea9",
+      "lines": [
+        2943,
+        3012
+      ],
+      "basis": "Candidate Index excerpts verified this turn; not formal authority"
+    }
+  ],
+  "archive": "Immutable main/candidate pins and exact issue closure; no canonical mutation",
+  "limits": "Bounded semantic candidate; official-priority policy is from Issue #4, not a new comprehensive source audit; historical 78 contract not current live count; no runtime or inventory increment.",
+  "validation": {
+    "positive": "PASS",
+    "negative": [
+      {
+        "name": "wrong pin",
+        "result": "PASS_REJECT",
+        "error": "wrong pin"
+      },
+      {
+        "name": "closed issue alone",
+        "result": "PASS_REJECT",
+        "error": "issue closed alone insufficient"
+      },
+      {
+        "name": "AI authority promotion",
+        "result": "PASS_REJECT",
+        "error": "authority promotion"
+      },
+      {
+        "name": "third-party promoted",
+        "result": "PASS_REJECT",
+        "error": "source priority or label changed"
+      },
+      {
+        "name": "refresh overwrite",
+        "result": "PASS_REJECT",
+        "error": "player state overwrite allowed"
+      },
+      {
+        "name": "unsafe alias",
+        "result": "PASS_REJECT",
+        "error": "identity admission widened"
+      },
+      {
+        "name": "raw Owner promotion",
+        "result": "PASS_REJECT",
+        "error": "raw Owner overclaim"
+      },
+      {
+        "name": "parent inversion",
+        "result": "PASS_REJECT",
+        "error": "dependency inversion"
+      }
+    ]
+  }
+}
