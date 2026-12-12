@@ -31,12 +31,14 @@ function fixture({stale=false,noLocks=false,sqlFailure=false,ackLoss=false}={}){
       held=true;try{return await fn({fixtureLease:true});}finally{held=false;}
     },
     withSqliteCoordinatedMutation(fn){privileged++;try{return fn();}finally{privileged--;}},
+    captureRevisionTargetContext:()=>({status:'UNBOUND_NO_CONTEXT',context:null}),
+    insertRevisionTargetBinding(){throw Error('unexpected binding in no-context fixture');},
     ensure(){lock();assert.ok(privileged);calls.push('ensure');},
     rows(){lock();calls.push('read');return state.rows?[{analysis_id:'previous',revision_no:1}]:[];},
     uuid(){return 'synthetic-analysis';},
     async snapshot(){lock();calls.push('snapshot');},
     begin(){lock();assert.ok(privileged);calls.push('begin');},
-    run(){lock();assert.ok(privileged);calls.push('insert');if(sqlFailure)throw Error('synthetic-insert-aborted');},
+    run(sql){lock();assert.ok(privileged);if(sql==='ROLLBACK'){calls.push('rollback');return;}calls.push('insert');if(sqlFailure)throw Error('synthetic-insert-aborted');},
     commit(){lock();assert.ok(privileged);calls.push('commit');state.rows=1;},
     rollback(){lock();assert.ok(privileged);calls.push('rollback');},
     async persist(options){

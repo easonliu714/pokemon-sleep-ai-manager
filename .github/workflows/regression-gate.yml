@@ -596,6 +596,9 @@ jobs:
       - name: G265 named production analysis revision pre-SQL admission
         run: node scripts/g265-analysis-revision-production-pretransaction-source.mjs
 
+      - name: Verify G265 atomic revision and frozen target binding
+        run: node scripts/g265-analysis-revision-binding-atomic-contract.mjs
+
       - name: G265 Fifth Legacy Analysis Revision Isolated Durable CAS Gate
         run: node scripts/g265-analysis-revision-fifth-legacy-writer-optin.mjs
 
@@ -613,6 +616,11 @@ jobs:
         env:
           BASE_URL: http://127.0.0.1:4173/
         run: node scripts/g265-native-chromium-analysis-revision-production-pretransaction.mjs
+
+      - name: G265 Actual Production Revision Binding Native Atomic CAS Gate
+        env:
+          BASE_URL: http://127.0.0.1:4173/
+        run: node scripts/g265-analysis-revision-binding-production-native.mjs
 
       - name: G265 Fifth Legacy Analysis Revision Native Chromium Two-Tab CAS and Recovery Gate
         env:
@@ -886,6 +894,14 @@ jobs:
       - name: Verify G265 canonical Analysis Confirmation native Chromium CAS rollback ACK-loss
         run: node scripts/g265-native-chromium-canonical-analysis-confirmation-cas.mjs
 
+      - name: G265 Evolution Override Public Default Read-only No-op Contract
+        run: node scripts/g265-evolution-public-noop-readonly-contract.mjs
+
+      - name: G265 Actual Production Confirmation Apply Native CAS and Recovery Gate
+        env:
+          BASE_URL: http://127.0.0.1:4173/
+        run: node scripts/g265-analysis-confirmation-production-native.mjs
+
       # G265 #861: actual database.replaceDatabase in disposable two-tab Chromium.
       - name: Verify G265 production Replace native Chromium lease and durable readback
         env:
@@ -896,7 +912,7 @@ jobs:
       - name: G265 War Room Production Native Chromium Two-Tab Durable CAS Gate
         env:
           BASE_URL: http://127.0.0.1:4173/
-        run: node scripts/g265-warroom-production-native-durable.mjs
+        run: timeout --signal=TERM --kill-after=10s 120s node scripts/g265-warroom-production-native-durable.mjs
 
       # G9R: candidate-only November recipes; never activate unverified formulas.
       - name: Verify G9R November recipe non-ACTIVE evidence HOLD
@@ -947,6 +963,8 @@ jobs:
         run: |
           npm install --no-save --no-package-lock sql.js@1.13.0 fake-indexeddb@6.2.4 playwright@1.54.1
           npx playwright install chromium
+      - name: G265 Public Event Master synthetic await isolation (not native evidence)
+        run: node scripts/g265-public-event-master-store-await-isolation.mjs
       - name: Run controlled native fixture on disposable origin
         env:
           BASE_URL: http://127.0.0.1:4173/

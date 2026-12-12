@@ -22,6 +22,8 @@ export function resolveExactRevisionContext(scope=globalThis,revision={}){
 
 export function enforceRevisionBoundTargetContext(scope=globalThis,revision={}){
   if(!revision)return {status:'NO_REVISION'};
+  // A committed receipt must not be rebound to a later batch.
+  if(['BOUND_ATOMIC','UNBOUND_NO_CONTEXT','UNBOUND_NO_EXACT_CONTEXT'].includes(revision.identity_binding_status))return {status:'ATOMIC_RECEIPT_UNCHANGED'};
   const resolved=resolveExactRevisionContext(scope,revision);
   const identityApi=scope?.PokemonSleepAnalysisTargetIdentity;
   const trace=(event,detail={})=>{

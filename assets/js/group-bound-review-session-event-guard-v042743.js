@@ -1,6 +1,7 @@
 import {
   GROUP_BOUND_REVIEW_SESSION_VERSION,
   installGroupBoundReviewSessionCache,
+  allowsMissingExactReviewEvent,
 } from './group-bound-review-session-cache-v042743.js';
 
 export const GROUP_BOUND_REVIEW_EVENT_GUARD_VERSION='v0.4.27.43-group-bound-review-event-guard-2026-08-27-b';
@@ -94,6 +95,13 @@ export function installGroupBoundReviewEventGuard(scope=globalThis){
 
   const canonicalize=(event,eventType)=>{
     const detail=event?.detail||{},id=text(detail.group_id);if(!id)return;
+    // Fail closed before either AI ingestion or manual replacement, and prevent
+    // bubble consumers from projecting a rejected receipt into another draft.
+    if(!allowsMissingExactReviewEvent(consistency,detail)){
+      event?.stopImmediatePropagation?.();
+      trace(scope,'v042743_review_event_bind_blocked',{event_type:eventType,group_id:id,status:'blocked',reason:'MISSING_EXACT_GROUP_MISMATCH'});
+      return;
+    }
     let session=api.model.get(id),result=null;
     if(MANUAL_SAVE_REASONS.has(text(detail.reason))){
       session=api.model.manualReplace(id,detail.draft||session?.draft||{});

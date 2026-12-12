@@ -7,7 +7,10 @@ import fs from 'node:fs';
 import vm from 'node:vm';
 import initSqlJs from 'sql.js';
 
-const source=fs.readFileSync(new URL('../assets/js/analysis-confirmation-evolution-authority.js',import.meta.url),'utf8');
+// Preserve the exact pre-atomic writer for historical unsafe/opt-in evidence.
+import {createHash as legacySourceHash} from 'node:crypto';
+const source=fs.readFileSync(new URL('./fixtures/g265-evolution-override-pre-atomic-source.txt',import.meta.url),'utf8');
+assert.equal(legacySourceHash('sha1').update('blob '+Buffer.byteLength(source)+'\0').update(source).digest('hex'),'b27819528a63352e3707ab959ec18193a6960a0e','frozen source Git Blob identity');
 function exactSlice(start,end){
   assert.equal(source.split(start).length,2,'production start boundary changed: '+start);
   assert.equal(source.split(end).length,2,'production end boundary changed: '+end);

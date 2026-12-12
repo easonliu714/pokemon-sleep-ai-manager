@@ -1,5 +1,5 @@
 import {PUBLIC_MAIN_SKILL_MASTER} from './public-pokemon-knowledge-master.js';
-import {rows as dbRows,run,begin,commit,rollback,persist,snapshot} from './database.js';
+import {rows as dbRows,run,persist} from './database.js';
 
 export const V04278_EVOLUTION_REQUIREMENT_MASTER_VERSION='pokemon-evolution-requirement-2026-08-18-a';
 export const PLAYER_EVOLUTION_OVERRIDE_VERSION='pokemon-sleep-player-evolution-override/1.0-v042721';
@@ -107,8 +107,12 @@ function ensurePlayerOverrideTable(){
   }catch{return false;}
 }
 function readOverrideRow(pokemonId){
-  if(!text(pokemonId)||!ensurePlayerOverrideTable())return null;
-  try{return dbRows('SELECT * FROM pokemon_evolution_override WHERE pokemon_id=?',[pokemonId])[0]||null;}catch{return null;}
+  // G265: reading an absent optional legacy table must never create or persist it.
+  if(!text(pokemonId))return null;
+  try{
+    if(!dbRows("SELECT name FROM sqlite_master WHERE type='table' AND name=?",['pokemon_evolution_override']).length)return null;
+    return dbRows('SELECT * FROM pokemon_evolution_override WHERE pokemon_id=?',[pokemonId])[0]||null;
+  }catch{return null;}
 }
 function requirementFieldsFrom(source={}){
   return {
@@ -312,32 +316,55 @@ function captureOverrideInteraction(event){
   else if(field==='evolution_override_reason')state.evolution_override_reason=text(event.target.value);
   else if(state.evolution_authority_mode===PLAYER_OVERRIDE&&state.evolution_override_status===CUSTOM_REQUIREMENTS&&FIELD_MAP.some(([name])=>name===field)){state.custom_requirements=readRequirementsFromForm(form);state.custom_initialized=true;}
 }
-async function persistAppliedOverride(event){
-  const detail=event?.detail||{},groupId=text(detail.group_id),pokemonId=text(detail.pokemon_id);if(!groupId||!pokemonId)return;const state=groupOverrideState.get(groupId);if(!state)return;const statusNode=globalThis.document?.querySelector?.('#analysisConfirmationStatus');
-  try{
-    ensurePlayerOverrideTable();const before=readOverrideRow(pokemonId);
-    if(state.evolution_authority_mode!==PLAYER_OVERRIDE){
-      if(before){await snapshot(`before_player_evolution_override_clear_${pokemonId}`);begin();try{run('DELETE FROM pokemon_evolution_override WHERE pokemon_id=?',[pokemonId]);const now=nowIso(),source=`evolution-override-clear:${detail.analysis_id||now}`;run('INSERT INTO pokemon_history(pokemon_id,event_at,event_type,before_json,after_json,reason,source_update_id) VALUES(?,?,?,?,?,?,?)',[pokemonId,now,'player_evolution_override_cleared',JSON.stringify(before),null,'使用者恢復以公版進化 Master 為此個體 Authority',source]);commit();await persist();}catch(error){rollback();throw error;}}
-      return;
-    }
-    const normalized=normalizePlayerEvolutionOverride({evolution_authority_mode:PLAYER_OVERRIDE,evolution_override_status:state.evolution_override_status,evolution_target_override:state.evolution_target_override,evolution_override_reason:state.evolution_override_reason,...(state.evolution_override_status===CANNOT_EVOLVE?{}:(state.custom_requirements||{}))});
-    await snapshot(`before_player_evolution_override_${pokemonId}`);begin();
-    try{
-      const now=nowIso(),createdAt=before?.created_at||now;
-      run(`INSERT INTO pokemon_evolution_override(pokemon_id,authority_mode,override_status,target_override,override_reason,required_level,required_sleep_hours,required_candy,required_item,other_requirement,source_analysis_id,created_at,updated_at) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?) ON CONFLICT(pokemon_id) DO UPDATE SET authority_mode=excluded.authority_mode,override_status=excluded.override_status,target_override=excluded.target_override,override_reason=excluded.override_reason,required_level=excluded.required_level,required_sleep_hours=excluded.required_sleep_hours,required_candy=excluded.required_candy,required_item=excluded.required_item,other_requirement=excluded.other_requirement,source_analysis_id=excluded.source_analysis_id,updated_at=excluded.updated_at`,[pokemonId,PLAYER_OVERRIDE,normalized.evolution_override_status,normalized.evolution_target_override||null,normalized.evolution_override_reason||null,normalized.evolution_level_required,normalized.evolution_sleep_hours_required,normalized.evolution_candy_required,normalized.evolution_item_required||null,normalized.evolution_other_requirement||null,detail.analysis_id||null,createdAt,now]);
-      run(`UPDATE pokemon SET evolution_level_required=?,evolution_sleep_hours_required=?,evolution_candy_required=?,evolution_item_required=?,evolution_other_requirement=? WHERE pokemon_id=?`,[normalized.evolution_level_required,normalized.evolution_sleep_hours_required,normalized.evolution_candy_required,normalized.evolution_item_required||null,normalized.evolution_other_requirement||null,pokemonId]);
-      const after={...normalized,pokemon_id:'<local-instance>'};run('INSERT INTO pokemon_history(pokemon_id,event_at,event_type,before_json,after_json,reason,source_update_id) VALUES(?,?,?,?,?,?,?)',[pokemonId,now,'player_evolution_override_applied',before?JSON.stringify(before):null,JSON.stringify(after),normalized.evolution_override_status===CANNOT_EVOLVE?'使用者確認此特殊個體無法進化；公版進化 Route 僅供參考':'使用者確認此個體採人工自訂進化條件；公版進化 Master 僅供參考',`evolution-override:${detail.analysis_id||now}`]);commit();await persist();
-    }catch(error){rollback();throw error;}
-    if(statusNode){statusNode.className='notice success';statusNode.textContent+=normalized.evolution_override_status===CANNOT_EVOLVE?'；玩家進化覆寫已保存：此特殊個體無法進化。':'；玩家自訂進化條件已保存。';}
-    globalThis.DebugTrace?.record?.('ai_review','player_evolution_override_persisted',{status:'completed',details:{group_id:groupId,override_status:normalized.evolution_override_status,public_master_reference_only:true}});
-  }catch(error){if(statusNode){statusNode.className='notice error';statusNode.textContent=`個體已寫入，但玩家進化覆寫保存失敗：${error?.message||error}`;}globalThis.DebugTrace?.record?.('ai_review','player_evolution_override_persist_failed',{status:'failed',details:{group_id:groupId},error:error?.message||String(error)});}
+// Freeze the group-bound override before Apply can yield. Never infer an
+// explicit override from a later event or from another group's mutable UI.
+export function captureAppliedEvolutionOverride(groupId,draft={}){
+  const state=groupOverrideState.get(text(groupId));
+  if(!state){
+    if(draft.evolution_authority_mode===PLAYER_OVERRIDE)throw new Error('EVOLUTION_OVERRIDE_INTENT_NOT_READY');
+    return null;
+  }
+  if(draftHasExplicitOverrideMode(draft)&&draft.evolution_authority_mode!==state.evolution_authority_mode)
+    throw new Error('EVOLUTION_OVERRIDE_INTENT_CHANGED');
+  return Object.freeze(normalizePlayerEvolutionOverride({
+    evolution_authority_mode:state.evolution_authority_mode,
+    evolution_override_status:state.evolution_override_status,
+    evolution_target_override:state.evolution_target_override,
+    evolution_override_reason:state.evolution_override_reason,
+    ...(state.evolution_override_status===CANNOT_EVOLVE?{}:(state.custom_requirements||{}))
+  }));
+}
+
+// G265: called synchronously ONLY inside the Workbench's existing admitted
+// BEGIN/COMMIT. No independent snapshot, persist, event writer or swallowed
+// read error. Optional legacy DDL uses the existing schema inside that same
+// transaction; failed history/DDL is rolled back with the Pokemon change.
+export function writeAppliedEvolutionOverride({intent,pokemonId,analysisId}){
+  if(!intent)return 'NO_INTENT';
+  if(!text(pokemonId))throw new Error('EVOLUTION_OVERRIDE_TARGET_REQUIRED');
+  const exists=dbRows("SELECT name FROM sqlite_master WHERE type='table' AND name=?",['pokemon_evolution_override']).length>0;
+  const before=exists?dbRows('SELECT * FROM pokemon_evolution_override WHERE pokemon_id=?',[pokemonId])[0]||null:null;
+  const now=nowIso();
+  if(intent.evolution_authority_mode!==PLAYER_OVERRIDE){
+    if(!before)return 'PUBLIC_NOOP';
+    run('DELETE FROM pokemon_evolution_override WHERE pokemon_id=?',[pokemonId]);
+    run('INSERT INTO pokemon_history(pokemon_id,event_at,event_type,before_json,after_json,reason,source_update_id) VALUES(?,?,?,?,?,?,?)',[pokemonId,now,'player_evolution_override_cleared',JSON.stringify(before),null,'使用者恢復以公版進化 Master 為此個體 Authority',`evolution-override-clear:${analysisId||now}`]);
+    return 'CLEARED';
+  }
+  if(!exists)run(PLAYER_EVOLUTION_OVERRIDE_TABLE_SQL);
+  const normalized=intent,createdAt=before?.created_at||now;
+  run(`INSERT INTO pokemon_evolution_override(pokemon_id,authority_mode,override_status,target_override,override_reason,required_level,required_sleep_hours,required_candy,required_item,other_requirement,source_analysis_id,created_at,updated_at) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?) ON CONFLICT(pokemon_id) DO UPDATE SET authority_mode=excluded.authority_mode,override_status=excluded.override_status,target_override=excluded.target_override,override_reason=excluded.override_reason,required_level=excluded.required_level,required_sleep_hours=excluded.required_sleep_hours,required_candy=excluded.required_candy,required_item=excluded.required_item,other_requirement=excluded.other_requirement,source_analysis_id=excluded.source_analysis_id,updated_at=excluded.updated_at`,[pokemonId,PLAYER_OVERRIDE,normalized.evolution_override_status,normalized.evolution_target_override||null,normalized.evolution_override_reason||null,normalized.evolution_level_required,normalized.evolution_sleep_hours_required,normalized.evolution_candy_required,normalized.evolution_item_required||null,normalized.evolution_other_requirement||null,analysisId||null,createdAt,now]);
+  run(`UPDATE pokemon SET evolution_level_required=?,evolution_sleep_hours_required=?,evolution_candy_required=?,evolution_item_required=?,evolution_other_requirement=? WHERE pokemon_id=?`,[normalized.evolution_level_required,normalized.evolution_sleep_hours_required,normalized.evolution_candy_required,normalized.evolution_item_required||null,normalized.evolution_other_requirement||null,pokemonId]);
+  const after={...normalized,pokemon_id:'<local-instance>'};
+  run('INSERT INTO pokemon_history(pokemon_id,event_at,event_type,before_json,after_json,reason,source_update_id) VALUES(?,?,?,?,?,?,?)',[pokemonId,now,'player_evolution_override_applied',before?JSON.stringify(before):null,JSON.stringify(after),normalized.evolution_override_status===CANNOT_EVOLVE?'使用者確認此特殊個體無法進化；公版進化 Route 僅供參考':'使用者確認此個體採人工自訂進化條件；公版進化 Master 僅供參考',`evolution-override:${analysisId||now}`]);
+  return normalized.evolution_override_status===CANNOT_EVOLVE?'CANNOT_EVOLVE':'CUSTOM_REQUIREMENTS';
 }
 
 function installPlayerEvolutionOverrideUi(){
   if(typeof globalThis.addEventListener!=='function'||typeof globalThis.document==='undefined')return;
   globalThis.addEventListener('pokemon-sleep:analysis-confirmation-group-selected',event=>scheduleEnhance(event.detail||{}));
   globalThis.addEventListener('pokemon-sleep:analysis-confirmation-merged',event=>scheduleEnhance(event.detail||{}));
-  globalThis.addEventListener('pokemon-sleep:analysis-confirmed-applied',event=>{void persistAppliedOverride(event);});
+  // The applied event is a post-ACK notification, never an Evolution SQL writer.
   globalThis.addEventListener('pokemon-sleep:analysis-confirmation-terminal',event=>{const groupId=text(event?.detail?.group_id);if(groupId&&event?.detail?.reason!=='applied'){groupOverrideState.delete(groupId);groupPublicRequirements.delete(groupId);}});
   document.addEventListener('change',captureOverrideInteraction,true);document.addEventListener('input',captureOverrideInteraction,true);
   globalThis.PokemonSleepPlayerEvolutionOverrideV042721=Object.freeze({version:PLAYER_EVOLUTION_OVERRIDE_VERSION,getGroupState:groupId=>clone(groupOverrideState.get(text(groupId))||null),getPersistedOverride:getPersistedPlayerEvolutionOverride,normalize:normalizePlayerEvolutionOverride,ensureTable:ensurePlayerOverrideTable});

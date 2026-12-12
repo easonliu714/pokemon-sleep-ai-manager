@@ -1,3 +1,4 @@
+// Frozen pre-admission source at f7d2951662da3af44c243c19ae167cf8ff876880; historical negative/opt-in evidence, not live writer certification.
 // G265 canonical Legacy Direct Writer: analysis-confirmation-workbench.js::applyConfirmed().
 // Source-bound, disposable SQL.js VM sessions with synthetic existing Pokémon only.
 // Reproduces two acknowledged analysis confirmations where stale full-image persist erases
@@ -8,7 +9,7 @@ import fs from 'node:fs';
 import vm from 'node:vm';
 import initSqlJs from 'sql.js';
 
-const source=fs.readFileSync(new URL('../assets/js/analysis-confirmation-workbench.js',import.meta.url),'utf8');
+const source=fs.readFileSync(new URL('./fixtures/g265-analysis-confirmation-pre-admission-source.txt',import.meta.url),'utf8');
 function exactSlice(start,end){
   assert.equal(source.split(start).length,2,'production start boundary changed: '+start);
   assert.equal(source.split(end).length,2,'production end boundary changed: '+end);
@@ -16,7 +17,7 @@ function exactSlice(start,end){
 }
 const writer=exactSlice('async function applyConfirmed(', '\nfunction activateGroup(');
 for(const marker of [/await snapshot\(/,/begin\(\)/,/UPDATE pokemon SET/,/pokemon_subskills/,/pokemon_ingredients/,/writeObservation\(/,/INSERT INTO pokemon_history/,/commit\(\);await persist\(\)/])
-  assert.match(writer,marker,'must execute unchanged production confirmation writer');
+  assert.match(writer,marker,'must execute exact frozen pre-admission confirmation writer');
 assert.doesNotMatch(writer,/runSqliteWriteSession|createSqliteCrossTabWriteAdmission|navigator\.locks/);
 const helpers=[
   exactSlice('const text=', 'const meaningful='),

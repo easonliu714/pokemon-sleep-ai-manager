@@ -558,6 +558,12 @@ for(const attrs of ['hidden','inert','aria-hidden="true"','style="display:none"'
   assert.equal(h1Probe('<html><body><h1>'+moonHeading+'</h1>'+hidden+'</body></html>'),true,
     'hidden duplicate must not mask exact visible title: '+attrs);
 }
+// Shared guard must fail closed even when a caller passes raw HTML directly.
+for(const attrs of ['hidden','inert','aria-hidden="true"','style="display:none"','style="visibility:hidden"']){
+  const hidden='<section '+attrs+'><div><h1>'+moonHeading+'</h1></div></section>';
+  assert.throws(()=>h1Probe('<html><body>'+hidden+'</body></html>'),/G9R_OFFICIAL_ARTICLE_H1_REVIEW_REQUIRED/);
+  assert.equal(h1Probe('<html><body>'+hidden+'<h1>'+moonHeading+'</h1></body></html>'),true);
+}
 // Independent November source provenance: hidden ANCESTORS were not filtered
 // by the strict November parser (unlike Growth Week). A hidden copy of a
 // stale 04:00/MAX rule could incorrectly certify changed visible rules.

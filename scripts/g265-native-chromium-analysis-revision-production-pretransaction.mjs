@@ -15,7 +15,7 @@ assert.ok(body&&ensureBody&&schema,'production source function and schema requir
 assert.match(body,/withPrimarySqliteMutationLock\(async lease/);
 assert.match(body,/persist\(\{primaryMutationLease:lease\}\)/);
 const code='async function saveAnalysisRevision('+body+'\nreturn saveAnalysisRevision;';
-const factoryCode='const {run,rows,persist,snapshot,begin,commit,rollback,uuid,beginSqliteExclusiveWriteWindow,withSqliteCoordinatedMutation,withPrimarySqliteMutationLock}=deps;'
+const factoryCode='const {run,rows,persist,snapshot,begin,commit,rollback,uuid,beginSqliteExclusiveWriteWindow,withSqliteCoordinatedMutation,withPrimarySqliteMutationLock,captureRevisionTargetContext,insertRevisionTargetBinding}=deps;'
   +'let ready=false;const TABLE_SQL='+JSON.stringify(schema)+';function ensure(){'+ensureBody
   +'\n'+code;
 const base=new URL(process.env.BASE_URL||'http://127.0.0.1:4173/');
@@ -72,6 +72,8 @@ async function tab(){
       beginSqliteExclusiveWriteWindow:guard.beginSqliteExclusiveWriteWindow,
       withSqliteCoordinatedMutation:guard.withSqliteCoordinatedMutation,
       withPrimarySqliteMutationLock:storage.withPrimarySqliteMutationLock,
+      captureRevisionTargetContext:()=>({status:'UNBOUND_NO_CONTEXT',context:null}),
+      insertRevisionTargetBinding(){throw Error('unexpected binding in no-context fixture');},
     });
     window.__g265Analysis=v;
   },factoryCode);
