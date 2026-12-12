@@ -28,6 +28,9 @@ export function listAnalysisRevisions(imageSha256,analysisType=null){ensure();re
 export async function saveAnalysisRevision({imageSha256,sourceImageRef=null,analysisType,forced=false,provider=null,model=null,promptVersion=null,regionPreset=null,result}={}){
   if(!imageSha256||!analysisType)throw new Error('analysis_revision_identity_missing');
   // Freeze the exact image target before any asynchronous admission.
+  // Freeze JSON payload before lock wait; SQL and event must describe identical evidence.
+  const resultJson=JSON.stringify(result??null);
+  if(typeof resultJson!=='string')throw Error('analysis_revision_result_not_json');
   const binding=captureRevisionTargetContext(imageSha256);
   const close=beginSqliteExclusiveWriteWindow();
   let acknowledged=false;
@@ -35,7 +38,7 @@ export async function saveAnalysisRevision({imageSha256,sourceImageRef=null,anal
     return await withPrimarySqliteMutationLock(async lease=>{
       withSqliteCoordinatedMutation(ensure);
       const previous=rows('SELECT analysis_id,revision_no FROM image_analysis_revision WHERE image_sha256=? AND analysis_type=? ORDER BY revision_no DESC LIMIT 1',[imageSha256,analysisType])[0]||null;
-      const record={analysis_id:uuid(),image_sha256:imageSha256,source_image_ref:sourceImageRef,analysis_type:analysisType,revision_no:Number(previous?.revision_no||0)+1,forced:forced?1:0,provider,model,prompt_version:promptVersion,region_preset:regionPreset,result_json:JSON.stringify(result??null),created_at:new Date().toISOString(),supersedes_analysis_id:previous?.analysis_id||null};
+      const record={analysis_id:uuid(),image_sha256:imageSha256,source_image_ref:sourceImageRef,analysis_type:analysisType,revision_no:Number(previous?.revision_no||0)+1,forced:forced?1:0,provider,model,prompt_version:promptVersion,region_preset:regionPreset,result_json:resultJson,created_at:new Date().toISOString(),supersedes_analysis_id:previous?.analysis_id||null};
       await snapshot(`before_analysis_revision_${analysisType}`);
       withSqliteCoordinatedMutation(begin);
       try{
@@ -52,9 +55,9 @@ export async function saveAnalysisRevision({imageSha256,sourceImageRef=null,anal
       // Do not attempt SQL rollback after COMMIT on an ambiguous ACK.
       await withSqliteCoordinatedMutation(()=>persist({primaryMutationLease:lease}));
       acknowledged=true;
-      const completed={...record,result,identity_context:binding.context,identity_binding_status:binding.status};
+      const completed={...record,result:JSON.parse(resultJson),identity_context:binding.context,identity_binding_status:binding.status};
       // A listener exception cannot convert a durable success into a retry.
-      try{globalThis.dispatchEvent?.(new CustomEvent('pokemon-sleep:analysis-revision-saved',{detail:completed}));}catch{}
+      try{globalThis.dispatchEvent?.(new CustomEvent('pokemon-sleep:analysis-revision-saved',{detail:{...completed,result:JSON.parse(resultJson)}}));}catch{}
       return completed;
     });
   }finally{

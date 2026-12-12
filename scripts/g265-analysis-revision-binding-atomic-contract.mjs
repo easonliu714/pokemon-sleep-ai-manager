@@ -45,11 +45,15 @@ try {
   globalThis.PokemonSleepPerImageRuntimeContextV042733={getState:()=>({selected_count:2}),contextForItem:id=>id==='a'.repeat(64)?structuredClone(original):null};
   // The mutable target is already different even before save; exact image wins.
   identity.setActiveAnalysisTargetContext(identity.createNewPokemonAnalysisContext());
-  const pending=revision.saveAnalysisRevision({imageSha256:'a'.repeat(64),analysisType:'test',result:{synthetic:true}});
+  const inputPayload={synthetic:true,nested:{value:'original'}};
+  const pending=revision.saveAnalysisRevision({imageSha256:'a'.repeat(64),analysisType:'test',result:inputPayload});
+  inputPayload.nested.value='after_intake';
   identity.setActiveAnalysisTargetContext(identity.createNewPokemonAnalysisContext());
   // Change batch authority while admission is pending; event cannot rebind.
   globalThis.PokemonSleepPerImageRuntimeContextV042733.contextForItem=()=>identity.createNewPokemonAnalysisContext();
   const saved=await pending;
+  assert.equal(saved.result.nested.value,'original','returned evidence must be frozen at intake');
+  assert.deepEqual(saved.result,JSON.parse(saved.result_json),'returned evidence must match durable JSON');
   const beforeReplay=state.writes.length;
   globalThis.dispatchEvent(new CustomEvent('pokemon-sleep:analysis-revision-saved',{detail:saved}));
   const ack=state.acks[0]||[];
@@ -58,6 +62,7 @@ try {
   console.log(JSON.stringify({acks:state.acks.length,revisionWrites:rev.length,bindingWrites:binding.length,errors,guard:guard.getSqliteDirectWriteGuardStatus().status}));
   assert.equal(state.acks.length,1,'one durable ACK only');
   assert.equal(rev.length,1,'revision in ACK');
+  assert.equal(JSON.parse(rev[0].args[10]).nested.value,'original','persisted JSON must match intake, not later caller mutation');
   assert.equal(binding.length,1,'binding must be in the SAME durable ACK');
   assert.ok(rev[0].tx&&binding[0].tx,'both inserts inside transaction');
   assert.equal(binding[0].args[0],saved.analysis_id);

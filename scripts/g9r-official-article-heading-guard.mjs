@@ -15,16 +15,50 @@ export function decodeOfficialVisibleEntities(value){
     .replace(/&nbsp;/gi,' ').replace(/&amp;/gi,'&')
     .replace(/&lt;/gi,'<').replace(/&gt;/gi,'>');
 }
+// Shared visibility filter: callers cannot omit hidden-ancestor exclusion.
+export function visibleOfficialHtml(html){
+  const source=String(html)
+    .replace(/<!--[\s\S]*?-->/g,' ')
+    .replace(/<(noscript|textarea|template|script|style)\b[^>]*>[\s\S]*?<\/\1>/gi,' ');
+  const voidTags=new Set(['area','base','br','col','embed','hr','img','input','link','meta','param','source','track','wbr']);
+  const stack=[];
+  let hiddenDepth=0,cursor=0,visible='';
+  for(const match of source.matchAll(/<\/?([a-z][\w:-]*)\b[^>]*>/gi)){
+    if(hiddenDepth===0)visible+=source.slice(cursor,match.index);
+    const tag=match[0],name=match[1].toLowerCase();
+    if(tag.startsWith('</')){
+      const index=stack.map(frame=>frame.name).lastIndexOf(name);
+      if(index<0){
+        if(hiddenDepth===0)visible+=tag;
+      }else{
+        const wasHidden=hiddenDepth>0;
+        for(const frame of stack.splice(index))if(frame.hidden)hiddenDepth--;
+        if(!wasHidden)visible+=tag;
+      }
+    }else{
+      const hiddenAttr=/(?:^|\s)(?:hidden|inert)(?=\s|=|\/?>)/i.test(tag)
+        ||/(?:^|\s)aria-hidden\s*=\s*(?:"true"|'true'|true)(?=\s|\/?>)/i.test(tag);
+      const style=tag.match(/(?:^|\s)style\s*=\s*(?:"([^"]*)"|'([^']*)')/i);
+      const hiddenStyle=Boolean(style&&/(?:^|;)\s*(?:display\s*:\s*none|visibility\s*:\s*hidden)(?:\s*!important)?\s*(?:;|$)/i.test(style[1]??style[2]??''));
+      const hidden=hiddenAttr||hiddenStyle;
+      if(hiddenDepth===0&&!hidden)visible+=tag;
+      if(!voidTags.has(name)&&!(/\/\s*>$/.test(tag))){
+        stack.push({name,hidden});
+        if(hidden)hiddenDepth++;
+      }
+    }
+    cursor=match.index+tag.length;
+  }
+  if(hiddenDepth===0)visible+=source.slice(cursor);
+  return visible;
+}
+
 export function readOfficialArticleHeadings(html){
   if(typeof html!=='string')
     throw new Error('G9R_OFFICIAL_ARTICLE_H1_REVIEW_REQUIRED:INVALID_INPUT');
   // Ignore non-rendered fallback/input containers before selecting the authoritative article H1.
   // Otherwise a stale hidden H1 can impersonate a changed visible official article.
-  const visible=html.replace(/<!--[\s\S]*?-->/g,' ')
-    .replace(/<noscript\b[^>]*>[\s\S]*?<\/noscript>/gi,' ')
-    .replace(/<textarea\b[^>]*>[\s\S]*?<\/textarea>/gi,' ')
-    .replace(/<template\b[^>]*>[\s\S]*?<\/template>/gi,' ')
-    .replace(/<(script|style)\b[^>]*>[\s\S]*?<\/\1>/gi,' ');
+  const visible=visibleOfficialHtml(html);
   // A non-rendered H1 cannot certify current article identity. Attribute-level
   // hidden/inert/aria-hidden/inline-style evidence is fail-closed; this is not
   // a general CSS visibility engine and never relaxes the exact visible title.
