@@ -1,0 +1,558 @@
+{
+  "schema": "pokemon-sleep-gov02-downstream-reader-scan/v1",
+  "status": "NON_AUTHORITATIVE_PARTIAL",
+  "ref": "b5c2586313038a45379888e4e16f746e9248351a",
+  "inventory_blob": "29f41a8eff5800f977fa9658d577411ed79d0264",
+  "prior_scan_blob": "9a1733c5eaa51c23530e5013b968c9908411ff33",
+  "governance_parent": "c06a52f3fee8bc4ae7e65bee66e4c856f40a17a1",
+  "scope": "Batch18; 125 unique paths reconciled across all prior 17 batches before scanning 8 previously unscanned inventory entries",
+  "inventory_delta": {
+    "added": [],
+    "updated": [],
+    "previous_total": 341,
+    "candidate_total": 341
+  },
+  "results": [
+    {
+      "path": "scripts/v04275-pe4-effective-weekly-consumer-banner-contract.mjs",
+      "sha": "2b3bab82bfc6b8b9b84bad5be81022eff110abfa",
+      "prior_sha": "2b3bab82bfc6b8b9b84bad5be81022eff110abfa",
+      "verified": true,
+      "chars": 3858,
+      "exact_canonical_mentions": [],
+      "possible_indirect_readers": [
+        {
+          "line": 6,
+          "text": "const bannerSource=fs.readFileSync('assets/js/weekly-context-consumer-banner.js','utf8');"
+        }
+      ],
+      "imports": [
+        {
+          "line": 1,
+          "text": "import assert from 'node:assert/strict';"
+        },
+        {
+          "line": 2,
+          "text": "import fs from 'node:fs';"
+        },
+        {
+          "line": 3,
+          "text": "import {buildEffectiveWeeklyContext} from '../assets/js/effective-weekly-context.js';"
+        },
+        {
+          "line": 4,
+          "text": "import {currentProductionAuthorityRegistry} from '../assets/js/production-authority-registry.js';"
+        }
+      ]
+    },
+    {
+      "path": "scripts/v04275-pe6-strategy-event-provenance-contract.mjs",
+      "sha": "16bd97fbdc355f17d1bcd47e11b687ca53be198c",
+      "prior_sha": "16bd97fbdc355f17d1bcd47e11b687ca53be198c",
+      "verified": true,
+      "chars": 6858,
+      "exact_canonical_mentions": [],
+      "possible_indirect_readers": [],
+      "imports": [
+        {
+          "line": 1,
+          "text": "import assert from 'node:assert/strict';"
+        },
+        {
+          "line": 2,
+          "text": "import {"
+        },
+        {
+          "line": 6,
+          "text": "import {"
+        },
+        {
+          "line": 10,
+          "text": "import {"
+        },
+        {
+          "line": 14,
+          "text": "import {currentProductionAuthorityRegistry} from '../assets/js/production-authority-registry.js';"
+        }
+      ]
+    },
+    {
+      "path": "scripts/v04275-g72-effective-event-energy-authority-contract.mjs",
+      "sha": "16030b9dd5e3c22b1bbcaeb2e04df838d28a859b",
+      "prior_sha": "16030b9dd5e3c22b1bbcaeb2e04df838d28a859b",
+      "verified": true,
+      "chars": 5391,
+      "exact_canonical_mentions": [],
+      "possible_indirect_readers": [
+        {
+          "line": 51,
+          "text": "const local=fs.readFileSync('assets/js/recipe-portfolio-contention-local.js','utf8');"
+        },
+        {
+          "line": 57,
+          "text": "const ui=fs.readFileSync('assets/js/war-room-cooking-planner-ui.js','utf8');"
+        }
+      ],
+      "imports": [
+        {
+          "line": 1,
+          "text": "import assert from 'node:assert/strict';"
+        },
+        {
+          "line": 2,
+          "text": "import fs from 'node:fs';"
+        },
+        {
+          "line": 3,
+          "text": "import {resolveRecipePortfolioEnergyContext,RECIPE_PORTFOLIO_EVENT_AUTHORITY_VERSION} from '../assets/js/recipe-portfolio-event-authority.js';"
+        },
+        {
+          "line": 4,
+          "text": "import {projectRecipePortfolioContention} from '../assets/js/recipe-portfolio-contention.js';"
+        },
+        {
+          "line": 5,
+          "text": "import {currentProductionAuthorityRegistry} from '../assets/js/production-authority-registry.js';"
+        }
+      ]
+    },
+    {
+      "path": "scripts/g265-concise-warroom-decision-vm-contract.mjs",
+      "sha": "6cce25cba936df75b8fefb149f9cbb60605596f5",
+      "prior_sha": "6cce25cba936df75b8fefb149f9cbb60605596f5",
+      "verified": true,
+      "chars": 2385,
+      "exact_canonical_mentions": [],
+      "possible_indirect_readers": [
+        {
+          "line": 6,
+          "text": "const raw=fs.readFileSync('assets/js/war-room-strategy-context-ui.js','utf8');"
+        }
+      ],
+      "imports": [
+        {
+          "line": 1,
+          "text": "import assert from 'node:assert/strict';"
+        },
+        {
+          "line": 2,
+          "text": "import fs from 'node:fs';"
+        },
+        {
+          "line": 3,
+          "text": "import vm from 'node:vm';"
+        }
+      ]
+    },
+    {
+      "path": "scripts/g265-named-team-draft-eligibility-vm-contract.mjs",
+      "sha": "4a7746eed93e947e6208753495c0ebdc71557641",
+      "prior_sha": "4a7746eed93e947e6208753495c0ebdc71557641",
+      "verified": true,
+      "chars": 4600,
+      "exact_canonical_mentions": [],
+      "possible_indirect_readers": [
+        {
+          "line": 6,
+          "text": "const source=fs.readFileSync(path,'utf8');"
+        }
+      ],
+      "imports": [
+        {
+          "line": 1,
+          "text": "import assert from 'node:assert/strict';"
+        },
+        {
+          "line": 2,
+          "text": "import fs from 'node:fs';"
+        },
+        {
+          "line": 3,
+          "text": "import vm from 'node:vm';"
+        }
+      ]
+    },
+    {
+      "path": "scripts/g265-named-draft-future-apply-review-contract.mjs",
+      "sha": "8c4c39a9f8f8f335781a4bb7cf79c59ed08da78e",
+      "prior_sha": "8c4c39a9f8f8f335781a4bb7cf79c59ed08da78e",
+      "verified": true,
+      "chars": 4931,
+      "exact_canonical_mentions": [],
+      "possible_indirect_readers": [
+        {
+          "line": 4,
+          "text": "import {readFileSync} from 'node:fs';"
+        },
+        {
+          "line": 8,
+          "text": "const src=readFileSync('assets/js/war-room-named-team-draft-apply-review.js','utf8');"
+        },
+        {
+          "line": 10,
+          "text": "const store=readFileSync('assets/js/war-room-named-team-draft-store.js','utf8');"
+        }
+      ],
+      "imports": [
+        {
+          "line": 3,
+          "text": "import assert from 'node:assert/strict';"
+        },
+        {
+          "line": 4,
+          "text": "import {readFileSync} from 'node:fs';"
+        },
+        {
+          "line": 5,
+          "text": "import {classifyNamedTeamDraftEligibility} from '../assets/js/war-room-named-team-draft-contract.js';"
+        },
+        {
+          "line": 6,
+          "text": "import {classifyNamedDraftFutureApplyReview as check} from '../assets/js/war-room-named-team-draft-apply-review.js';"
+        }
+      ]
+    },
+    {
+      "path": "scripts/g265-named-team-draft-sqlite-contract.mjs",
+      "sha": "4f25b80f70ca28797bee9b2052550a1d02ebe1f0",
+      "prior_sha": "4f25b80f70ca28797bee9b2052550a1d02ebe1f0",
+      "verified": true,
+      "chars": 8856,
+      "exact_canonical_mentions": [],
+      "possible_indirect_readers": [
+        {
+          "line": 9,
+          "text": "const contract=fs.readFileSync('assets/js/war-room-named-team-draft-contract.js','utf8');"
+        },
+        {
+          "line": 10,
+          "text": "const source=fs.readFileSync('assets/js/war-room-named-team-draft-store.js','utf8');"
+        },
+        {
+          "line": 94,
+          "text": "await import('./g265-named-draft-durable-reload-review-contract.mjs');"
+        },
+        {
+          "line": 97,
+          "text": "await import('./g265-named-draft-two-tab-durable-cas-contract.mjs');"
+        }
+      ],
+      "imports": [
+        {
+          "line": 1,
+          "text": "import assert from 'node:assert/strict';"
+        },
+        {
+          "line": 2,
+          "text": "import fs from 'node:fs';"
+        },
+        {
+          "line": 3,
+          "text": "import vm from 'node:vm';"
+        },
+        {
+          "line": 4,
+          "text": "import initSqlJs from 'sql.js';"
+        }
+      ]
+    },
+    {
+      "path": "scripts/g265-cross-module-stale-export-race-repro.mjs",
+      "sha": "9b1442eeea2b2dde613d3caf6b4e3e48e19efa25",
+      "prior_sha": "9b1442eeea2b2dde613d3caf6b4e3e48e19efa25",
+      "verified": true,
+      "chars": 4324,
+      "exact_canonical_mentions": [],
+      "possible_indirect_readers": [
+        {
+          "line": 7,
+          "text": "const store=fs.readFileSync('scripts/fixtures/g265-named-draft-pre-native-admission-legacy-source.txt','utf8');"
+        },
+        {
+          "line": 8,
+          "text": "const contract=fs.readFileSync('assets/js/war-room-named-team-draft-contract.js','utf8');"
+        },
+        {
+          "line": 9,
+          "text": "const database=fs.readFileSync('assets/js/database.js','utf8');"
+        }
+      ],
+      "imports": [
+        {
+          "line": 1,
+          "text": "import assert from 'node:assert/strict';"
+        },
+        {
+          "line": 2,
+          "text": "import fs from 'node:fs';"
+        },
+        {
+          "line": 3,
+          "text": "import vm from 'node:vm';"
+        }
+      ]
+    }
+  ],
+  "previous_scanned": 125,
+  "scanned_total": 133,
+  "unscanned_count": 208,
+  "indirect_children": {
+    "scope": "5 literal children of Batch17 historical version runners; absent from original direct inventory and all earlier scans; excluded from 341 denominator; not whole transitive graph",
+    "results": [
+      {
+        "path": "scripts/v04271-release-contract.mjs",
+        "sha": "cc0dbfa1761f4769a4f1fda1d172e8c880282260",
+        "prior_sha": null,
+        "verified": true,
+        "chars": 4780,
+        "exact_canonical_mentions": [],
+        "possible_indirect_readers": [
+          {
+            "line": 12,
+            "text": "const read=path=>fs.readFileSync(path,'utf8');"
+          }
+        ],
+        "imports": [
+          {
+            "line": 1,
+            "text": "import assert from 'node:assert/strict';"
+          },
+          {
+            "line": 2,
+            "text": "import fs from 'node:fs';"
+          },
+          {
+            "line": 3,
+            "text": "import vm from 'node:vm';"
+          },
+          {
+            "line": 4,
+            "text": "import {"
+          }
+        ]
+      },
+      {
+        "path": "scripts/v04272-release-contract.mjs",
+        "sha": "69ee8affb77649d44a531fcd0972c4584df659d4",
+        "prior_sha": null,
+        "verified": true,
+        "chars": 6343,
+        "exact_canonical_mentions": [],
+        "possible_indirect_readers": [
+          {
+            "line": 13,
+            "text": "const read=path=>fs.readFileSync(path,'utf8');"
+          }
+        ],
+        "imports": [
+          {
+            "line": 1,
+            "text": "import assert from 'node:assert/strict';"
+          },
+          {
+            "line": 2,
+            "text": "import fs from 'node:fs';"
+          },
+          {
+            "line": 3,
+            "text": "import vm from 'node:vm';"
+          },
+          {
+            "line": 4,
+            "text": "import {"
+          }
+        ]
+      },
+      {
+        "path": "scripts/v04273-release-contract.mjs",
+        "sha": "c0b64d2db265db562301fbd4e4e089cce98ef35a",
+        "prior_sha": null,
+        "verified": true,
+        "chars": 7907,
+        "exact_canonical_mentions": [],
+        "possible_indirect_readers": [
+          {
+            "line": 22,
+            "text": "const read=path=>fs.readFileSync(path,'utf8');"
+          },
+          {
+            "line": 77,
+            "text": "const workflows=fs.readdirSync('.github/workflows').filter(name=>/\\.ya?ml$/.test(name));"
+          }
+        ],
+        "imports": [
+          {
+            "line": 1,
+            "text": "import assert from 'node:assert/strict';"
+          },
+          {
+            "line": 2,
+            "text": "import fs from 'node:fs';"
+          },
+          {
+            "line": 3,
+            "text": "import vm from 'node:vm';"
+          },
+          {
+            "line": 4,
+            "text": "import {"
+          },
+          {
+            "line": 10,
+            "text": "import {"
+          },
+          {
+            "line": 15,
+            "text": "import {PUBLIC_CAMP_BERRY_VERSION,campBerryAuthority,resolveCampFavoriteBerries} from '../assets/js/public-camp-berry-master.js';"
+          },
+          {
+            "line": 16,
+            "text": "import {PUBLIC_BERRY_STRENGTH_VERSION,berryNameForType,resolveBerryStrength} from '../assets/js/public-berry-strength-master.js';"
+          },
+          {
+            "line": 17,
+            "text": "import {MASTER_DATA_VERSION} from '../assets/js/shared-master-data.js';"
+          },
+          {
+            "line": 18,
+            "text": "import {E3C6B_SCHEMA_MIGRATION_VERSION} from '../assets/js/migrations.js';"
+          },
+          {
+            "line": 19,
+            "text": "import {INGREDIENT_INVENTORY_INTEGRITY_MIGRATION_VERSION} from '../assets/js/ingredient-inventory-integrity-contract.js';"
+          },
+          {
+            "line": 20,
+            "text": "import {currentProductionAuthorityRegistry} from '../assets/js/production-authority-registry.js';"
+          }
+        ]
+      },
+      {
+        "path": "scripts/v04274-release-contract.mjs",
+        "sha": "33930b59a09eb87e96caea282464a873cf602052",
+        "prior_sha": null,
+        "verified": true,
+        "chars": 9846,
+        "exact_canonical_mentions": [],
+        "possible_indirect_readers": [
+          {
+            "line": 15,
+            "text": "const read=path=>fs.readFileSync(path,'utf8');"
+          },
+          {
+            "line": 102,
+            "text": "const workflows=fs.readdirSync('.github/workflows').filter(name=>/\\.ya?ml$/.test(name));"
+          }
+        ],
+        "imports": [
+          {
+            "line": 1,
+            "text": "import assert from 'node:assert/strict';"
+          },
+          {
+            "line": 2,
+            "text": "import fs from 'node:fs';"
+          },
+          {
+            "line": 3,
+            "text": "import vm from 'node:vm';"
+          },
+          {
+            "line": 4,
+            "text": "import {RECIPE_RECOGNITION_EXACT_RECOVERY_VERSION} from '../assets/js/recipe-recognition-exact-recovery.js';"
+          },
+          {
+            "line": 5,
+            "text": "import {UC_IMG_GEMINI_ADAPTER_VERSION} from '../assets/js/uc-img-gemini-adapter.js';"
+          },
+          {
+            "line": 6,
+            "text": "import {UC_IMG_WEEKLY_PLATFORM_AUTHORITY_VERSION,buildUcImgWeeklySemanticDataProperties} from '../assets/js/uc-img-weekly-platform-authority.js';"
+          },
+          {
+            "line": 7,
+            "text": "import {PUBLIC_BERRY_STRENGTH_VERSION,canonicalBerryName} from '../assets/js/public-berry-strength-master.js';"
+          },
+          {
+            "line": 8,
+            "text": "import {BERRY_BY_TYPE} from '../assets/js/pokemon-master-options.js';"
+          },
+          {
+            "line": 9,
+            "text": "import {POKEMON_ROSTER_FILTER_CONTRACT_VERSION} from '../assets/js/pokemon-roster-filter-contract.js';"
+          },
+          {
+            "line": 10,
+            "text": "import {POKEMON_CANDIDATE_FEATURE_VERSION,POKEMON_CANDIDATE_BERRY_IDENTITY_VERSION} from '../assets/js/pokemon-candidate-feature-projection.js';"
+          },
+          {
+            "line": 11,
+            "text": "import {currentProductionAuthorityRegistry} from '../assets/js/production-authority-registry.js';"
+          },
+          {
+            "line": 12,
+            "text": "import {E3C6B_SCHEMA_MIGRATION_VERSION} from '../assets/js/migrations.js';"
+          },
+          {
+            "line": 13,
+            "text": "import {INGREDIENT_INVENTORY_INTEGRITY_MIGRATION_VERSION} from '../assets/js/ingredient-inventory-integrity-contract.js';"
+          }
+        ]
+      },
+      {
+        "path": "scripts/v04275-public-event-master-contract.mjs",
+        "sha": "db659061d4356fe2215412c487853c9b01ce4f58",
+        "prior_sha": null,
+        "verified": true,
+        "chars": 13163,
+        "exact_canonical_mentions": [],
+        "possible_indirect_readers": [
+          {
+            "line": 19,
+            "text": "const read=path=>fs.readFileSync(path,'utf8');"
+          }
+        ],
+        "imports": [
+          {
+            "line": 1,
+            "text": "import assert from 'node:assert/strict';"
+          },
+          {
+            "line": 2,
+            "text": "import crypto from 'node:crypto';"
+          },
+          {
+            "line": 3,
+            "text": "import fs from 'node:fs';"
+          },
+          {
+            "line": 4,
+            "text": "import vm from 'node:vm';"
+          },
+          {
+            "line": 5,
+            "text": "import {"
+          },
+          {
+            "line": 14,
+            "text": "import {buildEffectiveWeeklyContext,EFFECTIVE_WEEKLY_CONTEXT_VERSION} from '../assets/js/effective-weekly-context.js';"
+          },
+          {
+            "line": 15,
+            "text": "import {PUBLIC_EVENT_MASTER_SCHEMA_MIGRATION_VERSION} from '../assets/js/public-event-master-schema.js';"
+          },
+          {
+            "line": 16,
+            "text": "import {WEEKLY_EVENT_EFFECT_REGISTRY_VERSION,projectWeeklyEventEffects} from '../assets/js/weekly-event-effect-registry.js';"
+          },
+          {
+            "line": 17,
+            "text": "import {currentProductionAuthorityRegistry} from '../assets/js/production-authority-registry.js';"
+          }
+        ]
+      }
+    ],
+    "errors": []
+  },
+  "limitations": "Static literal and indirect locator scan, not runtime compatibility. No GOV03 cutover."
+}

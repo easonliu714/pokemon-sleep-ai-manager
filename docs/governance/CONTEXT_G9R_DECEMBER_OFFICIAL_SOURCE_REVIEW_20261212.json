@@ -1,0 +1,46 @@
+{
+  "schema": "pokemon-sleep-g9r-source-review/v1",
+  "status": "HOLD_SOURCE_REVIEW",
+  "scope": "Rendered/indexed public official text discovery only; no raw article bytes, no certified H1 identity, no source promotion",
+  "ref": "b5c2586313038a45379888e4e16f746e9248351a",
+  "source_guard_candidate_blob": "0150ec6f96a1d25d06b3529c8aee539167caf44b",
+  "notices": [
+    {
+      "official_url": "https://www.pokemonsleep.net/zh/news/343734363633303739323932393630373731/",
+      "published_date": "2026-12-09",
+      "event": "Holiday 2026 double dream shard research",
+      "start_local": "2026-12-21T04:00:00+08:00",
+      "end_exclusive_local": "2026-12-28T04:00:00+08:00",
+      "camp_scope": [
+        "Greengrass Isle",
+        "Greengrass Isle EX"
+      ],
+      "authority": "DISCOVERY_ONLY"
+    },
+    {
+      "official_url": "https://www.pokemonsleep.net/zh/news/343731383030313635353336313034343530/",
+      "published_date": "2026-12-11",
+      "event": "Good Sleep Day 42",
+      "start_local": "2026-12-23T04:00:00+08:00",
+      "end_exclusive_local": "2026-12-26T04:00:00+08:00",
+      "camp_scope": [
+        "ALL"
+      ],
+      "authority": "DISCOVERY_ONLY"
+    }
+  ],
+  "overlap_candidate": {
+    "start_local": "2026-12-23T04:00:00+08:00",
+    "end_exclusive_local": "2026-12-26T04:00:00+08:00",
+    "scope": "holiday eligible camps only; different effect families and same-effect MAX remain subject to strict source validation",
+    "admitted": false
+  },
+  "raw_access": {
+    "status": "NOT_VERIFIED",
+    "note": "Direct open of the two exact public official URLs returned tool inaccessible errors; search-indexed official text did not establish raw HTML, final response provenance or SHA256."
+  },
+  "public_master_write": false,
+  "player_data_write": false,
+  "prior_owner_visual_evidence": "November banquet bounded visual OWNER_PASS remains untouched; issue #19 OPEN",
+  "next_action": "Obtain authorized strict raw response provenance for the two distinct official articles; validate exact event dates/camps/effects/overlap before any data-only proposal."
+}
