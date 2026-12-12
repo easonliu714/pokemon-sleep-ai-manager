@@ -1,0 +1,445 @@
+{
+  "schema": "pokemon-sleep-gov02-downstream-reader-scan/v1",
+  "status": "NON_AUTHORITATIVE_PARTIAL",
+  "ref": "4828dbffa278be62c59fc140bfbf2993e57262fe",
+  "inventory_blob": "29f41a8eff5800f977fa9658d577411ed79d0264",
+  "prior_scan_blob": "c7c5669da81148c398022cd5042dc98388d4ac8c",
+  "governance_parent": "95050942ce15824dc5b2042ee3b4ffb37a80b72c",
+  "scope": "Batch17 OWNER_DIRECT; 8 unique previously unscanned paths verified against 16 prior batches in preceding conversation; STOP unchanged, explicitly authorized direct work only",
+  "inventory_delta": {
+    "added": [],
+    "updated": [],
+    "previous_total": 341,
+    "candidate_total": 341
+  },
+  "results": [
+    {
+      "path": "scripts/v04275531-startup-idb-sw-reliability-contract.mjs",
+      "sha": "2887f6796cd87f176219e6b3831b3ef088052fdd",
+      "prior_sha": "2887f6796cd87f176219e6b3831b3ef088052fdd",
+      "chars": 15241,
+      "verified": true,
+      "scan_kind": "FIRST_SCAN",
+      "exact_canonical_mentions": [],
+      "possible_indirect_readers": [
+        {
+          "line": 10,
+          "text": "const storageSource=fs.readFileSync(new URL('../assets/js/storage.js',import.meta.url),'utf8');"
+        },
+        {
+          "line": 11,
+          "text": "const databaseSource=fs.readFileSync(new URL('../assets/js/database.js',import.meta.url),'utf8');"
+        },
+        {
+          "line": 12,
+          "text": "const watchdogSource=fs.readFileSync(new URL('../assets/js/v0394-startup-watchdog.js',import.meta.url),'utf8');"
+        },
+        {
+          "line": 13,
+          "text": "const releaseSource=fs.readFileSync(new URL('../assets/js/v0382-release-authority.js',import.meta.url),'utf8');"
+        },
+        {
+          "line": 14,
+          "text": "const bootstrapSource=fs.readFileSync(new URL('../assets/js/bootstrap.js',import.meta.url),'utf8');"
+        },
+        {
+          "line": 15,
+          "text": "const appSource=fs.readFileSync(new URL('../assets/js/app.js',import.meta.url),'utf8');"
+        },
+        {
+          "line": 77,
+          "text": "const storageV2=await import(`../assets/js/storage.js?v5531v2=${Date.now()}`);"
+        },
+        {
+          "line": 89,
+          "text": "const storageV3=await import(`../assets/js/storage.js?v5531v3=${Date.now()}`);"
+        },
+        {
+          "line": 165,
+          "text": "await import('./g479-sw-network-failure-replay.mjs');"
+        },
+        {
+          "line": 167,
+          "text": "await import('./g479-startup-stage-owner-replay.mjs');"
+        },
+        {
+          "line": 209,
+          "text": "await import('./g479-public-catalog-runtime-stage-contract.mjs');"
+        }
+      ],
+      "imports": [
+        {
+          "line": 1,
+          "text": "import assert from 'node:assert/strict';"
+        },
+        {
+          "line": 2,
+          "text": "import initSqlJs from 'sql.js';"
+        },
+        {
+          "line": 3,
+          "text": "import {DDL,SEED_SQL} from '../assets/js/schema.js';"
+        },
+        {
+          "line": 4,
+          "text": "import {applyFreshDatabaseBootstrap,applyAllMigrations} from '../assets/js/migrations.js';"
+        },
+        {
+          "line": 5,
+          "text": "import fs from 'node:fs';"
+        },
+        {
+          "line": 6,
+          "text": "import 'fake-indexeddb/auto';"
+        },
+        {
+          "line": 7,
+          "text": "import {CANDY_FAMILY_STORAGE_MIGRATION_VERSION} from '../assets/js/candy-family-storage-authority.js';"
+        },
+        {
+          "line": 8,
+          "text": "import {evaluatePublicCatalogVersionAuthority,decidePublicCatalogStartup,persistPublicCatalogFingerprint,readPersistedPublicCatalogFingerprint,canBypassPublicCatalogHydration} from '../assets/js/public-catalog-startup-authority.js';"
+        }
+      ]
+    },
+    {
+      "path": "scripts/v0427553-mobile-snapshot-candy-ui-performance-contract.mjs",
+      "sha": "ef47c32acccc7a835be1d58d725ad9691b1babe5",
+      "prior_sha": "ef47c32acccc7a835be1d58d725ad9691b1babe5",
+      "chars": 12021,
+      "verified": true,
+      "scan_kind": "FIRST_SCAN",
+      "exact_canonical_mentions": [],
+      "possible_indirect_readers": [
+        {
+          "line": 15,
+          "text": "const storageSource=fs.readFileSync(new URL('../assets/js/storage.js',import.meta.url),'utf8');"
+        },
+        {
+          "line": 16,
+          "text": "const appSource=fs.readFileSync(new URL('../assets/js/app.js',import.meta.url),'utf8');"
+        },
+        {
+          "line": 17,
+          "text": "const candyUiSource=fs.readFileSync(new URL('../assets/js/candy-quantity-screenshot-ui.js',import.meta.url),'utf8');"
+        },
+        {
+          "line": 18,
+          "text": "const versionSource=fs.readFileSync(new URL('../assets/js/version-authority.js',import.meta.url),'utf8');"
+        },
+        {
+          "line": 19,
+          "text": "const indexSource=fs.readFileSync(new URL('../index.html',import.meta.url),'utf8');"
+        },
+        {
+          "line": 20,
+          "text": "const publicCatalogSource=fs.readFileSync(new URL('../assets/js/public-catalog-workbench.js',import.meta.url),'utf8');"
+        },
+        {
+          "line": 21,
+          "text": "const debugTraceSource=fs.readFileSync(new URL('../assets/js/debug-trace-manager.js',import.meta.url),'utf8');"
+        },
+        {
+          "line": 120,
+          "text": "const storage=await import(`../assets/js/storage.js?v0427553=${Date.now()}`);"
+        },
+        {
+          "line": 127,
+          "text": "await import('../assets/js/version-authority.js');"
+        }
+      ],
+      "imports": [
+        {
+          "line": 1,
+          "text": "import assert from 'node:assert/strict';"
+        },
+        {
+          "line": 2,
+          "text": "import fs from 'node:fs';"
+        },
+        {
+          "line": 3,
+          "text": "import 'fake-indexeddb/auto';"
+        },
+        {
+          "line": 4,
+          "text": "import {CANDY_FAMILY_STORAGE_MIGRATION_VERSION} from '../assets/js/candy-family-storage-authority.js';"
+        },
+        {
+          "line": 5,
+          "text": "import {"
+        }
+      ]
+    },
+    {
+      "path": "scripts/regression-gate.mjs",
+      "sha": "4f1cb8595b4e79d1e73eaedbf889e9785c637ec0",
+      "prior_sha": "4f1cb8595b4e79d1e73eaedbf889e9785c637ec0",
+      "chars": 21074,
+      "verified": true,
+      "scan_kind": "FIRST_SCAN",
+      "exact_canonical_mentions": [],
+      "possible_indirect_readers": [
+        {
+          "line": 2,
+          "text": "import {mkdtemp,readFile,rm,readdir,stat,writeFile} from 'node:fs/promises';"
+        },
+        {
+          "line": 5,
+          "text": "import {spawnSync} from 'node:child_process';"
+        },
+        {
+          "line": 16,
+          "text": "const text=async path=>readFile(new URL(path,root),'utf8');"
+        },
+        {
+          "line": 22,
+          "text": "async function listJs(dirUrl){const out=[];for(const name of await readdir(dirUrl)){const url=new URL(`${name}${(await stat(new URL(name,dirUrl))).isDirectory()?'/':''}`,dirUrl);if((await stat(url)).isDirectory())out.push(...await listJs(url));else if(name.endsWith('.js'))out.push(url);}return out;}"
+        },
+        {
+          "line": 27,
+          "text": "  try{const files=[...await listJs(new URL('assets/js/',root)),new URL('service-worker.js',root)];for(const file of files){const target=join(temp,relative(new URL('.',root).pathname,file.pathname).replaceAll('/','__')+'.mjs');await writeFile(target,await readFile(file,'utf8'));const result=spawnSync(process.execPath,['--check',target],{encoding:'utf8'});assert.equal(result.status,0,`JavaScript syntax error: ${file.pathname}\\n${result.stderr}`);}console.log(`PASS syntax: ${files.length} JavaScript files`);}finally{await rm(temp,{recursive:true,force:true});}"
+        },
+        {
+          "line": 142,
+          "text": "  let unified=null;try{unified=await readFile(unifiedUrl,'utf8');}catch{}"
+        },
+        {
+          "line": 164,
+          "text": "  try{await readFile(new URL('assets/js/recipe-unified-player-workbench.js',root),'utf8');assets.push('recipe-unified-player-workbench.js');}catch{}"
+        }
+      ],
+      "imports": [
+        {
+          "line": 1,
+          "text": "import assert from 'node:assert/strict';"
+        },
+        {
+          "line": 2,
+          "text": "import {mkdtemp,readFile,rm,readdir,stat,writeFile} from 'node:fs/promises';"
+        },
+        {
+          "line": 3,
+          "text": "import {tmpdir} from 'node:os';"
+        },
+        {
+          "line": 4,
+          "text": "import {dirname,join,relative} from 'node:path';"
+        },
+        {
+          "line": 5,
+          "text": "import {spawnSync} from 'node:child_process';"
+        },
+        {
+          "line": 6,
+          "text": "import {createRequire} from 'node:module';"
+        },
+        {
+          "line": 7,
+          "text": "import initSqlJs from 'sql.js';"
+        },
+        {
+          "line": 8,
+          "text": "import {DDL,SEED_SQL} from '../assets/js/schema.js';"
+        },
+        {
+          "line": 9,
+          "text": "import {applyAllMigrations,E3C6B_SCHEMA_MIGRATION_VERSION} from '../assets/js/migrations.js';"
+        },
+        {
+          "line": 10,
+          "text": "import {INGREDIENT_INVENTORY_IDENTITY_MIGRATION_VERSION,INGREDIENT_INVENTORY_INTEGRITY_MIGRATION_VERSION} from '../assets/js/ingredient-inventory-integrity-contract.js';"
+        },
+        {
+          "line": 11,
+          "text": "import {PUBLIC_EVENT_MASTER_SCHEMA_MIGRATION_VERSION} from '../assets/js/public-event-master-schema.js';"
+        },
+        {
+          "line": 12,
+          "text": "import {G121_AUTHORITY_SCHEMA_MIGRATION_VERSION} from '../assets/js/g121-authority.js';"
+        },
+        {
+          "line": 13,
+          "text": "import {RECIPE_ATTEMPT_FEEDBACK_MIGRATION_VERSION} from '../assets/js/recipe-attempt-feedback.js';"
+        }
+      ]
+    },
+    {
+      "path": "scripts/ingredient-inventory-integrity-regression.mjs",
+      "sha": "ba8b06f43e66154652efc69160eb06290ac0e654",
+      "prior_sha": "ba8b06f43e66154652efc69160eb06290ac0e654",
+      "chars": 8107,
+      "verified": true,
+      "scan_kind": "FIRST_SCAN",
+      "exact_canonical_mentions": [],
+      "possible_indirect_readers": [],
+      "imports": [
+        {
+          "line": 1,
+          "text": "import assert from 'node:assert/strict';"
+        },
+        {
+          "line": 2,
+          "text": "import {dirname,join} from 'node:path';"
+        },
+        {
+          "line": 3,
+          "text": "import {createRequire} from 'node:module';"
+        },
+        {
+          "line": 4,
+          "text": "import initSqlJs from 'sql.js';"
+        },
+        {
+          "line": 5,
+          "text": "import {"
+        }
+      ]
+    },
+    {
+      "path": "scripts/v04275-predecessor-release-contract-runner.mjs",
+      "sha": "aa9c3b99872287ff644b5497f91214980b1cad3c",
+      "prior_sha": "aa9c3b99872287ff644b5497f91214980b1cad3c",
+      "chars": 1719,
+      "verified": true,
+      "scan_kind": "FIRST_SCAN",
+      "exact_canonical_mentions": [],
+      "possible_indirect_readers": [
+        {
+          "line": 2,
+          "text": "import {spawnSync} from 'node:child_process';"
+        },
+        {
+          "line": 7,
+          "text": "const original=fs.readFileSync(authorityPath,'utf8');"
+        },
+        {
+          "line": 23,
+          "text": "    const result=spawnSync(process.execPath,[contract],{stdio:'inherit',env:process.env});"
+        }
+      ],
+      "imports": [
+        {
+          "line": 1,
+          "text": "import fs from 'node:fs';"
+        },
+        {
+          "line": 2,
+          "text": "import {spawnSync} from 'node:child_process';"
+        }
+      ]
+    },
+    {
+      "path": "scripts/v04273-weekly-recipe-semantic-intake-contract.mjs",
+      "sha": "8a0a6f7d6efcb4c3f6a54dd83eacab533a6d88f0",
+      "prior_sha": "8a0a6f7d6efcb4c3f6a54dd83eacab533a6d88f0",
+      "chars": 4842,
+      "verified": true,
+      "scan_kind": "FIRST_SCAN",
+      "exact_canonical_mentions": [],
+      "possible_indirect_readers": [],
+      "imports": [
+        {
+          "line": 1,
+          "text": "import assert from 'node:assert/strict';"
+        },
+        {
+          "line": 2,
+          "text": "import {"
+        },
+        {
+          "line": 10,
+          "text": "import {"
+        },
+        {
+          "line": 15,
+          "text": "import {campBerryAuthority,resolveCampFavoriteBerries} from '../assets/js/public-camp-berry-master.js';"
+        },
+        {
+          "line": 16,
+          "text": "import {berryNameForType,resolveBerryStrength} from '../assets/js/public-berry-strength-master.js';"
+        },
+        {
+          "line": 17,
+          "text": "import {MASTER_DATA_VERSION} from '../assets/js/shared-master-data.js';"
+        }
+      ]
+    },
+    {
+      "path": "scripts/g9r-november-2026-official-overlap-readonly-contract.mjs",
+      "sha": "4fd01aa00878d54cc5aa561899f12309227b4106",
+      "prior_sha": "4fd01aa00878d54cc5aa561899f12309227b4106",
+      "chars": 5872,
+      "verified": true,
+      "scan_kind": "FIRST_SCAN",
+      "exact_canonical_mentions": [],
+      "possible_indirect_readers": [],
+      "imports": [
+        {
+          "line": 1,
+          "text": "import assert from 'node:assert/strict';"
+        },
+        {
+          "line": 2,
+          "text": "import {"
+        }
+      ]
+    },
+    {
+      "path": "scripts/v04276-public-event-predecessor-contract-runner.mjs",
+      "sha": "f9afabeab6120eb275e1d310fc6a3657d914ec90",
+      "prior_sha": "f9afabeab6120eb275e1d310fc6a3657d914ec90",
+      "chars": 2330,
+      "verified": true,
+      "scan_kind": "FIRST_SCAN",
+      "exact_canonical_mentions": [],
+      "possible_indirect_readers": [
+        {
+          "line": 2,
+          "text": "import {spawnSync} from 'node:child_process';"
+        },
+        {
+          "line": 5,
+          "text": "const original=fs.readFileSync(authorityPath,'utf8');"
+        },
+        {
+          "line": 16,
+          "text": "  const direct=spawnSync(process.execPath,[contract],{stdio:'inherit',env:process.env});"
+        },
+        {
+          "line": 31,
+          "text": "    const result=spawnSync(process.execPath,[contract],{stdio:'inherit',env:process.env});"
+        }
+      ],
+      "imports": [
+        {
+          "line": 1,
+          "text": "import fs from 'node:fs';"
+        },
+        {
+          "line": 2,
+          "text": "import {spawnSync} from 'node:child_process';"
+        }
+      ]
+    }
+  ],
+  "previous_scanned": 117,
+  "scanned_total": 125,
+  "unscanned_count": 216,
+  "followup": {
+    "version_authority_temporary_rewrite_runners": [
+      "scripts/v04275-predecessor-release-contract-runner.mjs",
+      "scripts/v04276-public-event-predecessor-contract-runner.mjs"
+    ],
+    "literal_child_contracts": [
+      "scripts/v04271-release-contract.mjs",
+      "scripts/v04272-release-contract.mjs",
+      "scripts/v04273-release-contract.mjs",
+      "scripts/v04274-release-contract.mjs",
+      "scripts/v04275-public-event-master-contract.mjs"
+    ],
+    "child_scan": "NOT_RUN",
+    "must_preserve": "disposable checkout only"
+  },
+  "limitations": "Static literal and indirect locators only; runtime, transitive and full compatibility NOT_VERIFIED; no canonical cutover."
+}
