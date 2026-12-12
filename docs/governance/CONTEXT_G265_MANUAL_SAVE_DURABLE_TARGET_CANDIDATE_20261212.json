@@ -1,0 +1,49 @@
+{
+  "schema": "pokemon-sleep-g265-durable-target-candidate/v1",
+  "status": "CANDIDATE_OFFLINE_ONLY",
+  "product_ref": "b5c2586313038a45379888e4e16f746e9248351a",
+  "source_pins": {
+    "assets/js/analysis-target-identity.js": "1445540874aed66986e2a4237945108f3482bf35",
+    "assets/js/analysis-revision-store.js": "d10dab7e6448511e3b87bb017339035ac87b7035"
+  },
+  "artifacts": [
+    {
+      "path": "docs/governance/diagnostics/manual-save-durable-target-candidate.mjs",
+      "sha": "938c762dbd7af8bcf007e93a70b31189e47dc632"
+    },
+    {
+      "path": "docs/governance/diagnostics/manual-save-durable-target-candidate.test.mjs",
+      "sha": "805211cbe5de818af7c9d84eb3f19900825a465a"
+    }
+  ],
+  "execution": {
+    "command": "node --experimental-sqlite docs/governance/diagnostics/manual-save-durable-target-candidate.test.mjs",
+    "node": "v22.16.0",
+    "sqlite": "3.49.1",
+    "passed": 14,
+    "tests": [
+      "file-backed persisted existing target",
+      "conflicting event context denied",
+      "null source denied before read",
+      "read-only candidate leaves database bytes unchanged",
+      "new revision uncommitted in second connection not visible",
+      "committed newer revision blocks old intent",
+      "new revision without binding denied",
+      "new capture resolves from persistent binding",
+      "close/reopen retains verified binding",
+      "duplicate latest revision rejected",
+      "rollback leaves previous active identity valid",
+      "inactive target rejected on fresh read",
+      "denied read does not mutate bytes",
+      "closed connection fails closed"
+    ],
+    "scope": "Disposable Node SQLite file, synthetic fixture, two connections, exact code/test blob hashes matched local execution."
+  },
+  "limitations": [
+    "No production mounting or adapter admission",
+    "No SQL.js/IndexedDB/Web Locks browser runtime or durable ACK",
+    "Read-through-write TOCTOU remains HOLD; same existing loaded-primary lease required",
+    "No schema changes or player data"
+  ],
+  "next_action": "Verify exact-head product CI and establish durable draft intent/receipt and native isolation before integration."
+}
