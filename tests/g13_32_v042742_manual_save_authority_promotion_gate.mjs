@@ -85,6 +85,9 @@ const candidate={...structuredClone(groups[0].draft),nickname:'TEST42'};
 let promoted=explicit.promoteExplicitManualSaveAuthority({scope,consistency,expected:exact,draft:candidate,coreWriter});
 assert.equal(promoted.ok,true);
 assert.equal(promoted.status,'AUTHORITY_PROMOTED');
+// A session-local promotion must not be mistaken for a durable database save.
+assert.equal(promoted.durability,'SESSION_ONLY');
+assert.equal(promoted.durable_ack,false);
 assert.equal(groups[0].draft.nickname,'TEST42');
 assert.equal(promoted.draft.nickname,'TEST42');
 const promotedRecord=immutable.getRecord('G1');
@@ -149,6 +152,9 @@ assert.match(source,/CORE_DRAFT_WRITER_NOT_READY/);
 assert.match(source,/v042742_manual_save_authority_promotion_rollback/);
 assert.match(source,/PokemonSleepManualSaveAuthorityPromotionV042742/);
 assert.doesNotMatch(source,/new\s+MutationObserver/);
+assert.doesNotMatch(source,/永久覆寫目前草稿/);
+assert.match(source,/尚未確認持久化/);
+assert.equal((source.match(/status:'SAVED',durability:'SESSION_ONLY',durable_ack:false/g)||[]).length,2,'UI and API success must distinguish session authority from durable ACK');
 
 console.log(JSON.stringify({
   status:'PASS',

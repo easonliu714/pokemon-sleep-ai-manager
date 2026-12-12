@@ -1,3 +1,10 @@
+## 2026-12-12 G265 #861 — Manual Save session-only receipt (OWNER_DIRECT SOURCE/TEST CANDIDATE)
+
+- Owner explicitly authorizes guarded direct work on existing Draft #914 and governance branch while STOP remains STOP and Primary Writer disabled. No direct main, merge, deployment, or production data writes.
+- `explicit-manual-draft-save-v042737.js::promoteExplicitManualSaveAuthority`, `installExplicitManualDraftSave` (UI saveManual and public API) preserve existing success statuses, revision checks, compensation and sticky in-session guard; success receipts explicitly mark `durability: SESSION_ONLY`, `durable_ack: false`. UI no longer claims permanent overwrite. Source blob `aa618ef40b61e63475be16cbf581b4d29b6eb2d9`; historical contract additions `23a8f52b98bfacfc1c93c66209ad32aed7651b30`. Eight source-bound synthetic checks PASS; full regression and new exact-head CI pending. Prior `4828dbffa278be62c59fc140bfbf2993e57262fe` CI 8/8 is historical for the changed candidate, not current approval.
+- This is truthful session receipt classification only, NOT a durable-save implementation. Persisted target/identity, atomic draft/receipt, native Chromium Web Locks/IndexedDB ACK-loss and fresh reload remain HOLD; no unverified adapter mounted or new migration. #861 OPEN; #914 Draft. #907 OWNER_PASS, #482 HOLD, #796 RATE4 OFF, #880 SAFE_PARK and #19 source HOLD unchanged. No Android retest requested.
+- GOV02 downstream Batch17 separately committed `0e01496cce093043ad7c403736c7228d394985f9` (125/341 static reader scans; transitive compatibility and authority cutover HOLD). Existing formal authorities unchanged.
+
 ## 2026-12-06 G265 #861 — first exact-head atomic Apply fixture repair (OWNER_DIRECT)
 
 ## 2026-12-07 G265 — Weekly ACK-loss reader dispatch boundary (OWNER_DIRECT)
